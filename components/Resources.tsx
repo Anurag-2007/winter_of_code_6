@@ -241,8 +241,8 @@ const Resources = () => {
 
         <BrochureCard />
 
-        {/* Horizontal Filters (only useful once video resources exist) */}
-        {videoResources.length > 0 && (
+        {/* Horizontal Filters (only useful once there is more than one video) */}
+        {videoResources.length > 1 && (
         <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 items-stretch sm:items-center justify-end mt-10 mb-2 relative z-10 px-4 sm:px-0">
           <input
             type="text"
