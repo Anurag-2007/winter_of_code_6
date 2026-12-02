@@ -1,1 +1,139 @@
-[]
+[
+  {
+    "name": "Nested Molecular Integration Grids",
+    "developer": "QC-Devs",
+    "desc": "Problem Statement/Description\n\nAdd functionality to the Grid library (a pure-Python package for interpolating, integrating, and differentiating functions numerically using various types of grids) for nested angular grids. We'll use grids with icosahedral symmetry as the base for this procedure. The second stage (stretch goal) is to combine these angular grids with nested radial grids to create a sparse (Smolyak-like) quadrature.\n\nWhat will you do?\n\nYour main focus will be to add functionality for nested grids for operations on the surface of a sphere. Once this is added, one can use methods like Smolyak quadrature to create sparse grids for integration over a ball and over all real space. Some creativity could be used here, so that a low angular degree is used near the nucleus and a large angular degree is used far away (so-called \"pruned\" grids). The end goal is a more efficient way to perform numerical integration of molecular properties. Existing numerical integration/differentiation/interpolation methods in Grid can be used to test the new functionality, and the new grids should be compatible with them.\n\nFocus Areas\n• Implementation and testing of numerical algorithms.\n• Development of API (porcelain) to support the use of the new functionality.\n• Writing documentation and tutorial notebooks.\n\nExpected Outcomes\n1. Implement the nested icosahedral grids with various weights, including quadrature weights and area weights.\n2. Ensure that differentiation, interpolation, and integration work with the new grids.\n3. Prototype their performance.\n4. Combine the grids with nested radial grids (e.g., the midpoint or Clenshaw-Curtis grids) to create sparse grids for integration over a ball and over all real space.\n5. Write documentation and tutorial notebooks for the new functionality.\n\nStretch Goals: Implement, test, and prototype sparse and/or pruned grids. Develop nested grids into an adaptive protocol.\n\nNotes\n• An old pull request already exists and needs to be turned into a solid piece of code. Some creativity is required: sometimes it is favorable not to use the maximum possible degree for the grid so that the weights are more nearly uniform (ideally very close to the \"area weights\" of the grid). There are also two relevant old issues.\n• Multi-Gaussian overlaps are extremely sparse, so a sparse tensor structure should be used. The main operations needed are tensor contractions, which determine the structure used to store the tensor. PyTorch functionality may be needed.\n• See the contributing guidelines.\n\nProject Details\n• Required skills: Python, OOP\n• Preferred skills: Comfortable with math and numerical algorithms; experience with scientific programming and quantum chemistry can help.\n• Project size: Medium to Large (depending on stretch goals)\n• Difficulty: Medium to Hard (depending on stretch goals)\n• GitHub Issue: https://github.com/theochem/grid/issues/362\n\nAbout QC-Devs: QC-Devs develops free, open-source, and cross-platform libraries for the computational sciences, focusing on theoretical and computational chemistry. QC-Devs primarily uses GitHub Discussions for project communication, and Discord occasionally.",
+    "techstack": ["Python", "GitHub Actions", "Object-oriented programming"],
+    "github": "https://github.com/theochem/grid",
+    "mentors": [
+      {
+        "name": "Paul W. Ayers",
+        "socials": {
+          "linkedin": "https://www.linkedin.com/in/paul-ayers-800b8976/",
+          "discord": "ayersp",
+          "email": "ayers@mcmaster.ca",
+          "twitter": ""
+        }
+      },
+      {
+        "name": "Farnaz Heidar-Zadeh",
+        "socials": {
+          "linkedin": "https://www.linkedin.com/in/farnaz-heidar-zadeh-248bb1126/",
+          "discord": "",
+          "email": "farnaz.heidarzadeh@queensu.ca",
+          "twitter": ""
+        }
+      },
+      {
+        "name": "Marco Martínez-González",
+        "socials": {
+          "linkedin": "https://www.linkedin.com/in/marco-mart%C3%ADnez-gonz%C3%A1lez-95576758/",
+          "discord": "",
+          "email": "martm27@mcmaster.ca",
+          "twitter": ""
+        }
+      }
+    ],
+    "socials": {
+      "linkedin": "",
+      "discord": "",
+      "email": "",
+      "twitter": ""
+    }
+  },
+  {
+    "name": "Open World Holidays Framework",
+    "developer": "Open World Holidays Framework",
+    "desc": "Problem Statement\nA fast, efficient Python library for generating country- and subdivision-specific (e.g. state or province) sets of government-designated holidays on the fly. It aims to determine whether a specific date is a holiday as fast and as flexibly as possible.\n\nOur mission is to create an open, standardized framework that empowers developers and organizations to seamlessly integrate culturally accurate holiday information into their applications. We aim to provide developers and businesses with accurate, localized, and multi-language holiday frameworks that celebrate the diversity of financial markets, countries, and regions.\n\nFocus Areas\nWe have multiple focus areas:\n• Entity holidays accuracy improvement\n• Holiday names localization\n• Documentation and technical writing\n• Performance optimization\n\nStudent Contribution Guide (Idea Page)\nAny open and available for work issues from https://github.com/vacanza/holidays/issues\nWe're accepting new issues too (subject to approval). If accepted we'll add a WoC 6.0 label for easy search and will help students to come up with meaningful and realistic projects/milestones.",
+    "techstack": ["Python", "PyTest"],
+    "github": "https://github.com/vacanza/holidays",
+    "mentors": [
+      {
+        "name": "Arkadii Yakovets",
+        "socials": {
+          "linkedin": "https://www.linkedin.com/in/arkid15r/",
+          "discord": "arkid15r",
+          "email": "arkadii.yakovets@gmail.com",
+          "twitter": ""
+        }
+      },
+      {
+        "name": "Panpakorn Siripanich",
+        "socials": {
+          "linkedin": "https://th.linkedin.com/in/panpakorn-siripanich-073650193",
+          "discord": "",
+          "email": "",
+          "twitter": ""
+        }
+      },
+      {
+        "name": "Serhii Murza",
+        "socials": {
+          "linkedin": "https://www.linkedin.com/in/jhellico",
+          "discord": "",
+          "email": "",
+          "twitter": ""
+        }
+      }
+    ],
+    "socials": {
+      "linkedin": "",
+      "discord": "",
+      "email": "",
+      "twitter": ""
+    }
+  },
+  {
+    "name": "Kalamio",
+    "developer": "Kalamio",
+    "desc": "Kalamio is an open-source publishing platform for every voice, where writers publish articles and short posts, build publications and grow an audience. It is live at kalamio.com and open source under the AGPL-3.0. Anyone can use it or self-host it with two Docker images.\n\nProblem Statement\nWriters need a place to publish well-formatted work, keep ownership of it and reach readers who care. Communities, colleges and teams need a publishing platform they can run and adapt themselves. Kalamio is that platform, built in the open. It has a rich editor with embeds and autosave, a personalised feed, publications, threaded comments, real-time notifications and messages, and analytics for writers.\n\nFocus Areas\n• Frontend and UI/UX (React, Tailwind CSS)\n• Accessibility\n• Backend API development (Node.js, Express, MongoDB)\n• The rich-text editor (TipTap, ProseMirror)\n• Internationalisation\n• Testing, developer experience and DevOps\n• Documentation\n\nStudent Contribution Guide (Idea Page)\nStudents start with any of our good first issues (18 open on 26 November 2026) to learn the codebase, then take on one of the projects below.\n\n1. Email Notifications (Difficulty: hard; Skills: Node.js, Express, MongoDB)\nSend emails for new comments, replies and mentions (issue #74). Emails follow each user's notification settings, carry unsubscribe links, and are batched so nobody gets flooded. This includes making every notification setting work end to end, in the app and by email.\nOutcome: per-type email notifications live on kalamio.com, covered by tests.\n\n2. Translations (Difficulty: hard; Skills: React, internationalisation)\nSet up the frontend for multiple languages (issue #75): an i18n library, interface text in translation files, a language switcher, locale-aware dates and numbers, and a first translation such as Hindi.\nOutcome: Kalamio usable in two languages, with a guide for adding more.\n\n3. Accessibility and Theming (Difficulty: medium; Skills: React, Tailwind CSS, HTML and ARIA)\nBring the feed, article, editor and profile pages to WCAG 2.2 AA, with real headings and landmarks, labelled inputs, keyboard support and 24 px minimum targets. Replace hard-coded colours with theme tokens, and follow the device's light or dark setting.\nOutcome: an accessibility audit with the fixes shipped.\n\n4. Editor Upgrades (Difficulty: medium to hard; Skills: React, TipTap, ProseMirror)\nAdd a \"/\" menu for inserting blocks in the editor and a copy button on code blocks in articles, and fix the bug where saving turns \"&\" into \"&amp;\" (issue #96). Stretch goal: upgrade to TipTap 3.\nOutcome: faster writing in a cleaner, up-to-date editor.\n\n5. Developer Experience and Testing (Difficulty: medium; Skills: Docker, Node.js, Vitest)\nAdd one-click setup in GitHub Codespaces with a dev container (issue #69), upgrade to React Router 7 (issue #72), and write unit tests for the server's sign-in, auth and error-handling code.\nOutcome: contributors can start coding in minutes, and key server code is tested.\n\nMilestones (Winter of Code 6.0 timeline)\n• Ideation (10–31 Jan 2027): Run Kalamio locally, merge one good first issue, discuss the idea in its GitHub issue or on Discord, and submit a proposal for mentor review.\n• Coding, part 1 (1–21 Feb 2027): Design agreed in the issue, and a first working pull request merged.\n• Coding, part 2 (22 Feb – 15 Mar 2027): Feature complete with tests and documentation, with weekly progress updates on Discord.\n• Evaluation (16 Mar – 7 Apr 2027): Final review, the work shipped in a Kalamio release, and mentor evaluation.\n\nContribution Guidelines\n• Set up Kalamio with the contributing guide (about five minutes with Docker and demo data).\n• Comment on an issue to claim it, and wait to be assigned. Work on one issue at a time.\n• Sign the CLA once, on your first pull request. You keep the copyright to your work.\n• Follow our Code of Conduct, and ask questions on Discord (kalamio.com/discord).\n• Every merged pull request gets a thank-you comment with a ready-made LinkedIn and X post.",
+    "techstack": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "TipTap",
+      "ProseMirror",
+      "TanStack Query",
+      "Socket.IO",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Mongoose",
+      "Redis",
+      "Zod",
+      "Passport",
+      "Docker",
+      "Vitest",
+      "GitHub Actions",
+      "Google Cloud Run",
+      "Cloudflare"
+    ],
+    "github": "https://github.com/kalamiohq/kalamio",
+    "mentors": [
+      {
+        "name": "Harish Sehlangia",
+        "socials": {
+          "linkedin": "https://linkedin.com/in/harishsehlangia",
+          "discord": "harishsehlangia",
+          "email": "harish@kalamio.com",
+          "twitter": ""
+        }
+      },
+      {
+        "name": "Himanshu Sehlangia",
+        "socials": {
+          "linkedin": "https://linkedin.com/in/himanshu82817",
+          "discord": "himanshu82817",
+          "email": "himanshu82817@gmail.com",
+          "twitter": ""
+        }
+      }
+    ],
+    "socials": {
+      "linkedin": "https://linkedin.com/company/kalamio",
+      "discord": "https://kalamio.com/discord",
+      "email": "harish@kalamio.com",
+      "twitter": ""
+    }
+  }
+]
