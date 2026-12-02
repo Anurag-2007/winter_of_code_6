@@ -1,1 +1,16 @@
-[]
+[
+     {
+        "name": "QC Devs",
+        "website": "/orgsPage/qcdevs"
+    },
+
+    {
+        "name": "Open Work Holidays Framework",
+        "website": "/orgsPage/vacanza"
+    },
+
+    {
+        "name": "Kalamio",
+        "website": "/orgsPage/kalamio"
+    }
+]
