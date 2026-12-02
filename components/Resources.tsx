@@ -13,7 +13,7 @@ interface VideoResource {
   videoId: string;
 }
 
-// videos.json may be empty (shows "Coming Soon"), so give it an explicit type
+// videos.json may be empty, so give it an explicit type
 const videoResources = videos as unknown as VideoResource[];
 
 const VideoCard = ({ video }: { video: VideoResource }) => {
@@ -149,6 +149,50 @@ const VideoCard = ({ video }: { video: VideoResource }) => {
   );
 };
 
+const BROCHURE_URL =
+  "https://drive.google.com/file/d/1AKNrIeS04q_sQKo-8eumly-EFOdtgqsr/view?usp=drive_link";
+
+// Reference material: card linking to the Information Brochure (opens in a new tab)
+const BrochureCard = () => (
+  <div className="flex flex-col items-center mt-10 mb-6 relative z-10 px-4 sm:px-0">
+    <p className="text-[#CADEFF] font-chakra text-[14px] sm:text-[18px] tracking-widest mb-4">
+      REFERENCE MATERIAL
+    </p>
+    <a
+      href={BROCHURE_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group w-full max-w-[420px] rounded-xl border-[2px] border-brand bg-gradient-to-b from-brand/20 to-black p-6 sm:p-8 text-center backdrop-blur transition-all duration-300 hover:scale-105 hover:drop-shadow-blue hover:border-[#CADEFF]"
+    >
+      <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full border-[2px] border-brand/60 bg-brand/10 group-hover:bg-brand/20 transition-all duration-300">
+        <svg
+          className="h-7 w-7 text-brand"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={1.8}
+            d="M7 3h7l5 5v13a1 1 0 01-1 1H7a1 1 0 01-1-1V4a1 1 0 011-1zM14 3v5h5M9 13h6M9 17h6"
+          />
+        </svg>
+      </div>
+      <h3 className="font-kleemax text-brand text-[22px] sm:text-[28px] drop-shadow-blue">
+        INFORMATION BROCHURE
+      </h3>
+      <p className="mt-2 font-chakra text-[#CADEFF] text-[13px] sm:text-[16px]">
+        Everything you need to know about Winter of Code, in one document.
+      </p>
+      <span className="mt-5 inline-block rounded-lg border-[2px] border-brand bg-brand/20 px-5 py-2 font-chakra font-bold text-brand text-[14px] sm:text-[16px] group-hover:bg-brand/30 transition-all duration-300">
+        Open Brochure &rarr;
+      </span>
+    </a>
+  </div>
+);
+
 const Resources = () => {
   var TBA = false;
   const [searchTerm, setSearchTerm] = useState("");
@@ -181,29 +225,6 @@ const Resources = () => {
     return filtered;
   }, [searchTerm, sortBy, selectedTag]);
 
-  // data/videos.json is [] -> show a Coming Soon state instead of an empty search page
-  if (videoResources.length === 0) {
-    return (
-      <section className="w-full min-h-screen mx-auto pt-[10%] pb-[10%] bg-black" id="resources">
-        <div className="px-[5%]">
-          <div className="text-center text-brand font-kleemax text-scale-50 drop-shadow-blue mb-12">
-            RESOURCES
-            <div className="-z-10 w-[25%] absolute left-[50%] top-0 translate-x-[-50%] translate-y-[-40.5%]">
-              <Image className="mx-auto w-full" src={projectbanner} alt="resourcesbanner" />
-            </div>
-          </div>
-          <div className="w-full text-center py-24">
-            <p className="text-brand font-kleemax text-scale-40 drop-shadow-blue mb-4">COMING SOON</p>
-            <p className="text-[#CADEFF] font-chakra">
-              Guides and learning resources will be shared here. Stay tuned!
-            </p>
-          </div>
-        </div>
-        <hr className="flex mt-[10%] w-full flex-grow bg-gradient-to-r from-black via-[#CCCCCC50] to-black" />
-      </section>
-    );
-  }
-
   return (
     <section className="w-full h-full mx-auto pt-[10%] bg-black" id="resources">
       <div className="px-[5%]">
@@ -218,7 +239,10 @@ const Resources = () => {
           </div>
         </div>
 
-        {/* Horizontal Filters */}
+        <BrochureCard />
+
+        {/* Horizontal Filters (only useful once video resources exist) */}
+        {videoResources.length > 0 && (
         <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 items-stretch sm:items-center justify-end mt-10 mb-2 relative z-10 px-4 sm:px-0">
           <input
             type="text"
@@ -241,6 +265,7 @@ const Resources = () => {
             </button>
           )}
         </div>
+        )}
       </div>
 
       {TBA ? (
@@ -252,7 +277,7 @@ const Resources = () => {
           {filteredVideos.map((video, index) => (
             <VideoCard key={index} video={video} />
           ))}
-          {filteredVideos.length === 0 && (
+          {videoResources.length > 0 && filteredVideos.length === 0 && (
             <div className="w-full text-center py-12 text-brand font-chakra text-scale-20">
               No video resources found matching your criteria...
             </div>

@@ -13,6 +13,7 @@ const menuItems = [
     { name: "FAQs", href: "/faqs" },
     { name: "Partners", href: "/community-partners" },
     { name: "Team", href: "/team" },
+    { name: "Resources", href: "/resources" },
 ];
 
 // Desktop navigation split
@@ -27,6 +28,7 @@ const navigationright = [
     { name: "FAQs", href: "/faqs", current: false },
     { name: "Partners", href: "/community-partners", current: false },
     { name: "Team", href: "/team", current: false },
+    { name: "Resources", href: "/resources", current: false },
 ];
 
 const Navbar = () => {
