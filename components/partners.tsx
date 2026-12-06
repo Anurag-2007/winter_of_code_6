@@ -77,7 +77,7 @@ const CreatorPartnerCard = ({
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Visit ${creator.name}'s profile`}
-            className="group relative mx-auto block aspect-[547/362] w-[80%] min-w-0 transition-transform duration-300 hover:scale-[1.03] sm:w-full"
+            className="group relative mx-auto block aspect-[547/362] w-[100%] min-w-0 transition-transform duration-300 hover:scale-[1.03] sm:w-full"
         >
             {/* CARD BACKGROUND */}
             <Image
@@ -171,6 +171,7 @@ const Partners = () => {
 
             {/* CREATOR PARTNERS SECTION */}
             <div className="mt-[8%] w-full text-center">
+
                 {/* HEADING */}
                 <div
                     className="font-kleemax text-scale-50 text-[#4285F4]"
@@ -191,13 +192,19 @@ const Partners = () => {
                         COMING SOON
                     </div>
                 ) : (
-                    <div className="mx-auto grid w-full max-w-7xl grid-cols-2 justify-items-center gap-x-2 gap-y-5 px-[2%] pt-[3%] sm:grid-cols-3 sm:gap-x-4">
+                    <div
+                        className={`mx-auto grid w-full grid-cols-2 justify-items-center gap-x-4 gap-y-5 px-[2%] pt-[3%] ${
+                            creatorData.length <= 2
+                                ? 'max-w-[850px] sm:grid-cols-2'
+                                : 'max-w-7xl sm:grid-cols-3'
+                        }`}
+                    >
                         {creatorData.map((creator) => (
                             <div
                                 key={creator.name}
                                 className={`w-full ${
                                     creatorData.length === 1
-                                        ? 'col-span-full max-w-[420px] justify-self-center'
+                                        ? 'col-span-2 max-w-[420px] justify-self-center'
                                         : ''
                                 }`}
                             >
