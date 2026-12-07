@@ -145,7 +145,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
                     key={index}
                     className="flex-col flex items-baseline w-full my-[2%]"
                   >
-                    <div className=" text-brand font-chakra text-scale-100-3 w-full">
+                    <div className=" text-brand font-chakra text-scale-80-3 w-full">
                       {mentor.name}
                     </div>
                     <div
