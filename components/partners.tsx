@@ -32,7 +32,7 @@ const PartnerCard = ({ partner }: { partner: Partner }) => {
             href={partner.link}
             target="_blank"
             rel="noopener noreferrer"
-            className="relative my-[2%] block w-[45%] transition-transform duration-700 hover:scale-105 sm:w-[30%]"
+            className="relative my-0 block w-full min-w-0 transition-transform duration-700 hover:scale-105"
         >
             <Image
                 src={partnercard}
@@ -77,7 +77,7 @@ const CreatorPartnerCard = ({
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Visit ${creator.name}'s profile`}
-            className="group relative mx-auto block aspect-[547/362] w-[100%] min-w-0 transition-transform duration-300 hover:scale-[1.03] sm:w-full"
+            className="group relative mx-auto block aspect-[402/502] w-full min-w-0 transition-transform duration-300 hover:scale-[1.02]"
         >
             {/* CARD BACKGROUND */}
             <Image
@@ -87,26 +87,26 @@ const CreatorPartnerCard = ({
             />
 
             {/* CREATOR NAME */}
-            <div className="absolute left-[5%] top-0 flex h-[17%] w-[90%] items-center justify-center overflow-hidden px-[3%] text-center font-chakra text-[clamp(8px,2.4vw,20px)] font-bold leading-tight text-[#4285F4]">
+            <div className="absolute left-[5%] top-0 flex h-[14%] w-[90%] items-center justify-center overflow-hidden px-[3%] text-center font-chakra text-[clamp(10px,3vw,20px)] font-bold leading-tight text-[#4285F4]">
                 <span className="block w-full truncate">
                     {creator.name}
                 </span>
             </div>
 
             {/* CREATOR PHOTO */}
-            <div className="absolute left-1/2 top-[27%] aspect-square w-[30%] -translate-x-1/2">
+            <div className="absolute left-1/2 top-[28%] aspect-square w-[55%] -translate-x-1/2">
                 {/* GREEN GLOW */}
                 {/* <div className="absolute inset-0 scale-125 bg-[#4285F4]/50 blur-2xl" /> */}
 
                 {/* PHOTO */}
-                <div className="relative h-full w-full overflow-hidden">
+                <div className="relative h-full w-full overflow-hidden rounded-[2px]">
                     <Image
                         src={creator.image}
                         alt={creator.name}
                         width={500}
                         height={500}
                         sizes="(max-width: 640px) 30vw, 10vw"
-                        className="h-full w-full object-cover"
+                        className="absolute inset-0 h-full w-full object-cover"
                     />
                 </div>
             </div>
@@ -122,7 +122,7 @@ const Partners = () => {
     return (
         <section
             id="partners"
-            className="mx-auto h-full w-full pt-[10%]"
+            className="mx-auto h-full w-full pt-10 sm:pt-[10%]"
         >
             {/* COMMUNITY PARTNERS HEADING */}
             <div className="text-center font-kleemax text-scale-50 text-partner drop-shadow-red">
@@ -135,7 +135,7 @@ const Partners = () => {
                     TO BE ANNOUNCED
                 </div>
             ) : (
-                <div className="flex w-full flex-wrap justify-center gap-[2%] px-[10%] pt-[8%] sm:px-[5%]">
+                <div className="mx-auto grid w-full max-w-[1200px] grid-cols-2 items-start justify-items-center gap-x-3 gap-y-5 px-3 pt-8 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-7 sm:px-[3%] sm:pt-[5%]">
                     {partnerData.map((partner) => (
                         <PartnerCard
                             key={partner.name}
@@ -146,31 +146,25 @@ const Partners = () => {
             )}
 
             {/* JOIN THE COMMUNITY BUTTON */}
-            <div className="mt-[5%] flex w-full justify-center px-4">
+            <div className="relative z-10 mx-auto mt-9 mb-14 flex w-full justify-center px-5 sm:mt-10 sm:mb-16">
                 <a
                     href="https://forms.gle/JYchGpsm9vbtZYe17"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex w-full justify-center sm:w-auto"
+                    className="glow-button inline-flex w-full max-w-[420px] items-center justify-center sm:w-auto"
+                    style={{
+                        '--glow-color': '#44A7F0',
+                        '--glow-spread-color': 'rgba(68, 167, 240, 0.55)',
+                        '--enhanced-glow-color': 'rgb(100, 186, 245)',
+                        '--btn-color': 'rgb(25, 80, 120)',
+                    } as React.CSSProperties}
                 >
-                    <button
-                        className="glow-button w-full sm:w-auto"
-                        style={{
-                            '--glow-color': '#44A7F0',
-                            '--glow-spread-color':
-                                'rgba(68, 167, 240, 0.781)',
-                            '--enhanced-glow-color':
-                                'rgb(100, 186, 245)',
-                            '--btn-color': 'rgb(25, 80, 120)',
-                        } as React.CSSProperties}
-                    >
-                        JOIN THE COMMUNITY
-                    </button>
+                    JOIN THE COMMUNITY
                 </a>
             </div>
 
             {/* CREATOR PARTNERS SECTION */}
-            <div className="mt-[8%] w-full text-center">
+            <div className="relative z-0 mt-2 w-full text-center sm:mt-0">
 
                 {/* HEADING */}
                 <div
@@ -193,9 +187,9 @@ const Partners = () => {
                     </div>
                 ) : (
                     <div
-                        className={`mx-auto grid w-full grid-cols-2 justify-items-center gap-x-4 gap-y-5 px-[2%] pt-[3%] ${
+                        className={`mx-auto grid w-full grid-cols-2 items-start justify-items-center gap-x-3 gap-y-6 px-3 pt-7 sm:gap-x-8 sm:gap-y-10 sm:px-[5%] sm:pt-[4%] ${
                             creatorData.length <= 2
-                                ? 'max-w-[850px] sm:grid-cols-2'
+                                ? 'max-w-[760px] sm:grid-cols-2'
                                 : 'max-w-7xl sm:grid-cols-3'
                         }`}
                     >
@@ -204,7 +198,7 @@ const Partners = () => {
                                 key={creator.name}
                                 className={`w-full ${
                                     creatorData.length === 1
-                                        ? 'col-span-2 max-w-[420px] justify-self-center'
+                                        ? 'max-w-[520px] justify-self-center'
                                         : ''
                                 }`}
                             >
@@ -218,8 +212,10 @@ const Partners = () => {
             {/* BUTTON STYLING */}
             <style jsx>{`
                 .glow-button {
-                    border: 0.25em solid var(--glow-color);
-                    padding: 0.8em 1.5em;
+                    position: relative;
+                    z-index: 1;
+                    border: 0.2em solid var(--glow-color);
+                    padding: 0.95em 1.5em;
                     color: var(--glow-color);
                     font-size: 12px;
                     font-weight: bold;
@@ -233,7 +229,8 @@ const Partners = () => {
                         0 0 4em 1em var(--glow-spread-color),
                         inset 0 0 0.74em 0.25em var(--glow-color);
                     text-shadow: 0 0 0.5em var(--glow-color);
-                    position: relative;
+                    text-align: center;
+                    line-height: 1.25;
                     transition: all 0.3s;
                 }
 
@@ -242,21 +239,6 @@ const Partners = () => {
                         padding: 1em 3em;
                         font-size: 15px;
                     }
-                }
-
-                .glow-button::after {
-                    pointer-events: none;
-                    content: '';
-                    position: absolute;
-                    top: 120%;
-                    left: 0;
-                    height: 100%;
-                    width: 100%;
-                    background-color: var(--glow-spread-color);
-                    filter: blur(2em);
-                    opacity: 0.7;
-                    transform: perspective(1.5em)
-                        rotateX(35deg) scale(1, 0.6);
                 }
 
                 .glow-button:hover {
