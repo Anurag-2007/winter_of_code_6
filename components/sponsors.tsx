@@ -1,16 +1,35 @@
 import Image from 'next/image';
 import sponsorsJson from '../data/sponsors.json';
 
-// Tier-by-tier sponsor names live in data/sponsors.json (same order as `tier` below).
-// [] means sponsors are not announced yet -> "COMING SOON" is shown.
-const SponsorData = sponsorsJson as unknown as string[][];
+interface SponsorData {
+    title: string[];
+    platinum: string[];
+    diamond: string[];
+    gold: string[];
+    silver: string[];
+    bronze: string[];
+    platformPartner: string[];
+    careerAndStartupPartner: string[];
+}
 
-const tier = ["Platinum", "Diamond", "Gold", "Silver", "Bronze", "Domain Partner", "Knowledge Partner", "Career Partner"];
+const SponsorData = sponsorsJson as SponsorData;
+
+type TierKey = keyof SponsorData;
+
+const tier: { key: TierKey; name: string }[] = [
+    { key: 'title', name: 'Title' },
+    { key: 'platinum', name: 'Platinum' },
+    { key: 'diamond', name: 'Diamond' },
+    { key: 'gold', name: 'Gold' },
+    { key: 'silver', name: 'Silver' },
+    { key: 'bronze', name: 'Bronze' },
+    { key: 'platformPartner', name: 'Platform Partner' },
+    { key: 'careerAndStartupPartner', name: 'Career and Startup Partner' },
+];
 
 const Sponsors = () => {
-    const TBA = SponsorData.every((tierData) => tierData.length === 0); // no sponsors in data/sponsors.json -> not announced
 
-    // Map sponsor identifiers to actual image filenames in `/public/sponsors`.
+    // Map sponsor identifiers to actual image filenames in /public/sponsors.
     const sponsorFileMap: Record<string, string> = {
         devfolio: 'devfolio.png',
         ethindia: 'ethindia.png',
@@ -20,56 +39,85 @@ const Sponsors = () => {
         fueler: 'fueler.png',
         stockedge: 'stockedge.jpeg',
     };
+
+    // Customize individual sponsor logo sizes.
+    // Format: 'sponsor-name': 'desktop-width mobile-width'
+    const sponsorSizeMap: Record<string, string> = {
+        wyntrix: 'sm:w-[20%] w-[30%]',
+    };
+
     return (
         <section className='w-full h-full mx-auto pt-[10%]' id="sponsors">
+
             {/* Heading */}
             <div className='text-center text-sponsors font-kleemax text-scale-40 drop-shadow-gold'>
                 SPONSORS
             </div>
 
-            {/* If sponsors not announced */}
-            {TBA ? (
-                <div className="pt-[5%] flex w-full justify-center text-brand drop-shadow-blue font-kleemax text-scale-30 font-semibold">
-                    COMING SOON
-                </div>
-            ) : (
-                <div className='w-full p-[10%] sm:p-[5%] flex flex-col'>
-                    {SponsorData.map((tierData, index) => {
-                        if (tierData.length === 0) return null;
+            {/* Sponsor Tiers */}
+            <div className='w-full px-[2%] py-[8%] sm:p-[5%] flex flex-col'>
 
-                        return (
-                            <div key={index} className='flex flex-wrap justify-center my-[2%] px-[5%] relative'>
-                                {/* Tier banner */}
-                                <Image
-                                    className="backdrop-blur w-full"
-                                    src={`${tier[index].toLowerCase()}.svg`}
-                                    width={600}
-                                    height={200}
-                                    alt={`${tier[index]} tier banner`}
-                                />
+                {tier.map(({ key, name }) => {
 
-                                {/* Sponsors inside the tier */}
-                                <div className="absolute w-[80%] flex h-[60%] top-[25%] gap-[5%] items-center justify-center">
-                                    {tierData.map((sponsor, idx) => (
+                    const tierData = SponsorData[key];
+
+                    // Hide empty tiers
+                    if (!tierData || tierData.length === 0) return null;
+
+                    return (
+                        <div
+                            key={key}
+                            className='flex flex-wrap justify-center my-[2%] px-0 sm:px-[5%] relative'
+                        >
+
+                            {/* Tier Banner */}
+                            <Image
+                                className="backdrop-blur w-full"
+                                src={`/${key}.svg`}
+                                width={600}
+                                height={200}
+                                alt={`${name} tier banner`}
+                            />
+
+                            {/* Sponsors inside the tier */}
+                            <div className="absolute w-[88%] sm:w-[80%] h-[58%] top-[34%] flex gap-[3%] sm:gap-[4%] items-center justify-center overflow-hidden">
+
+                                {tierData.map((sponsor, idx) => {
+                                    const sponsorKey = sponsor.toLowerCase();
+
+                                    return (
                                         <Image
                                             key={idx}
-                                            className={`backdrop-blur h-auto hover:scale-105 duration-700 ${sponsor.toLowerCase() === 'fueler' || sponsor.toLowerCase() === 'osen' ? 'sm:w-[30%] w-[50%]' : 'sm:w-[20%] w-[30%]'}`}
-                                            src={`/sponsors/${sponsorFileMap[sponsor.toLowerCase()] ?? `${sponsor.toLowerCase()}.png`}`}
+                                            className={`backdrop-blur object-contain min-w-0 max-h-full hover:scale-105 duration-700 ${
+                                                sponsorSizeMap[sponsorKey] ??
+                                                'sm:w-[20%] w-[30%]'
+                                            }`}
+                                            src={`/sponsors/${
+                                                sponsorFileMap[sponsorKey] ??
+                                                `${sponsorKey}.png`
+                                            }`}
                                             width={600}
                                             height={200}
                                             alt={`${sponsor} Logo`}
                                         />
-                                    ))}
-                                </div>
+                                    );
+                                })}
+
                             </div>
-                        );
-                    })}
-                </div>
-            )}
+                        </div>
+                    );
+                })}
+
+            </div>
 
             {/* Apply Button */}
             <div className="flex w-full justify-center mt-[5%] px-4">
-                <a href="https://app.notion.com/p/Sponsor-Application-Guide-Winter-of-Code-6-0-41ae8dbda8838099ace7d99da340e763?source=copy_link" target='_blank' rel="noopener noreferrer" className="w-full sm:w-auto flex justify-center">
+                <a
+                    href="https://app.notion.com/p/Sponsor-Application-Guide-Winter-of-Code-6-0-41ae8dbda8838099ace7d99da340e763?source=copy_link"
+                    target='_blank'
+                    rel="noopener noreferrer"
+                    className="w-full sm:w-auto flex justify-center"
+                >
                     <button
                         className="glow-button w-full sm:w-auto"
                         style={{
@@ -103,14 +151,14 @@ const Sponsors = () => {
                     position: relative;
                     transition: all 0.3s;
                 }
-                
+
                 @media (min-width: 640px) {
                     .glow-button {
                         padding: 1em 3em;
                         font-size: 15px;
                     }
                 }
-                
+
                 .glow-button::after {
                     pointer-events: none;
                     content: "";
@@ -124,7 +172,7 @@ const Sponsors = () => {
                     opacity: 0.7;
                     transform: perspective(1.5em) rotateX(35deg) scale(1, 0.6);
                 }
-                
+
                 .glow-button:hover {
                     color: var(--btn-color);
                     background-color: var(--glow-color);
@@ -132,7 +180,7 @@ const Sponsors = () => {
                         0 0 4em 2em var(--glow-spread-color),
                         inset 0 0 0.75em 0.25em var(--glow-color);
                 }
-                
+
                 .glow-button:active {
                     box-shadow: 0 0 0.6em 0.25em var(--glow-color),
                         0 0 2.5em 2em var(--glow-spread-color),
@@ -141,6 +189,7 @@ const Sponsors = () => {
             `}</style>
 
             <hr className="flex mt-[10%] max-w-full flex-grow bg-gradient-to-r from-black via-[#CCCCCC50] to-black" />
+
         </section>
     );
 };
