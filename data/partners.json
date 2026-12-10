@@ -27,6 +27,27 @@
     {
         "name": "ByteMonk",
         "link": "https://www.linkedin.com/company/gcectbytemonk"
+    },
+
+    {
+        "name": "FOSS Club IIIT Kalyani",
+        "link": "https://www.linkedin.com/company/free-and-open-source-software-club-iiit-kalyani"
+    },
+
+    {
+        "name": "GDG Quantum University",
+        "link": "https://www.linkedin.com/company/dsc-quantum-university"
+    },
+
+    {
+        "name": "Atom Robotics Club Vishwakarma University",
+        "link": "https://www.linkedin.com/company/arc-vu/"
+    },
+
+    {
+        "name": "Cats in Tech",
+        "link": "https://www.linkedin.com/company/cats-in-tech"
     }
+
 
 ]

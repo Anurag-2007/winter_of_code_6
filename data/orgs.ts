@@ -564,6 +564,113 @@ kalamio: {
       githubLink: "https://github.com/kalamiohq/kalamio",
     },
   ],
-}
+},
+
+
+//tavotto
+
+tavotto: {
+  name: "Tavotto",
+  tagline: "Making AI-drawn and script-drawn scientific figures publication-ready.",
+
+  description:
+    "Tavotto is a free, open-source desktop tool that makes AI-drawn and script-drawn scientific figures publication-ready. It opens a matplotlib figure and lets researchers edit titles, legends, curves and layout on a canvas without touching the script, while checking the result against publication requirements before export.",
+
+  heroImage: "/orgs/Tavotto.png",
+
+  website: "https://www.tavotto.com",
+  chat: "",
+  repo: "https://github.com/Tavotto/Tavotto",
+  email: "hello@tavotto.com",
+
+  focusAreas: [
+    "Python",
+    "Matplotlib",
+    "NumPy",
+    "pandas",
+    "Scientific Visualization",
+    "Reproducible Scientific Plotting",
+    "Open Data",
+    "Data Licensing",
+    "Technical Writing",
+    "Git & GitHub",
+  ],
+
+  // No organisation statistics were provided.
+  stats: [],
+
+  contacts: [
+    {
+      label: "Website",
+      value: "tavotto.com",
+      href: "https://www.tavotto.com",
+    },
+    {
+      label: "GitHub",
+      value: "github.com/Tavotto/Tavotto",
+      href: "https://github.com/Tavotto/Tavotto",
+    },
+    {
+      label: "Figure Gallery",
+      value: "github.com/Tavotto/figure-gallery",
+      href: "https://github.com/Tavotto/figure-gallery",
+    },
+    {
+      label: "Email",
+      value: "hello@tavotto.com",
+      href: "mailto:hello@tavotto.com",
+    },
+    {
+      label: "Point of Contact",
+      value: "Jiaqi Wan",
+    },
+    {
+      label: "LinkedIn",
+      value: "Jiaqi Wan",
+      href: "https://www.linkedin.com/in/jiaqi-wan-948927356/",
+    },
+  ],
+
+  mentors: [
+    {
+      name: "Jiaqi Wan",
+      desc:
+        "Founder and maintainer of Tavotto, an open-source editor that helps researchers turn script-drawn figures into publication-ready ones. He will review proposals during community bonding, guide students during the coding phase, provide weekly updates and complete the final evaluation.",
+      email: "hello@tavotto.com",
+      linkedin: "https://www.linkedin.com/in/jiaqi-wan-948927356/",
+    },
+  ],
+
+  projects: [
+    {
+      title: "Tavotto Figure Gallery: Publication-ready figures from open data",
+
+      description:
+        "Build a gallery of publication-ready scientific figures using openly licensed datasets. Each figure is stored in its own folder and includes a runnable matplotlib script, the finished figure, and an English walkthrough documenting the improvements made for publication.",
+
+      tech: [
+        "Python",
+        "Matplotlib",
+        "NumPy",
+        "pandas",
+        "Markdown",
+        "Git",
+        "GitHub",
+      ],
+
+      problemStatement:
+        "Researchers spend a lot of time turning plots into figures that meet journal requirements, including readable font sizes, sensible legend placement, consistent multi-panel layouts, correct column widths and colour-blind-safe colours. Good, reusable examples of this last mile are scattered and rarely come with open data and a runnable script. The gallery collects such examples, one figure per folder, each built from openly licensed data and documented step by step.",
+
+      focusArea:
+        "Reproducible scientific plotting, open data and data licensing, scientific visualization, Python scripting, technical writing, code review and gallery development.",
+
+      contributionGuide:
+        "Each student owns one or two scientific fields, such as climate, ecology, public health, chemistry or physics. For each figure, students are expected to:\n\n1. Find an openly licensed dataset and record its source and licence.\n2. Write a clean, self-contained matplotlib script that draws the raw figure.\n3. Finish the figure in Tavotto and export it with a publication profile.\n4. Write an English walkthrough explaining what the raw output gets wrong for publication and what was changed.\n\nStudents may also improve the gallery itself through an index page, consistent styling of walkthroughs, and a check that runs every figure.py in CI.\n\nMilestones (Winter of Code 6.0):\n\n• Proposal writing (10–20 Jan): Choose a field and list three to five candidate figures with their open data sources.\n• Community bonding (25–31 Jan): Set up Tavotto, complete the entry template with one simple figure, and agree on the final list.\n• Coding phase, first half (1–21 Feb): Complete two to three entries per student, reviewed and merged.\n• Coding phase, second half (22 Feb–15 Mar): Complete two to three more entries, along with one gallery-wide improvement such as an index page or CI check.\n• Evaluation (16–31 Mar): Final review of merged entries and walkthrough quality.\n\nExpected Outcome: 15–30 reviewed, runnable, openly licensed figure entries across several fields, each with an English walkthrough.\n\nGetting Started:\nThe repository includes a README, contributing guide, entry template and starter issues labelled good first issue.",
+
+      githubLink: "https://github.com/Tavotto/figure-gallery",
+    },
+  ],
+},
+
 
 };

@@ -85,6 +85,8 @@
       "twitter": ""
     }
   },
+
+
   {
     "name": "Kalamio",
     "developer": "Kalamio",
@@ -147,5 +149,40 @@
       "email": "harish@kalamio.com",
       "twitter": ""
     }
+  },
+
+
+  {
+  "name": "Tavotto Figure Gallery: Publication-ready figures from open data",
+  "developer": "Tavotto",
+  "desc": "Project: Tavotto Figure Gallery: publication-ready figures from open data\n\nTavotto is a free, open-source desktop tool that makes AI-drawn and script-drawn scientific figures publication-ready. It opens a matplotlib figure, lets researchers edit titles, legends, curves and layout on a canvas without touching the script, and checks the result against publication requirements before export.\n\nProblem Statement\nResearchers spend a lot of time turning plots into figures that meet journal requirements: readable font sizes, sensible legend placement, consistent multi-panel layouts, correct column widths and colour-blind-safe colours. Good, reusable examples of this last mile are scattered and rarely come with open data and a runnable script. The gallery collects such examples, one figure per folder, each built from openly licensed data and documented step by step.\n\nWhat will students work on?\nEach student owns one or two scientific fields (for example climate, ecology, public health, chemistry, physics) and, for each figure:\n1. Finds an openly licensed dataset and records its source and licence.\n2. Writes a clean, self-contained matplotlib script that draws the raw figure.\n3. Finishes the figure in Tavotto and exports it with a publication profile.\n4. Writes an English walkthrough explaining what the raw output gets wrong for publication and what was changed.\n\nStudents may also improve the gallery itself: an index page, consistent styling of walkthroughs, and a check that runs every figure.py in CI.\n\nFocus Areas\n• Reproducible scientific plotting.\n• Data licensing and working with open datasets.\n• Technical writing and code review.\n• Scientific visualization and Python programming.\n• Gallery development and CI automation.\n\nStudent Contribution Guide\nThe repository includes a README, a contributing guide, an entry template, and starter issues labelled good first issue.\n\nMilestones (Winter of Code 6.0)\n• Proposal writing (10–20 Jan): Students choose a field and list three to five candidate figures with their open data sources.\n• Community bonding (25–31 Jan): Set up Tavotto, complete the entry template with one simple figure, and agree on the final list.\n• Coding phase, first half (1–21 Feb): Two to three complete entries per student, reviewed and merged.\n• Coding phase, second half (22 Feb–15 Mar): Two to three more entries, plus one gallery-wide improvement (index page or CI check).\n• Evaluation (16–31 Mar): Final review of merged entries and walkthrough quality.\n\nExpected Outcomes\n15–30 reviewed, runnable, openly licensed figure entries across several fields, each with an English walkthrough.\n\nTech Stack\nPython, Matplotlib, NumPy, pandas, Markdown, Git/GitHub. Contributors can use the free Tavotto desktop app on macOS or Windows, or the PyPI package on Linux. No paid plan or AI service is needed.\n\nRepository: https://github.com/Tavotto/figure-gallery\nContributing Guide: https://github.com/Tavotto/figure-gallery/blob/main/CONTRIBUTING.md\nEntry Template: https://github.com/Tavotto/figure-gallery/tree/main/gallery/_template\nStarter Issues: https://github.com/Tavotto/figure-gallery/issues\n\nThe figure gallery uses MIT licensing for code and CC BY 4.0 for text and images. No contributor licence agreement is required.",
+  "techstack": [
+    "Python",
+    "Matplotlib",
+    "NumPy",
+    "pandas",
+    "Markdown",
+    "Git",
+    "GitHub",
+    "GitHub Actions"
+  ],
+  "github": "https://github.com/Tavotto/figure-gallery",
+  "mentors": [
+    {
+      "name": "Jiaqi Wan",
+      "socials": {
+        "linkedin": "https://www.linkedin.com/in/jiaqi-wan-948927356/",
+        "discord": "",
+        "email": "hello@tavotto.com",
+        "twitter": ""
+      }
+    }
+  ],
+  "socials": {
+    "linkedin": "",
+    "discord": "",
+    "email": "hello@tavotto.com",
+    "twitter": ""
   }
+}
 ]
