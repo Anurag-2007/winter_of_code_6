@@ -21,8 +21,8 @@ const SponsorData = sponsorsJson as SponsorData;
 
 type TierKey = keyof SponsorData;
 
-// `accent` is the glow color shown when hovering a logo in that tier.
-// Match these to the colors used in each tier's banner SVG.
+// `accent` holds each tier's banner color. It is not used for hover any more,
+// but is kept in case you want it for something else later.
 const tier: { key: TierKey; name: string; accent: string }[] = [
     { key: 'title', name: 'Title', accent: '#FF4D4D' },
     { key: 'platinum', name: 'Platinum', accent: '#39ACF6' },
@@ -64,7 +64,7 @@ const Sponsors = () => {
             {/* Sponsor Tiers */}
             <div className='w-full px-[2%] py-[8%] sm:p-[5%] flex flex-col'>
 
-                {tier.map(({ key, name, accent }) => {
+                {tier.map(({ key, name }) => {
 
                     const tierData = SponsorData[key];
 
@@ -99,8 +99,7 @@ const Sponsors = () => {
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             aria-label={`Visit ${sponsor.name}`}
-                                            style={{ '--tier-color': accent } as React.CSSProperties}
-                                            className={`flex items-center justify-center min-w-0 max-h-full hover:scale-[1.02] hover:[filter:drop-shadow(0_0_14px_color-mix(in_srgb,var(--tier-color)_55%,transparent))] focus-visible:[filter:drop-shadow(0_0_14px_color-mix(in_srgb,var(--tier-color)_22%,transparent))] outline-none transition-[transform,filter] duration-300 ease-in-out ${
+                                            className={`flex items-center justify-center min-w-0 max-h-full hover:scale-[1.02] transition-transform duration-300 ease-in-out ${
                                                 sponsorSizeMap[sponsorKey] ??
                                                 'sm:w-[20%] w-[30%]'
                                             }`}
