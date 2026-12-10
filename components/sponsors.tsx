@@ -1,30 +1,37 @@
 import Image from 'next/image';
 import sponsorsJson from '../data/sponsors.json';
 
+interface Sponsor {
+    name: string;
+    url: string;
+}
+
 interface SponsorData {
-    title: string[];
-    platinum: string[];
-    diamond: string[];
-    gold: string[];
-    silver: string[];
-    bronze: string[];
-    platformPartner: string[];
-    careerAndStartupPartner: string[];
+    title: Sponsor[];
+    platinum: Sponsor[];
+    diamond: Sponsor[];
+    gold: Sponsor[];
+    silver: Sponsor[];
+    bronze: Sponsor[];
+    platformPartner: Sponsor[];
+    careerAndStartupPartner: Sponsor[];
 }
 
 const SponsorData = sponsorsJson as SponsorData;
 
 type TierKey = keyof SponsorData;
 
-const tier: { key: TierKey; name: string }[] = [
-    { key: 'title', name: 'Title' },
-    { key: 'platinum', name: 'Platinum' },
-    { key: 'diamond', name: 'Diamond' },
-    { key: 'gold', name: 'Gold' },
-    { key: 'silver', name: 'Silver' },
-    { key: 'bronze', name: 'Bronze' },
-    { key: 'platformPartner', name: 'Platform Partner' },
-    { key: 'careerAndStartupPartner', name: 'Career and Startup Partner' },
+// `accent` is the glow color shown when hovering a logo in that tier.
+// Match these to the colors used in each tier's banner SVG.
+const tier: { key: TierKey; name: string; accent: string }[] = [
+    { key: 'title', name: 'Title', accent: '#FF4D4D' },
+    { key: 'platinum', name: 'Platinum', accent: '#39ACF6' },
+    { key: 'diamond', name: 'Diamond', accent: '#6060da' },
+    { key: 'gold', name: 'Gold', accent: '#FFC933' },
+    { key: 'silver', name: 'Silver', accent: '#C0C0C0' },
+    { key: 'bronze', name: 'Bronze', accent: '#c28241' },
+    { key: 'platformPartner', name: 'Platform Partner', accent: '#b480bd' },
+    { key: 'careerAndStartupPartner', name: 'Career and Startup Partner', accent: '#6FADBC' },
 ];
 
 const Sponsors = () => {
@@ -57,7 +64,7 @@ const Sponsors = () => {
             {/* Sponsor Tiers */}
             <div className='w-full px-[2%] py-[8%] sm:p-[5%] flex flex-col'>
 
-                {tier.map(({ key, name }) => {
+                {tier.map(({ key, name, accent }) => {
 
                     const tierData = SponsorData[key];
 
@@ -83,23 +90,32 @@ const Sponsors = () => {
                             <div className="absolute w-[88%] sm:w-[80%] h-[58%] top-[34%] flex gap-[3%] sm:gap-[4%] items-center justify-center overflow-hidden">
 
                                 {tierData.map((sponsor, idx) => {
-                                    const sponsorKey = sponsor.toLowerCase();
+                                    const sponsorKey = sponsor.name.toLowerCase();
 
                                     return (
-                                        <Image
+                                        <a
                                             key={idx}
-                                            className={`backdrop-blur object-contain min-w-0 max-h-full hover:scale-105 duration-700 ${
+                                            href={sponsor.url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            aria-label={`Visit ${sponsor.name}`}
+                                            style={{ '--tier-color': accent } as React.CSSProperties}
+                                            className={`flex items-center justify-center min-w-0 max-h-full hover:scale-[1.02] hover:[filter:drop-shadow(0_0_14px_color-mix(in_srgb,var(--tier-color)_55%,transparent))] focus-visible:[filter:drop-shadow(0_0_14px_color-mix(in_srgb,var(--tier-color)_22%,transparent))] outline-none transition-[transform,filter] duration-300 ease-in-out ${
                                                 sponsorSizeMap[sponsorKey] ??
                                                 'sm:w-[20%] w-[30%]'
                                             }`}
-                                            src={`/sponsors/${
-                                                sponsorFileMap[sponsorKey] ??
-                                                `${sponsorKey}.png`
-                                            }`}
-                                            width={600}
-                                            height={200}
-                                            alt={`${sponsor} Logo`}
-                                        />
+                                        >
+                                            <Image
+                                                className="backdrop-blur object-contain w-full h-auto max-h-full"
+                                                src={`/sponsors/${
+                                                    sponsorFileMap[sponsorKey] ??
+                                                    `${sponsorKey}.png`
+                                                }`}
+                                                width={600}
+                                                height={200}
+                                                alt={`${sponsor.name} Logo`}
+                                            />
+                                        </a>
                                     );
                                 })}
 

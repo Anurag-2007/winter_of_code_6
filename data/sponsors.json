@@ -6,5 +6,7 @@
     "silver": [],
     "bronze": [],
     "platformPartner": [],
-    "careerAndStartupPartner": ["Wyntrix"]
+    "careerAndStartupPartner": [
+        { "name": "Wyntrix", "url": "https://www.wyntrix.in/" }
+    ]
 }
