@@ -7,7 +7,7 @@ import navline from '../public/navline.svg';
 // Combined navigation items in the requested order
 const menuItems = [
     { name: "Timeline", href: "/#timeline" },
-    { name: "Organizations", href: "/#orgs" },
+    { name: "Organisations", href: "/#orgs" },
     { name: "Sponsors", href: "/#sponsors" },
     { name: "Partners", href: "/community-partners" },
     { name: "Projects", href: "/projects" },
@@ -22,7 +22,7 @@ const menuItems = [
 // Desktop navigation split
 const navigationleft = [
     { name: "Timeline", href: "/#timeline", current: false },
-    { name: "Organizations", href: "/#orgs", current: false },
+    { name: "Organisations", href: "/#orgs", current: false },
     { name: "Sponsors", href: "/#sponsors", current: false },
     { name: "Partners", href: "/community-partners", current: false },
     
