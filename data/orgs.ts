@@ -672,5 +672,181 @@ tavotto: {
   ],
 },
 
+urBackend: {
+  name: "urBackend",
+  tagline: "A MongoDB-native Backend-as-a-Service built for developers.",
+
+  description:
+    "urBackend is an open-source, MongoDB-native Backend-as-a-Service (BaaS) that gives developers a unified REST API, RLS-based authorization, and a dashboard, while letting them bring their own MongoDB (BYODB), so user data never touches urBackend's servers.",
+
+  heroImage: "/orgs/urBackend.png",
+
+  website: "https://urbackend.in",
+  chat: "https://discord.gg/CXJjvJkNWn",
+  repo: "https://github.com/geturbackend/urBackend",
+  email: "yash@urbackend.in",
+
+  focusAreas: [
+    "Node.js",
+    "TypeScript",
+    "React",
+    "MongoDB",
+    "Backend Development",
+    "REST APIs",
+    "Model Context Protocol (MCP)",
+    "OpenAPI",
+    "Docker",
+    "DevOps",
+    "Frontend SDK Development",
+    "Developer Experience",
+    "AI Integration",
+    "Self-Hosting",
+    "Accessibility",
+  ],
+
+  stats: [],
+
+  contacts: [
+    {
+      label: "Website",
+      value: "urbackend.in",
+      href: "https://urbackend.in",
+    },
+    {
+      label: "Documentation",
+      value: "docs.urbackend.in",
+      href: "https://docs.urbackend.in/introduction",
+    },
+    {
+      label: "GitHub",
+      value: "github.com/geturbackend/urBackend",
+      href: "https://github.com/geturbackend/urBackend",
+    },
+    {
+      label: "Discord",
+      value: "urBackend Community",
+      href: "https://discord.gg/CXJjvJkNWn",
+    },
+    {
+      label: "Email",
+      value: "yash@urbackend.in",
+      href: "mailto:yash@urbackend.in",
+    },
+    {
+      label: "Point of Contact",
+      value: "Yash Pouranik",
+    },
+    {
+      label: "LinkedIn",
+      value: "Yash Pouranik",
+      href: "https://www.linkedin.com/in/yash-pouranik30",
+    },
+  ],
+
+  mentors: [
+    {
+      name: "Yash Pouranik",
+      desc:
+        "Founder and Maintainer of urBackend. He will mentor the MCP Server and OpenAPI Spec project, along with the React SDK v2 project, providing proposal reviews, coding guidance, weekly check-ins and final evaluation.",
+      email: "yash@urbackend.in",
+      linkedin: "https://www.linkedin.com/in/yash-pouranik30",
+    },
+    {
+      name: "Nitin Kumar Yadav",
+      desc:
+        "Maintainer of urBackend. He will primarily mentor the Self-Hosting and Zero-Cloud Dev Mode project, with secondary mentoring responsibilities for the React SDK v2 project. He will provide proposal reviews, coding guidance, weekly check-ins and final evaluation.",
+      email: "nitinyadav8675@gmail.com",
+      linkedin: "https://www.linkedin.com/in/nitin-kumar-yadav-engine",
+    },
+  ],
+
+  projects: [
+    {
+      title: "urBackend MCP Server + OpenAPI Spec",
+
+      description:
+        "Build an OpenAPI 3.1 specification for urBackend's public API and develop an official, read-only-by-default Model Context Protocol (MCP) server. The MCP server will allow AI-assisted development tools to inspect project collections, schemas and RLS modes, and run dry-run queries, with secret masking and explicit write confirmation safeguards.",
+
+      tech: [
+        "Node.js",
+        "TypeScript",
+        "Zod",
+        "MCP SDK",
+        "OpenAPI 3.1",
+        "REST APIs",
+        "Git",
+        "GitHub",
+      ],
+
+      problemStatement:
+        "urBackend's public-api has no machine-readable API contract (no OpenAPI/Swagger spec found in the repo), and no official MCP server exists yet, even though packages/common already uses Zod for most request validation and the CLI's generate command already turns schemas into typed .d.ts files. Supabase and Neon have official MCP servers for AI-native IDEs (Cursor, Claude Code, Windsurf); urBackend does not. This blocks AI-assisted development against urBackend and is also a prerequisite for a future Mobile SDK.",
+
+      focusArea:
+        "Backend API contracts, developer experience tooling and AI integration.",
+
+      contributionGuide:
+        "Students are expected to:\n\n1. Generate an OpenAPI 3.1 spec for public-api routes by reusing existing Zod schemas (@asteasolutions/zod-to-openapi) for Auth, Mail and Schema endpoints, and manually annotate dynamic /:collectionName CRUD routes and their RLS-dependent auth rules (pk_live_ vs sk_live_).\n2. Build sdks/urbackend-mcp: a read-only-by-default MCP server exposing tools to inspect project collections, schemas and RLS modes, and run dry-run (read-only) queries, reusing logic from the CLI's generate / pull commands.\n3. Add secret-masking and an explicit write-confirmation flag before any write tool is ever exposed.\n4. Add integration tests and a setup guide for Cursor, Claude Code and Antigravity.\n\nMilestones (Winter of Code 6.0):\n\n• Weeks 1–4: OpenAPI spec for Auth, Schema and Mail routes (Zod-derived), with manual annotation for Data CRUD routes.\n• Weeks 5–9: sdks/urbackend-mcp skeleton with read-only tools (list collections, get schema, get RLS mode, dry-run query) and secret masking.\n• Weeks 10–12: Tests, setup documentation and example client configuration.\n\nNot in scope: Write-capable MCP tools, webhook-delivery diagnosis tool (future work), and full per-project dynamic OpenAPI generation at runtime.\n\nQualifying task: Submit a PR adding one Zod-derived OpenAPI schema for an existing Auth route (e.g. /api/userAuth/signup).",
+
+      githubLink: "https://github.com/geturbackend/urBackend",
+    },
+    {
+      title: "urBackend React SDK v2",
+
+      description:
+        "Improve the existing urBackend React SDK with a consistent CSS-variable-based theming system, Next.js App Router-safe session handling, improved hook ergonomics, expanded test coverage and a v1 to v2 migration guide.",
+
+      tech: [
+        "TypeScript",
+        "React 17+",
+        "Vitest",
+        "tsup",
+        "CSS",
+        "Next.js",
+        "Git",
+        "GitHub",
+      ],
+
+      problemStatement:
+        "@urbackend/react (v0.2.7) already ships useAuth, useUser, useDb, useStorage, UrAuth, UrUserButton, ProtectedRoute and GuestRoute, but all styling is inline React.CSSProperties with no theming system in UrUserButton (hardcoded colors), no Next.js/SSR-safe session handling, and only 2 test files. The backend already supports session listing/revocation internally (session.manager.js, admin routes in dashboard-api) but has no end-user-facing endpoint, so a full session-management UI is out of reach this cycle.",
+
+      focusArea:
+        "Frontend SDK development, developer experience and accessibility.",
+
+      contributionGuide:
+        "Students are expected to:\n\n1. Add a consistent theming system (CSS variables) across UrAuth and UrUserButton. Currently only UrAuth supports theme / colors / branding.\n2. Add a Next.js App Router-safe session helper (cookie-based, no window / localStorage dependency), as the SDK currently hard-depends on browser APIs.\n3. Expand hook ergonomics with consistent loading/error states and auto token refresh, and expand test coverage beyond the current 2 files.\n4. Write a v1 → v2 migration guide.\n\nMilestones (Winter of Code 6.0):\n\n• Weeks 1–3: Theming system across both components and tests.\n• Weeks 4–7: Next.js SSR-safe session helper and example.\n• Weeks 8–10: Hook cleanup, expanded test suite and migration guide.\n\nNot in scope: MFA, end-user session list/revoke UI (blocked on a new backend endpoint), and Storybook.\n\nNote for mentors: GET/DELETE /api/userAuth/sessions is a small addition (2 backend files: userAuth.js + userAuth.controller.js), since getUserActiveSessions / revokeSessionChain already exist. If a mentor ships that endpoint before the program starts, session UI can be added as a stretch goal.\n\nQualifying task: Submit a PR adding CSS-variable theming to UrUserButton matching UrAuth's existing colors prop shape.",
+
+      githubLink: "https://github.com/geturbackend/urBackend",
+    },
+    {
+      title: "urBackend Self-Hosting & Zero-Cloud Dev Mode",
+
+      description:
+        "Improve urBackend's self-hosting experience by completing Docker Compose configuration, introducing environment-driven configuration, adding local storage and email adapters, validating environment variables at startup, and providing a self-hosting guide with CI smoke tests.",
+
+      tech: [
+        "Docker",
+        "Docker Compose",
+        "Node.js",
+        "Zod",
+        "MongoDB",
+        "Redis",
+        "DevOps",
+        "Git",
+        "GitHub",
+      ],
+
+      problemStatement:
+        "docker-compose.yml is missing apps/consumer and apps/python-service (both optional for core auth/CRUD, but undocumented as such), frontend build args hardcode http://localhost:*, and 10 source files hardcode urbackend.in emails/URLs as fallbacks. Storage (Supabase) and Email (Resend) are called directly with no local/offline adapter, so a fresh contributor or self-hoster needs external Supabase + Resend accounts just to test signup/OTP flows locally.",
+
+      focusArea:
+        "DevOps, backend configuration and developer experience.",
+
+      contributionGuide:
+        "Students are expected to:\n\n1. Add apps/consumer and apps/python-service to docker-compose.yml as optional profiles (both are non-core: exports and AI features respectively).\n2. Replace hardcoded localhost build args with configurable values; replace hardcoded urbackend.in emails/URLs across 10 source locations with environment-driven configuration.\n3. Add a local filesystem storage adapter as a drop-in alternative to the direct Supabase calls in storage.manager.js.\n4. Add a local console/JSON mail-catcher as a drop-in alternative to the direct Resend calls in emailService.js.\n5. Add startup environment validation with clear error messages for missing feature-gated variables.\n6. Write/update the self-hosting guide and add a CI smoke test that brings the stack up and hits /api/health.\n\nMilestones (Winter of Code 6.0):\n\n• Weeks 1–4: Docker Compose completeness (consumer + python-service as optional profiles), config-driven URLs and environment validation.\n• Weeks 5–9: Local storage adapter and local mail-catcher adapter (feature-gated fallback to Supabase/Resend).\n• Weeks 10–12: Self-hosting guide, CI smoke test and cleanup of remaining hardcoded urbackend.in strings.\n\nNot in scope: Helm chart, ub dev one-command emulator, ub diff / ub migrate schema migrations (future work).\n\nQualifying task: Submit a PR adding apps/consumer as an optional profile in docker-compose.yml.",
+
+      githubLink: "https://github.com/geturbackend/urBackend",
+    },
+  ],
+},
 
 };

@@ -184,5 +184,107 @@
     "email": "hello@tavotto.com",
     "twitter": ""
   }
-}
+},
+
+
+  {
+    "name": "urBackend MCP Server + OpenAPI Spec",
+    "developer": "urBackend",
+    "desc": "urBackend is an open-source, MongoDB-native Backend-as-a-Service (BaaS) that gives developers a unified REST API, RLS-based authorization, and a dashboard — while letting them bring their own MongoDB (BYODB), so user data never touches urBackend's servers.\n\nWebsite: https://urbackend.in\nDocs: https://docs.urbackend.in/introduction\nGitHub: https://github.com/geturbackend/urBackend\nLicense: AGPL-3.0 (core); MIT ( @urbackend/sdk , examples/* )\nDiscord: https://discord.gg/CXJjvJkNWn\n\nProject 1 — urBackend MCP Server + OpenAPI Spec\nRepo: https://github.com/geturbackend/urBackend\nTech stack: Node.js, TypeScript, Zod, MCP SDK (stdio / StreamableHTTP)\n\nProblem statement\nurBackend's public-api has no machine-readable API contract (no OpenAPI/Swagger spec found in the repo), and no official MCP server exists yet — even though packages/common already uses Zod for most request validation and the CLI's generate command already turns schemas into typed .d.ts files. Supabase and Neon have official MCP servers for AI-native IDEs (Cursor, Claude Code, Windsurf); urBackend does not. This blocks AI-assisted development against urBackend and is also a prerequisite for a future Mobile SDK.\n\nFocus areas: Backend (API contracts), DX tooling, AI integration\n\nStudent contribution plan\n1. Generate an OpenAPI 3.1 spec for public-api routes by reusing existing Zod schemas ( @asteasolutions/zod-to-openapi ) for Auth, Mail, and Schema endpoints; manually annotate the dynamic /:collectionName CRUD routes and their RLS-dependent auth rules ( pk_live_ vs sk_live_ ).\n2. Build sdks/urbackend-mcp : a read-only-by-default MCP server exposing tools to inspect project collections/schemas/RLS modes and run dry-run (read-only) queries, reusing logic from the CLI's generate / pull commands.\n3. Add secret-masking and an explicit write-confirmation flag before any write tool is ever exposed; add integration tests and a setup guide for Cursor/Claude Code/Antigravity.\n\nMilestones (~90h / 12 weeks)\nWeeks 1–4: OpenAPI spec for Auth, Schema, Mail routes (Zod-derived) + manual annotation for Data CRUD routes.\nWeeks 5–9: sdks/urbackend-mcp skeleton — read-only tools (list collections, get schema, get RLS mode, dry-run query), secret masking.\nWeeks 10–12: Tests, setup docs, example client config.\n\nNot in scope: Write-capable MCP tools, webhook-delivery diagnosis tool (future work), full per-project dynamic OpenAPI generation at runtime.\n\nQualifying task: Submit a PR adding one Zod-derived OpenAPI schema for an existing Auth route (e.g. /api/userAuth/signup ).\n\nCommon (applies to all 3 projects)\n• Risky files — contributors should not touch directly: userAuth.controller.js , refreshToken.js , session.manager.js , encryption.js , authorizeReadOperation.js , authorizeWriteOperation.js , blockUsersCollectionDataAccess.js .\n• CI: frontend-lint , dashboard-api-tests , public-api-tests , sdk-tests already run on PRs.\n• Setup: Node.js v18+/v20+, local MongoDB (ReplicaSet rs0 ) + Redis required; npm install → cp .env.example .env → npm run dev .\n\nMentors & Point of Contact\nYash Pouranik — Founder & Maintainer — Projects mentoring: MCP + OpenAPI, React SDK v2 — Availability: Proposal review, coding guidance, weekly check-ins, final evaluation\nOrganisation Point of Contact: Yash Pouranik (Founder & Maintainer) — yash@urbackend.in / Discord: yashuu9274 / LinkedIn: linkedin.com/in/yash-pouranik30",
+    "techstack": [
+      "Node.js",
+      "TypeScript",
+      "Zod",
+      "MCP SDK (stdio / StreamableHTTP)"
+    ],
+    "github": "https://github.com/geturbackend/urBackend",
+    "mentors": [
+      {
+        "name": "Yash Pouranik",
+        "socials": {
+          "linkedin": "https://linkedin.com/in/yash-pouranik30",
+          "discord": "yashuu9274",
+          "email": "yash@urbackend.in",
+          "twitter": ""
+        }
+      }
+    ],
+    "socials": {
+      "linkedin": "",
+      "discord": "https://discord.gg/CXJjvJkNWn",
+      "email": "yash@urbackend.in",
+      "twitter": ""
+    }
+  },
+
+
+  {
+    "name": "urBackend React SDK v2",
+    "developer": "urBackend",
+    "desc": "urBackend is an open-source, MongoDB-native Backend-as-a-Service (BaaS) that gives developers a unified REST API, RLS-based authorization, and a dashboard — while letting them bring their own MongoDB (BYODB), so user data never touches urBackend's servers.\n\nWebsite: https://urbackend.in\nDocs: https://docs.urbackend.in/introduction\nGitHub: https://github.com/geturbackend/urBackend\nLicense: AGPL-3.0 (core); MIT ( @urbackend/sdk , examples/* )\nDiscord: https://discord.gg/CXJjvJkNWn\n\nProject 2 — urBackend React SDK v2 (short-term project)\nRepo: https://github.com/geturbackend/urBackend ( sdks/urbackend-react )\nTech stack: TypeScript, React 17+, Vitest, tsup\n\nProblem statement\n@urbackend/react (v0.2.7) already ships useAuth , useUser , useDb , useStorage , UrAuth , UrUserButton , ProtectedRoute , and GuestRoute — but all styling is inline React.CSSProperties with no theming system in UrUserButton (hardcoded colors), no Next.js/SSR-safe session handling, and only 2 test files. The backend already supports session listing/revocation internally ( session.manager.js , admin routes in dashboard-api ) but has no end-user-facing endpoint, so a full session-management UI is out of reach this cycle.\n\nFocus areas: Frontend SDK, DX, accessibility\n\nStudent contribution plan\n1. Add a consistent theming system (CSS variables) across UrAuth and UrUserButton — currently only UrAuth supports theme / colors / branding .\n2. Add a Next.js App Router-safe session helper (cookie-based, no window / localStorage dependency) — currently SDK hard-depends on browser APIs.\n3. Expand hook ergonomics: consistent loading/error states, auto token refresh; expand test coverage beyond the current 2 files.\n4. Write a v1 → v2 migration guide.\n\nMilestones (~60–70h / short-term)\nWeeks 1–3: Theming system across both components; tests.\nWeeks 4–7: Next.js SSR-safe session helper + example.\nWeeks 8–10: Hook cleanup, expanded test suite, migration guide.\n\nNot in scope: MFA, end-user session list/revoke UI (blocked on a new backend endpoint — see note below), Storybook.\n\nNote for mentors: GET/DELETE /api/userAuth/sessions is a small addition (2 backend files — userAuth.js + userAuth.controller.js — since getUserActiveSessions / revokeSessionChain already exist). If a mentor ships that endpoint before the program starts, session UI can be added as a stretch goal.\n\nQualifying task: Submit a PR adding CSS-variable theming to UrUserButton matching UrAuth 's existing colors prop shape.\n\nCommon (applies to all 3 projects)\n• Risky files — contributors should not touch directly: userAuth.controller.js , refreshToken.js , session.manager.js , encryption.js , authorizeReadOperation.js , authorizeWriteOperation.js , blockUsersCollectionDataAccess.js .\n• CI: frontend-lint , dashboard-api-tests , public-api-tests , sdk-tests already run on PRs.\n• Setup: Node.js v18+/v20+, local MongoDB (ReplicaSet rs0 ) + Redis required; npm install → cp .env.example .env → npm run dev .\n\nMentors & Point of Contact\nYash Pouranik — Founder & Maintainer — Projects mentoring: MCP + OpenAPI, React SDK v2 — Availability: Proposal review, coding guidance, weekly check-ins, final evaluation\nNitin Kumar Yadav — Maintainer — Projects mentoring: Self-Hosting & Zero-Cloud Dev Mode (primary), React SDK v2 (secondary) — Availability: Proposal review, coding guidance, weekly check-ins, final evaluation\nOrganisation Point of Contact: Yash Pouranik (Founder & Maintainer) — yash@urbackend.in / Discord: yashuu9274 / LinkedIn: linkedin.com/in/yash-pouranik30",
+    "techstack": [
+      "TypeScript",
+      "React 17+",
+      "Vitest",
+      "tsup"
+    ],
+    "github": "https://github.com/geturbackend/urBackend",
+    "mentors": [
+      {
+        "name": "Yash Pouranik",
+        "socials": {
+          "linkedin": "https://linkedin.com/in/yash-pouranik30",
+          "discord": "yashuu9274",
+          "email": "yash@urbackend.in",
+          "twitter": ""
+        }
+      },
+      {
+        "name": "Nitin Kumar Yadav",
+        "socials": {
+          "linkedin": "https://linkedin.com/in/nitin-kumar-yadav-engine",
+          "discord": "nitin1234_35172",
+          "email": "nitinyadav8675@gmail.com",
+          "twitter": ""
+        }
+      }
+    ],
+    "socials": {
+      "linkedin": "",
+      "discord": "https://discord.gg/CXJjvJkNWn",
+      "email": "yash@urbackend.in",
+      "twitter": ""
+    }
+  },
+
+
+  {
+    "name": "urBackend Self-Hosting & Zero-Cloud Dev Mode",
+    "developer": "urBackend",
+    "desc": "urBackend is an open-source, MongoDB-native Backend-as-a-Service (BaaS) that gives developers a unified REST API, RLS-based authorization, and a dashboard — while letting them bring their own MongoDB (BYODB), so user data never touches urBackend's servers.\n\nWebsite: https://urbackend.in\nDocs: https://docs.urbackend.in/introduction\nGitHub: https://github.com/geturbackend/urBackend\nLicense: AGPL-3.0 (core); MIT ( @urbackend/sdk , examples/* )\nDiscord: https://discord.gg/CXJjvJkNWn\n\nProject 3 — urBackend Self-Hosting & Zero-Cloud Dev Mode\nRepo: https://github.com/geturbackend/urBackend\nTech stack: Docker, Docker Compose, Node.js, Zod (env validation)\n\nProblem statement\ndocker-compose.yml is missing apps/consumer and apps/python-service (both optional for core auth/CRUD, but undocumented as such), frontend build args hardcode http://localhost:* ( docker-compose.yml , web-dashboard/Dockerfile ), and 10 source files hardcode urbackend.in emails/URLs as fallbacks. Storage (Supabase) and Email (Resend) are called directly with no local/offline adapter, so a fresh contributor or self-hoster needs external Supabase + Resend accounts just to test signup/OTP flows locally.\n\nFocus areas: DevOps, backend config, DX\n\nStudent contribution plan\n1. Add apps/consumer and apps/python-service to docker-compose.yml as optional profiles (both are non-core: exports and AI features respectively).\n2. Replace hardcoded localhost build args with configurable values; replace hardcoded urbackend.in emails/URLs (10 locations across mail.controller.js , project.controller.js , emailService.js , UsageQuota.jsx , Footer.jsx , Dashboard.jsx , api.js , publicEmailQueue.js , constants.ts , promotional-emails.js ) with env-driven config.\n3. Add a local filesystem storage adapter as a drop-in alternative to the direct Supabase calls in storage.manager.js .\n4. Add a local console/JSON mail-catcher as a drop-in alternative to the direct Resend calls in emailService.js .\n5. Add startup env validation (currently only MONGO_URL / PORT / REDIS_URL are validated) with clear error messages for missing feature-gated vars.\n6. Write/update the self-hosting guide; add a CI smoke test that brings the stack up and hits /api/health .\n\nMilestones (~90h / 12 weeks)\nWeeks 1–4: Docker Compose completeness (consumer + python-service as optional profiles), config-driven URLs, env validation.\nWeeks 5–9: Local storage adapter + local mail-catcher adapter (feature-gated fallback to Supabase/Resend).\nWeeks 10–12: Self-hosting guide, CI smoke test, cleanup of remaining hardcoded urbackend.in strings.\n\nNot in scope: Helm chart, ub dev one-command emulator, ub diff / ub migrate schema migrations (future work).\n\nQualifying task: Submit a PR adding apps/consumer as an optional profile in docker-compose.yml .\n\nCommon (applies to all 3 projects)\n• Risky files — contributors should not touch directly: userAuth.controller.js , refreshToken.js , session.manager.js , encryption.js , authorizeReadOperation.js , authorizeWriteOperation.js , blockUsersCollectionDataAccess.js .\n• CI: frontend-lint , dashboard-api-tests , public-api-tests , sdk-tests already run on PRs.\n• Setup: Node.js v18+/v20+, local MongoDB (ReplicaSet rs0 ) + Redis required; npm install → cp .env.example .env → npm run dev .\n\nMentors & Point of Contact\nNitin Kumar Yadav — Maintainer — Projects mentoring: Self-Hosting & Zero-Cloud Dev Mode (primary), React SDK v2 (secondary) — Availability: Proposal review, coding guidance, weekly check-ins, final evaluation\nOrganisation Point of Contact: Yash Pouranik (Founder & Maintainer) — yash@urbackend.in / Discord: yashuu9274 / LinkedIn: linkedin.com/in/yash-pouranik30",
+    "techstack": [
+      "Docker",
+      "Docker Compose",
+      "Node.js",
+      "Zod (env validation)"
+    ],
+    "github": "https://github.com/geturbackend/urBackend",
+    "mentors": [
+      {
+        "name": "Nitin Kumar Yadav",
+        "socials": {
+          "linkedin": "https://linkedin.com/in/nitin-kumar-yadav-engine",
+          "discord": "nitin1234_35172",
+          "email": "nitinyadav8675@gmail.com",
+          "twitter": ""
+        }
+      }
+    ],
+    "socials": {
+      "linkedin": "",
+      "discord": "https://discord.gg/CXJjvJkNWn",
+      "email": "yash@urbackend.in",
+      "twitter": ""
+    }
+  }
 ]
