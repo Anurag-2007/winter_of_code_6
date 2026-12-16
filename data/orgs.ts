@@ -1384,5 +1384,99 @@ keterlabs: {
 },
 
 
+// holon-run
+
+holonrun: {
+  name: "holon-run",
+  tagline: "An open-source, local-first runtime for always-on AI agents.",
+
+  description:
+    "holon-run builds Holon, an open-source, local-first runtime for always-on AI agents. Written in Rust, it gives agents durable identity and work state, event-driven wait/wake, explicit trust and provenance boundaries, and local tool, shell and worktree execution on the user's own machine.",
+
+  heroImage: "/orgs/Holon-Run.png",
+
+  website: "https://holon.run/",
+  chat: "",
+  repo: "https://github.com/holon-run/holon",
+  email: "jolestar@gmail.com",
+
+  focusAreas: [
+    "Rust",
+    "TypeScript",
+    "MCP",
+    "AI Agents",
+    "Event-driven Systems",
+    "Plugin Development",
+    "Integration Testing",
+    "Documentation",
+  ],
+
+  stats: [],
+
+  contacts: [
+    {
+      label: "Website",
+      value: "github.com/holon-run",
+      href: "https://github.com/holon-run",
+    },
+    {
+      label: "GitHub",
+      value: "github.com/holon-run/holon",
+      href: "https://github.com/holon-run/holon",
+    },
+    {
+      label: "Email",
+      value: "jolestar@gmail.com",
+      href: "mailto:jolestar@gmail.com",
+    },
+    {
+      label: "Discord",
+      value: "jolestar",
+    },
+    {
+      label: "Point of Contact",
+      value: "jolestar",
+    },
+  ],
+
+  mentors: [
+    {
+      name: "jolestar",
+      desc:
+        "Jolestar (GitHub: jolestar) is an open-source developer and a core contributor to holon-run, including Holon — a local-first runtime for always-on AI agents written in Rust — and uxc. His background spans cloud infrastructure, Kubernetes and Move-based blockchains; he currently focuses on AI agent execution and tool-calling layers.",
+      discord: "jolestar",
+      email: "jolestar@gmail.com",
+    },
+  ],
+
+  projects: [
+    {
+      title: "MCP Event Plugin for Holon",
+
+      description:
+        "Holon already has the host half of an event-plugin architecture: Holon acts as the MCP client that subscribes to an external MCP server advertising the Events extension, and commits accepted inbound occurrences into a durable inbox that wakes agents. This project adds a working first-party MCP event plugin to Holon and makes it the reference example for the mechanism.",
+
+      tech: [
+        "MCP",
+        "MCP Events extension",
+        "Rust",
+        "TypeScript",
+      ],
+
+      problemStatement:
+        "Holon already has the host half of an event-plugin architecture: Holon acts as the MCP client that subscribes to an external MCP server advertising the Events extension, and commits accepted inbound occurrences into a durable inbox that wakes agents. What Holon does not have is a first-party plugin on the other side of that wire, honest documentation for writing one, and any repeatable way to check that a plugin and the host agree on the same contract.\n\nThe goal of this project is to add a working MCP event plugin to Holon and make that plugin the reference example for the mechanism: a real external event source (for example a local directory watcher or a synthetic CI feed) exposed as a standard MCP server, installable and subscribable through Holon's existing configuration flow, and verified end-to-end against the Holon host.\n\nScope is intentionally kept at the level of \"one plugin, done properly, documented, and connected to a real source\", rather than a generalized plugin framework. The plugin contract itself is still evolving, so the project is expected to track the contract as it settles rather than freeze an interface up front: part of the work is feeding back what building a second implementation reveals about the contract.",
+
+      focusArea:
+        "Implementing the MCP Events extension as a plugin author, from the published contract rather than from Holon's internals.\n\nMaking the plugin a real, installable artifact: configuration, credentials handling, and subscription through Holon's existing surfaces.\n\nVerifying the host/plugin boundary from the outside, over the transports Holon actually supports.\n\nDocumenting the plugin for the next author, and reporting contract ambiguities found while building it.",
+
+      contributionGuide:
+        "What a student will work on: build the first-party MCP event plugin for Holon against the published Events extension contract, wire it into Holon's existing configuration and subscription flow, verify it end-to-end against a real event source, and document it as the reference plugin for the next author.\n\nWhat a student will actually learn: how to implement a protocol-surfaced integration from the outside — reading a spec instead of an implementation, building an MCP server, and discovering where a still-moving contract is underspecified. The student will also learn the discipline of verifying a live system end-to-end rather than against a local mock, and how to report the difference between \"the plugin is wrong\" and \"the contract is unclear\".\n\nPrimary Issue: not assigned at application time — the module is still evolving, and the concrete issue will be opened with the mentor during Community Bonding based on the codebase state at that time.\n\nWork happens in https://github.com/holon-run/holon. Read CONTRIBUTING.md, AGENTS.md, and docs/rfcs/mcp-event-plugin-contract.md first; run make ci before opening a PR. Small, reviewable PRs with tests/docs in the same change are the expected shape. Discussions happen in the repository's issues and in the project's community channel.\n\nMilestones (6 weeks, indicative):\n\nM1 (Week 1): Read the MCP Events extension and Holon's host-side contract; agree on the concrete event source and plugin shape with the mentor. Acceptance: A short design note: chosen source, transports, and the list of open contract questions.\n\nM2 (Week 2): Plugin skeleton: MCP server advertising the Events extension, discoverable by the Holon host. Acceptance: Host discovers the plugin and lists its event streams.\n\nM3 (Week 3): Inbound delivery path working end-to-end against a real source. Acceptance: New upstream occurrences reliably arrive in Holon and wake an agent once each.\n\nM4 (Week 4): Robustness pass: reconnects, duplicate delivery, and plugin restart. Acceptance: No lost or duplicated events across a reconnect; behaviour documented.\n\nM5 (Week 5): Installation and documentation: installable via Holon's config flow, a guide under docs/website/guides/. Acceptance: A second person can follow the guide and get events flowing.\n\nM6 (Week 6): Review and handover: contract findings filed as issues/PR, plugin merged or in review with a green CI shard. Acceptance: Findings documented; every known limitation has a linked issue.",
+
+      githubLink: "https://github.com/holon-run/holon",
+    },
+  ],
+},
+
+
 
 };

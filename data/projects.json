@@ -565,5 +565,31 @@
       "email": "tabrez@realitykernel.dev",
       "twitter": ""
     }
+  },
+
+
+  {
+  "name": "MCP Event Plugin for Holon",
+  "developer": "holon-run",
+  "desc": "Project Name: MCP Event Plugin for Holon\n\nRepository: https://github.com/holon-run/holon\n\nTech stack: MCP (2026-07-28) + the MCP Events extension (io.modelcontextprotocol/events, SEP-3415); plugin language open (Rust or TypeScript); Holon host side is Rust\n\nProblem statement\nHolon already has the host half of an event-plugin architecture: Holon acts as the MCP client that subscribes to an external MCP server advertising the Events extension, and commits accepted inbound occurrences into a durable inbox that wakes agents. What Holon does not have is a first-party plugin on the other side of that wire, honest documentation for writing one, and any repeatable way to check that a plugin and the host agree on the same contract.\n\nThe goal of this project is to add a working MCP event plugin to Holon and make that plugin the reference example for the mechanism: a real external event source (for example a local directory watcher or a synthetic CI feed) exposed as a standard MCP server, installable and subscribable through Holon's existing configuration flow, and verified end-to-end against the Holon host.\n\nScope is intentionally kept at the level of \"one plugin, done properly, documented, and connected to a real source\", rather than a generalized plugin framework. The plugin contract itself is still evolving, so the project is expected to track the contract as it settles rather than freeze an interface up front: part of the work is feeding back what building a second implementation reveals about the contract.\n\nFocus areas\n• Implementing the MCP Events extension as a plugin author, from the published contract rather than from Holon's internals\n• Making the plugin a real, installable artifact: configuration, credentials handling, and subscription through Holon's existing surfaces\n• Verifying the host/plugin boundary from the outside, over the transports Holon actually supports\n• Documenting the plugin for the next author, and reporting contract ambiguities found while building it\n\nStudent contribution guide\nWhat a student will work on: build the first-party MCP event plugin for Holon against the published Events extension contract, wire it into Holon's existing configuration and subscription flow, verify it end-to-end against a real event source, and document it as the reference plugin for the next author.\n\nWhat a student will actually learn: how to implement a protocol-surfaced integration from the outside — reading a spec instead of an implementation, building an MCP server, and discovering where a still-moving contract is underspecified. The student will also learn the discipline of verifying a live system end-to-end rather than against a local mock, and how to report the difference between \"the plugin is wrong\" and \"the contract is unclear\".\n\nPrimary Issue: not assigned at application time — the module is still evolving, and the concrete issue will be opened with the mentor during Community Bonding based on the codebase state at that time.\n\nIndicative milestones (6 weeks)\n\nM1 | Week 1\nDeliverable: Read the MCP Events extension and Holon's host-side contract; agree on the concrete event source and plugin shape with the mentor\nAcceptance: A short design note: chosen source, transports, and the list of open contract questions\n\nM2 | Week 2\nDeliverable: Plugin skeleton: MCP server advertising the Events extension, discoverable by the Holon host\nAcceptance: Host discovers the plugin and lists its event streams\n\nM3 | Week 3\nDeliverable: Inbound delivery path working end-to-end against a real source\nAcceptance: New upstream occurrences reliably arrive in Holon and wake an agent once each\n\nM4 | Week 4\nDeliverable: Robustness pass: reconnects, duplicate delivery, and plugin restart\nAcceptance: No lost or duplicated events across a reconnect; behaviour documented\n\nM5 | Week 5\nDeliverable: Installation and documentation: installable via Holon's config flow, a guide under docs/website/guides/\nAcceptance: A second person can follow the guide and get events flowing\n\nM6 | Week 6\nDeliverable: Review and handover: contract findings filed as issues/PR, plugin merged or in review with a green CI shard\nAcceptance: Findings documented; every known limitation has a linked issue\n\nContribution guidelines\nWork happens in https://github.com/holon-run/holon. Read CONTRIBUTING.md, AGENTS.md, and docs/rfcs/mcp-event-plugin-contract.md first; run make ci before opening a PR. Small, reviewable PRs with tests/docs in the same change are the expected shape. Discussions happen in the repository's issues and in the project's community channel.",
+  "techstack": ["MCP", "MCP Events extension", "Rust", "TypeScript"],
+  "github": "https://github.com/holon-run/holon",
+  "mentors": [
+    {
+      "name": "jolestar",
+      "socials": {
+        "linkedin": "",
+        "discord": "jolestar",
+        "email": "jolestar@gmail.com",
+        "twitter": ""
+      }
+    }
+  ],
+  "socials": {
+    "linkedin": "",
+    "discord": "jolestar",
+    "email": "jolestar@gmail.com",
+    "twitter": ""
   }
+}
 ]

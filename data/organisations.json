@@ -32,5 +32,10 @@
     {
         "name": "KETER LABS",
         "website": "/orgsPage/keterlabs"
+    },
+
+    {
+        "name": "Holon-Run",
+        "website": "/orgsPage/holonrun"
     }
 ]
