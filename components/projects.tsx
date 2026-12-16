@@ -3,6 +3,7 @@ import projectcard from "../public/projectcard.svg";
 import projectbanner from "../public/projectbanner.svg";
 import projectmodal from "../public/projectmodal.svg";
 import { useState, useMemo, useRef, useEffect } from "react";
+import { createPortal } from "react-dom";
 import discordlogo from "../public/discord_proj.svg";
 import linkedinlogo from "../public/linkedin_proj.svg";
 import twitterlogo from "../public/twitter_proj.svg";
@@ -37,6 +38,87 @@ const asset = {
   linkedin: linkedinlogo,
   twitter: twitterlogo,
   email: emaillogo,
+};
+
+// Discord has no profile URL we can link to, so show the username on hover
+// and copy it to the clipboard on click.
+const DiscordCopy = ({ username }: { username: string }) => {
+  const [hovered, setHovered] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [pos, setPos] = useState({ x: 0, y: 0 });
+  const btnRef = useRef<HTMLButtonElement>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timer.current) clearTimeout(timer.current);
+    };
+  }, []);
+
+  const showTip = () => {
+    const r = btnRef.current?.getBoundingClientRect();
+    if (r) setPos({ x: r.left + r.width / 2, y: r.top });
+    setHovered(true);
+  };
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(username);
+    } catch {
+      // fallback for browsers/contexts without the clipboard API
+      const ta = document.createElement("textarea");
+      ta.value = username;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    }
+    setCopied(true);
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = setTimeout(() => setCopied(false), 2000);
+  };
+
+  return (
+    <>
+      <button
+        ref={btnRef}
+        type="button"
+        onClick={copy}
+        onMouseEnter={showTip}
+        onMouseLeave={() => setHovered(false)}
+        onFocus={showTip}
+        onBlur={() => setHovered(false)}
+        aria-label={`Copy Discord username ${username}`}
+        className="w-[15%] min-w-[15px] aspect-square py-[2%] hover:scale-110 duration-700 cursor-pointer"
+      >
+        <Image src={asset.discord} alt="discord" />
+      </button>
+
+      {/* Rendered in a portal so the modal's overflow/clip-path can't cut it off */}
+      {hovered &&
+        createPortal(
+          <div
+            className="fixed z-[70] pointer-events-none px-3 py-1 rounded bg-black border border-brand text-brand font-chakra text-sm whitespace-nowrap"
+            style={{
+              left: pos.x,
+              top: pos.y - 8,
+              transform: "translate(-50%, -100%)",
+            }}
+          >
+            {username}
+          </div>,
+          document.body
+        )}
+
+      {copied &&
+        createPortal(
+          <div className="fixed z-[70] bottom-10 left-1/2 -translate-x-1/2 px-5 py-2 rounded-lg bg-black border-[2px] border-brand text-brand font-chakra text-sm sm:text-base shadow-lg">
+            Discord username copied
+          </div>,
+          document.body
+        )}
+    </>
+  );
 };
 
 const ProjectCard = ({ project }: { project: Project }) => {
@@ -155,6 +237,13 @@ const ProjectCard = ({ project }: { project: Project }) => {
                       {(Object.keys(mentor.socials) as (keyof Socials)[]).map(
                         (key) => {
                           if (!mentor.socials[key]) return null;
+                          if (key === "discord")
+                            return (
+                              <DiscordCopy
+                                key={key}
+                                username={mentor.socials[key]}
+                              />
+                            );
                           var social = mentor.socials[key];
                           if (key == "email") social = "mailto:" + social;
                           return (
@@ -178,7 +267,15 @@ const ProjectCard = ({ project }: { project: Project }) => {
                 {(Object.keys(project.socials) as (keyof Socials)[]).map(
                   (key) => {
                     if (!project.socials[key]) return null;
-                    const social = project.socials[key];
+                    if (key === "discord")
+                      return (
+                        <DiscordCopy
+                          key={key}
+                          username={project.socials[key]}
+                        />
+                      );
+                    let social = project.socials[key];
+if (key === "email") social = "mailto:" + social;
                     return (
                       <a
                         key={key}
