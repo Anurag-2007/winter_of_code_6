@@ -27,5 +27,10 @@
     {
         "name": "C4PUNKS",
         "website": "/orgsPage/c4punks"
+    },
+
+    {
+        "name": "KETER LABS",
+        "website": "/orgsPage/keterlabs"
     }
 ]

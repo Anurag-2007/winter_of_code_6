@@ -497,5 +497,73 @@
       "email": "",
       "twitter": ""
     }
+  },
+  {
+    "name": "Agent Harness Integrations & Policy Presets",
+    "developer": "Keter-Lab",
+    "desc": "Project Name: Agent Harness Integrations & Policy Presets\n\nMake Reality Kernel's containment work out of the box with the agent frameworks students already use, so adopting it is one wrapper, not a week of policy authoring.\n\nRepository: https://github.com/Keter-Lab/reality-kernel\n\nTech stack: Rust (rk-sensor, rk CLI), Python, Go (rk-nri plugin), C with libbpf CO-RE, Linux (BPF LSM), WSL2, GitHub Actions\n\nProblem statement\nAutonomous coding and computer-use agents run with the full permissions of the user who launched them. Containment today is written in the system prompt (\"do not read .env\", \"stay inside this folder\"), and those instructions break under edge cases and prompt injection, because nothing below the model enforces them. Reality Kernel enforces the boundary in the kernel instead, but today each team must wire it up to their own agent harness and hand-write a policy before they see any benefit.\n\nFocus areas\nBackend / systems integration: containment wrappers for popular agent harnesses (LangChain, CrewAI, AutoGen, OpenAI and Anthropic tool runners).\n\nPolicy engineering: default presets in rk init and rk policy suggest for common interpreters and credential paths.\n\nTesting and CI: end-to-end integration tests that verify containment without breaking normal agent workflows.\n\nDocumentation: runnable quickstarts per harness.\n\nStudent contribution guide\nStudents will own one or more harness integrations end to end (wrapper, policy preset, tests and docs) and extend the detection rules that generate a sane default policy for an unfamiliar repository.\n\nWork includes:\n\n1. Build and document new harness integrations with reproducible, runnable examples.\n2. Expand rk policy suggest detection rules for interpreters (python, node, uv, poetry) and credential files (.env, ~/.aws, ~/.ssh, cloud SDK caches).\n3. Write end-to-end integration tests proving an agent still completes its task under containment.\n4. Contribute a quickstart page per harness.\n\nMilestones\n\nCommunity bonding: Environment running via rk doctor; first good first issue merged; integration target chosen with the mentor.\n\nCoding phase: midpoint: One harness integration merged with a working example and passing CI.\n\nCoding phase: end: Second integration or an expanded rk policy suggest ruleset, plus end-to-end tests.\n\nFinal evaluation: Documented, tested integration in main with a quickstart a new user can follow unaided.",
+    "techstack": [
+      "Rust",
+      "Python",
+      "Go",
+      "C",
+      "libbpf CO-RE",
+      "Linux (BPF LSM)",
+      "WSL2",
+      "GitHub Actions"
+    ],
+    "github": "https://github.com/Keter-Lab/reality-kernel",
+    "mentors": [
+      {
+        "name": "Mohd Tabrez Mukadam",
+        "socials": {
+          "linkedin": "https://linkedin.com/in/tabrez-mukadam",
+          "discord": "hunterx461",
+          "email": "tabrez@realitykernel.dev",
+          "twitter": ""
+        }
+      }
+    ],
+    "socials": {
+      "linkedin": "https://www.linkedin.com/company/keter-labs",
+      "discord": "",
+      "email": "tabrez@realitykernel.dev",
+      "twitter": ""
+    }
+  },
+  {
+    "name": "Escape Gauntlet & Audit Compliance Tooling",
+    "developer": "Keter-Lab",
+    "desc": "Project Name: Escape Gauntlet & Audit Compliance Tooling\n\nBuild the evidence layer: a reproducible suite that tries to break out of the sandbox on every kernel, and human-readable proof of what the kernel decided during a run.\n\nRepository: https://github.com/Keter-Lab/reality-kernel\n\nTech stack: Rust, C (libbpf CO-RE), Python (pytest), Linux (BPF LSM, cgroup socket hooks), WSL2, OCSF audit schema, Sigstore/cosign\n\nProblem statement\nA team deploying AI agents needs two things before it can trust a sandbox. First, a reproducible way to test whether an agent can actually break out, because a claim of containment is worth nothing without an adversary trying it on every supported kernel. Second, human-readable proof of what happened during a run, in a form an auditor or a security reviewer will accept. Reality Kernel already writes a hash-chained, OCSF-format audit log and ships rk audit verify; the gap is an adversarial test suite and a reporting path from that log to a document a non-engineer can read.\n\nFocus areas\nEscape Gauntlet: a runnable agent-escape demo suite feeding the CI breakout suite planned for v0.5.0: direct file read, symlink traversal, binary swap, in-memory execution, unapproved egress, unprivileged socket. Every scenario must fail under enforcement, verified in CI today on one kernel; extending it to run across the full supported matrix (5.15–6.18) is real, scoped work for a student to take on.\n\nAudit and compliance: rk audit export produces cryptographically signed PDF compliance reports built from the hash-chained log, with filtering and verification tests.\n\nDiagnostics: rk doctor runs environment checks for bpf_lsm availability, BTF, and WSL2 setup, so a contributor's first failure is a clear message rather than a silent no-op.\n\nTesting and CI: kernel tests run in VMs; conformance cases must pass in both the userspace evaluator and the kernel.\n\nStudent contribution guide\nStudents will think like an attacker and then like an auditor. Each new gauntlet scenario is written as a real escape attempt, wired into CI, and must be demonstrably blocked across the kernel matrix; each audit improvement must survive a verification test.\n\nWork includes:\n\n1. Design and implement new realistic escape scenarios in the Escape Gauntlet, with a test that fails without the containment in place.\n2. Improve rk doctor diagnostics and WSL2 setup checks, including actionable remediation messages.\n3. Enhance rk audit export PDF layout, filtering and verification tests.\n4. Add conformance cases where a scenario touches policy semantics, so the userspace evaluator and the kernel agree.\n\nMilestones\n\nCommunity bonding: rk doctor passing locally; good first issue merged; scenario list agreed with the mentor.\n\nCoding phase: midpoint: Two or more escape scenarios merged and running in CI against the kernel matrix.\n\nCoding phase: end: Remaining scenarios plus either rk doctor diagnostics or rk audit export improvements, with verification tests.\n\nFinal evaluation: Gauntlet scenarios green in CI on every supported kernel, with docs explaining what each one proves.",
+    "techstack": [
+      "Rust",
+      "C",
+      "libbpf CO-RE",
+      "Python",
+      "pytest",
+      "Linux (BPF LSM)",
+      "cgroup socket hooks",
+      "WSL2",
+      "OCSF audit schema",
+      "Sigstore/cosign"
+    ],
+    "github": "https://github.com/Keter-Lab/reality-kernel",
+    "mentors": [
+      {
+        "name": "Mohd Tabrez Mukadam",
+        "socials": {
+          "linkedin": "https://linkedin.com/in/tabrez-mukadam",
+          "discord": "hunterx461",
+          "email": "tabrez@realitykernel.dev",
+          "twitter": ""
+        }
+      }
+    ],
+    "socials": {
+      "linkedin": "https://www.linkedin.com/company/keter-labs",
+      "discord": "",
+      "email": "tabrez@realitykernel.dev",
+      "twitter": ""
+    }
   }
 ]
