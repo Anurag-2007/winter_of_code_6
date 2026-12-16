@@ -849,4 +849,399 @@ urBackend: {
   ],
 },
 
+c4punks: {
+  name: "c4punks",
+  tagline: "",
+  description:
+    "c4punks is an independent open-source systems programming collective building high-performance, deterministic software in plain C (C17). The organisation maintains an integrated systems ecosystem spanning modern web and protocol servers, deterministic memory and scheduling runtimes, retro terminal communication servers, minimalist text editors, and next-generation C-ABI compatible languages.",
+
+  heroImage: "/orgs/C4PUNKS.png",
+  website: "https://c4punks.github.io",
+  chat: "",
+  repo: "https://github.com/c4punks",
+  email: "",
+
+  focusAreas: [],
+
+  stats: [],
+
+  contacts: [
+    {
+      label: "Website",
+      value: "https://c4punks.github.io",
+      href: "https://c4punks.github.io",
+    },
+  ],
+
+  mentors: [
+    {
+      name: "Lee Yunjin",
+      desc: "Lead Mentor for CWIST (including homebrew-cwist), and Primary Mentor for libttak, SSH-Chatter, Namo and Margo. GitHub: @gg582, Email: gzblues61@daum.net.",
+      email: "gzblues61@daum.net",
+    },
+    {
+      name: "Bhumika Gurav",
+      desc: "Co-Mentor for CWIST (including homebrew-cwist). GitHub: @Bhumika-1432006, Email: guravbhumika808@gmail.com.",
+      email: "guravbhumika808@gmail.com",
+    },
+    {
+      name: "DPS0340",
+      desc: "Co-Mentor for CWIST (including homebrew-cwist). GitHub: @DPS0340, Email: optional.int@kakao.com.",
+      email: "optional.int@kakao.com",
+    },
+  ],
+
+  projects: [
+    {
+      title: "CWIST (including homebrew-cwist)",
+      description: `Project 1: CWIST (including homebrew-cwist)
+
+- Project Name: CWIST (C Web development Is Still Trustworthy)
+- Tech Stack:
+  - Languages: C (C17 standard), Shell (Bash), Ruby (Homebrew packaging formulas in homebrew-cwist), WebAssembly / WAT / WIT (wasm32-wasip2, Emscripten).
+  - Build Systems & Tools: GNU Make, GCC, Clang, CMake, pkg-config, Wasmtime, jco, wasi-sdk, Doxygen, wrk.
+  - Vendored & Linked Libraries: BoringSSL (TLS 1.3, ECH, hybrid post-quantum X25519MLKEM768), lsquic (QUIC & HTTP/3 engine), SQLite3 (embedded database engine & connection pool), libcurl (HTTP client), zlib (compression middleware), cJSON, multipart-parser-c, uriparser, usrsctp (WebRTC DataChannels), libttak (deterministic runtime integration, token-bucket rate limiter), mbedTLS & raw-lwIP (bare-metal embedded targets).
+  - Platforms & Architectures: Linux (io_uring, epoll), macOS & BSD (kqueue), WASI 0.2 (wasm32-wasip2), Browser Service Worker, Bare-metal ARM Cortex-M (STM32F769I-DISCO, NUCLEO-H743ZI2).
+- Detailed Project Description:
+  - Problem Statement: Modern web application backends are frequently burdened by heavy garbage-collected runtimes or multi-gigabyte interpreted stacks that obscure memory ownership, induce unpredictable tail latency, and rely on external reverse proxies (e.g., NGINX, Envoy) to terminate modern protocols. In contrast, writing web services in classic C has traditionally required assembling disparate low-level socket loops, managing fragile memory allocations manually, and lacking support for modern protocols (HTTP/2, HTTP/3/QUIC, WebSocket, WebRTC) or edge/bare-metal deployment targets.
+  - Focus Areas:
+    - Native multi-protocol termination (HTTP/1.1, HTTP/2, HTTP/3/QUIC, WebSocket, WebRTC DataChannels, gRPC client/server, Alt-Svc negotiation) within a single binary.
+    - High-throughput asynchronous I/O architectures (C1M event-driven reactor with io_uring, epoll, and kqueue multiplexing versus an opt-in classic thread-per-connection pool).
+    - Edge, Browser, and Embedded execution (compiling identical handler logic to native Linux/macOS, wasm32-wasip2 under Wasmtime using wasi:sockets, browser Service Workers via Emscripten, and bare-metal STM32 microcontrollers via raw-lwIP).
+    - Embedded data persistence and security (SQLite3 ORM with _Generic query macros, CSRF protection, Aho-Corasick WAF-lite, Redis/NATS durable queues).
+    - Packaging and distribution (homebrew-cwist tap management, semantic versioning formulas, LTS backports, static library linking compliance).
+  - Student Contribution Guide (Idea Page):
+    - Starter Tasks:
+      - Write end-to-end integration test cases using cwist_test_client for HTTP status edge cases and malformed header inputs.
+      - Extend OpenAPI 3.0 schema generation (cwist_app_enable_swagger) for complex nested JSON request/response models.
+      - Add automated verification blocks (test do ... end) in homebrew-cwist formulas.
+    - Potential Features & Improvements:
+      - Port and validate bare-metal embedded CWIST support on STM32F429I-DISCO boards using raw-lwIP and bounded streaming responses.
+      - Expand the WebRTC DataChannel browser interop test suite against headless Firefox and Chromium.
+      - Implement enhanced gRPC client channel telemetry and custom retry backoff policies based on gRFC A6.
+      - Optimize WASI 0.2 streaming chunk delivery under the wasi:sockets interface.
+    - Realistic Milestones (Jan–Apr 2027):
+      - Month 1 (Jan 2027): Environment bootstrap, passing CI conformance gates (conformance.sh), studying tutorials/ (modules 01–30), and resolving 2 starter issues.
+      - Month 2 (Feb 2027): Draft architectural RFC and test suite for the selected feature area (e.g., STM32 board adaptation or gRPC telemetry).
+      - Month 3 (Mar 2027): Implement core feature logic; run AddressSanitizer, LeakSanitizer, and wrk performance sweeps to ensure zero regressions against baseline.
+      - Month 4 (Apr 2027): Finalize documentation in docs/, update homebrew-cwist formulas, verify API freeze compliance against docs/api/v4.0-api-baseline.txt, and merge upstream.
+
+- GitHub Repository Link:
+  - CWIST: https://github.com/c4punks/cwist (also referenced as https://github.com/c4punks/CWIST)
+  - Packaging Tap: https://github.com/c4punks/homebrew-cwist`,
+      tech: [
+        "C (C17 standard)",
+        "Shell (Bash)",
+        "Ruby",
+        "WebAssembly",
+        "WAT",
+        "WIT",
+        "GNU Make",
+        "GCC",
+        "Clang",
+        "CMake",
+        "pkg-config",
+        "Wasmtime",
+        "jco",
+        "wasi-sdk",
+        "Doxygen",
+        "wrk",
+        "BoringSSL",
+        "lsquic",
+        "SQLite3",
+        "libcurl",
+        "zlib",
+        "cJSON",
+        "multipart-parser-c",
+        "uriparser",
+        "usrsctp",
+        "libttak",
+        "mbedTLS",
+        "raw-lwIP",
+      ],
+      problemStatement:
+        "Modern web application backends are frequently burdened by heavy garbage-collected runtimes or multi-gigabyte interpreted stacks that obscure memory ownership, induce unpredictable tail latency, and rely on external reverse proxies (e.g., NGINX, Envoy) to terminate modern protocols. In contrast, writing web services in classic C has traditionally required assembling disparate low-level socket loops, managing fragile memory allocations manually, and lacking support for modern protocols (HTTP/2, HTTP/3/QUIC, WebSocket, WebRTC) or edge/bare-metal deployment targets.",
+      focusArea:
+        "Native multi-protocol termination (HTTP/1.1, HTTP/2, HTTP/3/QUIC, WebSocket, WebRTC DataChannels, gRPC client/server, Alt-Svc negotiation) within a single binary.\n\nHigh-throughput asynchronous I/O architectures (C1M event-driven reactor with `io_uring`, `epoll`, and `kqueue` multiplexing versus an opt-in classic thread-per-connection pool).\n\nEdge, Browser, and Embedded execution (compiling identical handler logic to native Linux/macOS, `wasm32-wasip2` under Wasmtime using `wasi:sockets`, browser Service Workers via Emscripten, and bare-metal STM32 microcontrollers via raw-lwIP).\n\nEmbedded data persistence and security (SQLite3 ORM with `_Generic` query macros, CSRF protection, Aho-Corasick WAF-lite, Redis/NATS durable queues).\n\nPackaging and distribution (`homebrew-cwist` tap management, semantic versioning formulas, LTS backports, static library linking compliance).",
+      contributionGuide:
+        "Starter Tasks:\n- Write end-to-end integration test cases using `cwist_test_client` for HTTP status edge cases and malformed header inputs.\n- Extend OpenAPI 3.0 schema generation (`cwist_app_enable_swagger`) for complex nested JSON request/response models.\n- Add automated verification blocks (`test do ... end`) in `homebrew-cwist` formulas.\n\nPotential Features & Improvements:\n- Port and validate bare-metal embedded CWIST support on STM32F429I-DISCO boards using raw-lwIP and bounded streaming responses.\n- Expand the WebRTC DataChannel browser interop test suite against headless Firefox and Chromium.\n- Implement enhanced gRPC client channel telemetry and custom retry backoff policies based on gRFC A6.\n- Optimize WASI 0.2 streaming chunk delivery under the `wasi:sockets` interface.\n\nRealistic Milestones (Jan–Apr 2027):\n- Month 1 (Jan 2027): Environment bootstrap, passing CI conformance gates (`conformance.sh`), studying `tutorials/` (modules 01–30), and resolving 2 starter issues.\n- Month 2 (Feb 2027): Draft architectural RFC and test suite for the selected feature area (e.g., STM32 board adaptation or gRPC telemetry).\n- Month 3 (Mar 2027): Implement core feature logic; run AddressSanitizer, LeakSanitizer, and wrk performance sweeps to ensure zero regressions against baseline.\n- Month 4 (Apr 2027): Finalize documentation in `docs/`, update `homebrew-cwist` formulas, verify API freeze compliance against `docs/api/v4.0-api-baseline.txt`, and merge upstream.",
+      githubLink: "https://github.com/c4punks/cwist",
+    },
+
+    {
+      title: "libttak",
+      description: `Project 2: libttak
+
+- Project Name: libttak
+- Tech Stack:
+  - Languages: C (C11/C17 standards, TinyCC/GCC/Clang compatibility), C++ (ROCm accelerator runtime), CUDA (.cu), OpenCL (.c).
+  - Build Systems & Tools: GNU Make, GCC, Clang, TCC, Doxygen, CI benchmark harness (copilot_ci_benchmark).
+  - Libraries & Frameworks: POSIX Threads (pthread), CUDA Runtime, AMD ROCm HIP, OpenCL standard headers, standard C library.
+  - Algorithms & Primitives: Generational Arenas, 3-session Epoch-Based Reclamation (EBR), Orthogonal Latin Square (OLS) synchronization, Wyhash, B/B+ trees, AST representations, Montgomery modular arithmetic, Number Theoretic Transform (NTT), Bigint/BigReal/BigComplex arithmetic, Korean Cryptographic Standards (SEED, ARIA, LEA, LSH), AES-GCM, ChaCha20-Poly1305, SHA-256, SipHash.
+- Detailed Project Description:
+  - Problem Statement: High-throughput concurrent C programs and systems generated by AI agents frequently experience unstable tail latencies, severe heap fragmentation, allocator contention on global locks, and memory leaks arising from ambiguous pointer ownership. Standard memory allocators treat allocation, threading, and I/O as isolated subsystems, creating subtle race conditions and use-after-free bugs when objects cross thread boundaries.
+  - Focus Areas:
+    - Deterministic memory architectures (generational detachable arenas, 64-byte metadata-guarded allocations, 3-session epoch-based reclamation without global GC pauses, VMA-backed regions).
+    - Lock-free and wait-free concurrency primitives (segmented shard tables mapped to logical thread IDs, priority task scheduler with NICEness budgets, futures/promises).
+    - Zero-copy I/O streaming (TTL-guarded file descriptors, scatter/gather bitmasked 4 KiB segment tracking, spinlock token-bucket rate limiters).
+    - High-performance math and cryptographic computing (arbitrary-precision BigInt/BigReal math, NTT polynomial arithmetic, heterogeneous compute dispatch across CPU, CUDA, OpenCL, and ROCm, native implementations of South Korean national ciphers ARIA, LEA, SEED, and LSH).
+  - Student Contribution Guide (Idea Page):
+    - Starter Tasks:
+      - Implement unit tests and benchmarks for container modules (ring buffers, sets, B+ trees) in bench/.
+      - Add Doxygen documentation and verify ownership transfer contracts across tutorials 01–45.
+      - Validate TinyCC (-O0) fast-path zero/copy memory streaming routines under strict sanitizer builds.
+    - Potential Features & Improvements:
+      - SIMD vectorization (AVX2, AVX-512, ARM NEON) for Korean cryptographic ciphers (LEA and ARIA) and Montgomery reduction routines.
+      - Implement OpenCL/ROCm compute kernels for NTT polynomial multiplication to match existing CUDA performance.
+      - Integrate segmented shard tables directly into the background worker task scheduler to eliminate remaining pthread condvar contention.
+      - Build an adaptive cleanup interval controller for the ttak_mem_tree_t background reclamation engine based on runtime allocation velocity.
+    - Realistic Milestones (Jan–Apr 2027):
+      - Month 1 (Jan 2027): Understand the libttak memory model (SPECS.md, RAII.md), set up multi-compiler builds (GCC, Clang, TCC), and resolve 2 open container/tutorial issues.
+      - Month 2 (Feb 2027): Profile memory reclamation and math kernel execution paths; write targeted micro-benchmarks.
+      - Month 3 (Mar 2027): Implement chosen SIMD vectorization or accelerator kernel dispatch; run TSan and Valgrind suites under heavy concurrency stress.
+      - Month 4 (Apr 2027): Document algorithmic complexity, update SPECS.md, publish benchmark SVG visualizations, and submit final PR.
+
+- GitHub Repository Link: https://github.com/c4punks/libttak.git (Companion book: https://github.com/c4punks/libttak-books)`,
+      tech: [
+        "C (C11/C17)",
+        "C++",
+        "CUDA",
+        "OpenCL",
+        "GNU Make",
+        "GCC",
+        "Clang",
+        "TCC",
+        "Doxygen",
+        "POSIX Threads",
+        "CUDA Runtime",
+        "AMD ROCm HIP",
+        "OpenCL",
+        "Generational Arenas",
+        "Epoch-Based Reclamation",
+        "Orthogonal Latin Square synchronization",
+        "Wyhash",
+        "B/B+ trees",
+        "Montgomery modular arithmetic",
+        "Number Theoretic Transform",
+        "Bigint/BigReal/BigComplex arithmetic",
+        "SEED",
+        "ARIA",
+        "LEA",
+        "LSH",
+        "AES-GCM",
+        "ChaCha20-Poly1305",
+        "SHA-256",
+        "SipHash",
+      ],
+      problemStatement:
+        "High-throughput concurrent C programs and systems generated by AI agents frequently experience unstable tail latencies, severe heap fragmentation, allocator contention on global locks, and memory leaks arising from ambiguous pointer ownership. Standard memory allocators treat allocation, threading, and I/O as isolated subsystems, creating subtle race conditions and use-after-free bugs when objects cross thread boundaries.",
+      focusArea:
+        "Deterministic memory architectures (generational detachable arenas, 64-byte metadata-guarded allocations, 3-session epoch-based reclamation without global GC pauses, VMA-backed regions).\n\nLock-free and wait-free concurrency primitives (segmented shard tables mapped to logical thread IDs, priority task scheduler with NICEness budgets, futures/promises).\n\nZero-copy I/O streaming (TTL-guarded file descriptors, scatter/gather bitmasked 4 KiB segment tracking, spinlock token-bucket rate limiters).\n\nHigh-performance math and cryptographic computing (arbitrary-precision BigInt/BigReal math, NTT polynomial arithmetic, heterogeneous compute dispatch across CPU, CUDA, OpenCL, and ROCm, native implementations of South Korean national ciphers ARIA, LEA, SEED, and LSH).",
+      contributionGuide:
+        "Starter Tasks:\n- Implement unit tests and benchmarks for container modules (ring buffers, sets, B+ trees) in `bench/`.\n- Add Doxygen documentation and verify ownership transfer contracts across tutorials 01–45.\n- Validate TinyCC (-O0) fast-path zero/copy memory streaming routines under strict sanitizer builds.\n\nPotential Features & Improvements:\n- SIMD vectorization (AVX2, AVX-512, ARM NEON) for Korean cryptographic ciphers (LEA and ARIA) and Montgomery reduction routines.\n- Implement OpenCL/ROCm compute kernels for NTT polynomial multiplication to match existing CUDA performance.\n- Integrate segmented shard tables directly into the background worker task scheduler to eliminate remaining pthread condvar contention.\n- Build an adaptive cleanup interval controller for the `ttak_mem_tree_t` background reclamation engine based on runtime allocation velocity.\n\nRealistic Milestones (Jan–Apr 2027):\n- Month 1 (Jan 2027): Understand the libttak memory model (`SPECS.md`, `RAII.md`), set up multi-compiler builds (GCC, Clang, TCC), and resolve 2 open container/tutorial issues.\n- Month 2 (Feb 2027): Profile memory reclamation and math kernel execution paths; write targeted micro-benchmarks.\n- Month 3 (Mar 2027): Implement chosen SIMD vectorization or accelerator kernel dispatch; run TSan and Valgrind suites under heavy concurrency stress.\n- Month 4 (Apr 2027): Document algorithmic complexity, update `SPECS.md`, publish benchmark SVG visualizations, and submit final PR.",
+      githubLink: "https://github.com/c4punks/libttak.git",
+    },
+
+    {
+      title: "SSH-Chatter",
+      description: `Project 3: SSH-Chatter
+
+- Project Name: SSH-Chatter
+- Tech Stack:
+  - Languages: C (C99/C11/C17 standard), Shell (Bash).
+  - Build Systems & Tools: GNU Make, GCC, Clang, pkg-config, systemd.
+  - Libraries & Frameworks: libssh (SSH-2.0 protocol handling and authentication), libcurl (HTTP client for external moderation and RSS endpoints), OpenSSL / libcrypto (symmetric ciphers, hashing, session encryption), libttak (memory management, arenas, epoch-based GC), inih (configuration file parsing), POSIX pthreads, lrzsz (ZMODEM file transfer tools).
+  - Protocols & Integrations: SSH-2.0, Telnet, FidoNet / BinkP (FTN mail exchange), SCP, ZMODEM, ANSI/SGR escape sequences, Google Gemini REST API & local Ollama API.
+- Detailed Project Description:
+  - Problem Statement: Modern text and collaborative messaging platforms are dominated by resource-intensive, web-based applications with proprietary ecosystems, telemetry, and high memory footprints. Meanwhile, retro BBS (Bulletin Board System) and terminal chat systems from earlier computing eras lack contemporary encryption, cannot run over standard SSH keys without custom client software, lack automated moderation against abusive material, and lack integration with modern network protocols.
+  - Focus Areas:
+    - Multi-protocol terminal gateway (concurrent SSH-2.0 and Telnet listener daemons with unified terminal session abstraction and MOTD delivery).
+    - Terminal TUI BBS and art subsystems (rich ANSI/ASCII art composer with 16/256/truecolor SGR sanitization, threaded bulletin board system with nested comments, score ranking, and tag filtering).
+    - Retro network federation (FidoNet node implementation, BinkP protocol engine, ArcMail/PKT packet tossing, Zone Mail Hour automated polling).
+    - Multi-tier security and moderation (background watchdog threads integrating Google Gemini and local Ollama REST endpoints, IP rate-limiting, triple AES-256-GCM encrypted relay payloads, SCP and ZMODEM user filestores).
+    - Concurrency lifecycle hardening (detached thread model with libttak epoch garbage collection to avoid thread-join deadlocks during shutdown).
+  - Student Contribution Guide (Idea Page):
+    - Starter Tasks:
+      - Implement new BBS listing sort filters (e.g., activity-weighted hot ranking) in src/host/commands/bbs.c.
+      - Add unit tests for INI configuration loading and state deserialization (bbs_state.dat).
+      - Enhance ANSI/SGR terminal parser security by auditing and stripping exotic DCS and OSC terminal escape queries.
+    - Potential Features & Improvements:
+      - Expand FidoNet capabilities: add support for modern bundle decompression algorithms and live point-routing telemetry.
+      - Enhance terminal ergonomics: implement full Telnet option negotiation (NAWS window sizing, terminal speed, character-at-a-time echo).
+      - Implement an encrypted offline private messaging inbox (/mail) with full-text search across thread history.
+      - Modernize external door game execution by wrapping child processes in sandboxed PTY containers with configurable CPU and memory quotas.
+    - Realistic Milestones (Jan–Apr 2027):
+      - Month 1 (Jan 2027): Deploy local SSH-Chatter instance with test SSH/Telnet keys, inspect modular host subsystems in src/host/, and complete 2 starter TUI or command fixes.
+      - Month 2 (Feb 2027): Draft implementation plan for FidoNet, PTY sandboxing, or Telnet negotiation enhancements; create end-to-end simulated client tests.
+      - Month 3 (Mar 2027): Implement core subsystem modifications adhering to the detached-thread and libttak epoch-GC model; run Valgrind and sanitizers to guarantee leak-free shutdown.
+      - Month 4 (Apr 2027): Conduct multi-session load testing, write administrator documentation, and submit pull requests.
+
+- GitHub Repository Link: https://github.com/c4punks/ssh-chatter`,
+      tech: [
+        "C (C99/C11/C17)",
+        "Shell (Bash)",
+        "GNU Make",
+        "GCC",
+        "Clang",
+        "pkg-config",
+        "systemd",
+        "libssh",
+        "libcurl",
+        "OpenSSL",
+        "libcrypto",
+        "libttak",
+        "inih",
+        "POSIX pthreads",
+        "lrzsz",
+        "SSH-2.0",
+        "Telnet",
+        "FidoNet",
+        "BinkP",
+        "SCP",
+        "ZMODEM",
+        "ANSI/SGR",
+        "Google Gemini REST API",
+        "Ollama API",
+      ],
+      problemStatement:
+        "Modern text and collaborative messaging platforms are dominated by resource-intensive, web-based applications with proprietary ecosystems, telemetry, and high memory footprints. Meanwhile, retro BBS (Bulletin Board System) and terminal chat systems from earlier computing eras lack contemporary encryption, cannot run over standard SSH keys without custom client software, lack automated moderation against abusive material, and lack integration with modern network protocols.",
+      focusArea:
+        "Multi-protocol terminal gateway (concurrent SSH-2.0 and Telnet listener daemons with unified terminal session abstraction and MOTD delivery).\n\nTerminal TUI BBS and art subsystems (rich ANSI/ASCII art composer with 16/256/truecolor SGR sanitization, threaded bulletin board system with nested comments, score ranking, and tag filtering).\n\nRetro network federation (FidoNet node implementation, BinkP protocol engine, ArcMail/PKT packet tossing, Zone Mail Hour automated polling).\n\nMulti-tier security and moderation (background watchdog threads integrating Google Gemini and local Ollama REST endpoints, IP rate-limiting, triple AES-256-GCM encrypted relay payloads, SCP and ZMODEM user filestores).\n\nConcurrency lifecycle hardening (detached thread model with libttak epoch garbage collection to avoid thread-join deadlocks during shutdown).",
+      contributionGuide:
+        "Starter Tasks:\n- Implement new BBS listing sort filters (e.g., activity-weighted hot ranking) in `src/host/commands/bbs.c`.\n- Add unit tests for INI configuration loading and state deserialization (`bbs_state.dat`).\n- Enhance ANSI/SGR terminal parser security by auditing and stripping exotic DCS and OSC terminal escape queries.\n\nPotential Features & Improvements:\n- Expand FidoNet capabilities: add support for modern bundle decompression algorithms and live point-routing telemetry.\n- Enhance terminal ergonomics: implement full Telnet option negotiation (NAWS window sizing, terminal speed, character-at-a-time echo).\n- Implement an encrypted offline private messaging inbox (`/mail`) with full-text search across thread history.\n- Modernize external door game execution by wrapping child processes in sandboxed PTY containers with configurable CPU and memory quotas.\n\nRealistic Milestones (Jan–Apr 2027):\n- Month 1 (Jan 2027): Deploy local SSH-Chatter instance with test SSH/Telnet keys, inspect modular host subsystems in `src/host/`, and complete 2 starter TUI or command fixes.\n- Month 2 (Feb 2027): Draft implementation plan for FidoNet, PTY sandboxing, or Telnet negotiation enhancements; create end-to-end simulated client tests.\n- Month 3 (Mar 2027): Implement core subsystem modifications adhering to the detached-thread and libttak epoch-GC model; run Valgrind and sanitizers to guarantee leak-free shutdown.\n- Month 4 (Apr 2027): Conduct multi-session load testing, write administrator documentation, and submit pull requests.",
+      githubLink: "https://github.com/c4punks/ssh-chatter",
+    },
+
+    {
+      title: "Namo",
+      description: `Project 4: Namo
+
+- Project Name: Namo
+- Tech Stack:
+  - Languages: Margo (.margo), C (C2x standard, POSIX, GNU extensions), Shell (Bash), Python (cognitive theme generation).
+  - Build Systems & Tools: GNU Make, GCC, Clang, Margo compiler toolchain (deps/margo), pcre2-config, pkg-config.
+  - Libraries & Frameworks: ncurses / termcap (terminal display and video management), PCRE2 (Perl-Compatible Regular Expressions), Hunspell (spell-checking library), cscope (source code cross-referencing), POSIX termios, signals, and pipes.
+  - LSP Integrations: Language Server Protocol client communicating over stdio with external servers (clangd, pylsp, pyright, typescript-language-server, gopls, rust-analyzer, jdtls).
+- Detailed Project Description:
+  - Problem Statement: Desktop code editors and IDEs require gigabytes of RAM and impose noticeable input lag, while traditional lightweight terminal editors either exhibit steep learning curves (Vim, GNU Emacs) or lack crucial modern productivity features such as Language Server Protocol (LSP) completion, reliable double-width CJK text handling, and syntax highlighting beyond basic regex patterns (GNU nano).
+  - Focus Areas:
+    - Ultra-fast terminal editing core (built on a modernized MicroEmacs/PK foundation paired with intuitive nano-style function key shortcuts F1–F12).
+    - Deterministic syntax highlighting (1:1 finite state-machine matching calculating highlighting at raw text processing speed without tree-sitter or AST overhead, with 32 built-in language profiles and .ini extensibility).
+    - Robust internationalization & atomic UTF-8 pipeline (dedicated 8-bit masked output preventing sign-extension artifacts, mystrnlen_raw_w double-width character synchronization, atomic Gate Buffer search preventing terminal beeps on incomplete UTF-8 sequences).
+    - Terminal rich rendering (live inline color preview boxes for #RGB, #RRGGBB, rgb(), hsl(); terminal Markdown and HTML formatting for bold, italic, and underlined text).
+    - Integrated Language Server Protocol (LSP) client (UTF-8 safe popup candidate completion, symbol navigation, and fallback symbol extraction).
+  - Student Contribution Guide (Idea Page):
+    - Starter Tasks:
+      - Add new language syntax definition profiles in configs/namo/langs/.
+      - Create accessible and colorblind-friendly color themes in configs/namo/.
+      - Fix edge-case cursor positioning on mixed CJK, emoji, and combining character sequences.
+    - Potential Features & Improvements:
+      - Extend LSP capabilities: add hover documentation tooltips, jump-to-definition (F12), and inline diagnostic error markers.
+      - Implement a native Git gutter indicator displaying added, modified, and deleted line markers.
+      - Add multi-cursor editing support and rectangular block selection modes.
+      - Migrate legacy C modules in core/ and commands/ into clean, native .margo syntax.
+    - Realistic Milestones (Jan–Apr 2027):
+      - Month 1 (Jan 2027): Build Namo using the Margo wrapper toolchain, review buffer and window management documentation (docs/core/BUFFER_WINDOW_MANAGEMENT.md), and submit a new language syntax profile and test cases.
+      - Month 2 (Feb 2027): Implement editor UI improvements (e.g., git gutter indicators or LSP hover popups) and test against multiple terminal emulators.
+      - Month 3 (Mar 2027): Optimize terminal redrawing and scrolling performance; verify memory stability with AddressSanitizer.
+      - Month 4 (Apr 2027): Polish documentation, verify CJK and Unicode compliance test suites, and merge pull requests.
+
+- GitHub Repository Link: https://github.com/c4punks/namo`,
+      tech: [
+        "Margo",
+        "C (C2x)",
+        "Shell (Bash)",
+        "Python",
+        "GNU Make",
+        "GCC",
+        "Clang",
+        "Margo compiler toolchain",
+        "pcre2-config",
+        "pkg-config",
+        "ncurses",
+        "termcap",
+        "PCRE2",
+        "Hunspell",
+        "cscope",
+        "POSIX termios",
+        "Language Server Protocol",
+        "clangd",
+        "pylsp",
+        "pyright",
+        "typescript-language-server",
+        "gopls",
+        "rust-analyzer",
+        "jdtls",
+      ],
+      problemStatement:
+        "Desktop code editors and IDEs require gigabytes of RAM and impose noticeable input lag, while traditional lightweight terminal editors either exhibit steep learning curves (Vim, GNU Emacs) or lack crucial modern productivity features such as Language Server Protocol (LSP) completion, reliable double-width CJK text handling, and syntax highlighting beyond basic regex patterns (GNU nano).",
+      focusArea:
+        "Ultra-fast terminal editing core (built on a modernized MicroEmacs/PK foundation paired with intuitive nano-style function key shortcuts F1–F12).\n\nDeterministic syntax highlighting (1:1 finite state-machine matching calculating highlighting at raw text processing speed without tree-sitter or AST overhead, with 32 built-in language profiles and `.ini` extensibility).\n\nRobust internationalization & atomic UTF-8 pipeline (dedicated 8-bit masked output preventing sign-extension artifacts, `mystrnlen_raw_w` double-width character synchronization, atomic Gate Buffer search preventing terminal beeps on incomplete UTF-8 sequences).\n\nTerminal rich rendering (live inline color preview boxes for `#RGB`, `#RRGGBB`, `rgb()`, `hsl()`; terminal Markdown and HTML formatting for bold, italic, and underlined text).\n\nIntegrated Language Server Protocol (LSP) client (UTF-8 safe popup candidate completion, symbol navigation, and fallback symbol extraction).",
+      contributionGuide:
+        "Starter Tasks:\n- Add new language syntax definition profiles in `configs/namo/langs/`.\n- Create accessible and colorblind-friendly color themes in `configs/namo/`.\n- Fix edge-case cursor positioning on mixed CJK, emoji, and combining character sequences.\n\nPotential Features & Improvements:\n- Extend LSP capabilities: add hover documentation tooltips, jump-to-definition (`F12`), and inline diagnostic error markers.\n- Implement a native Git gutter indicator displaying added, modified, and deleted line markers.\n- Add multi-cursor editing support and rectangular block selection modes.\n- Migrate legacy C modules in `core/` and `commands/` into clean, native `.margo` syntax.\n\nRealistic Milestones (Jan–Apr 2027):\n- Month 1 (Jan 2027): Build Namo using the Margo wrapper toolchain, review buffer and window management documentation (`docs/core/BUFFER_WINDOW_MANAGEMENT.md`), and submit a new language syntax profile and test cases.\n- Month 2 (Feb 2027): Implement editor UI improvements (e.g., git gutter indicators or LSP hover popups) and test against multiple terminal emulators.\n- Month 3 (Mar 2027): Optimize terminal redrawing and scrolling performance; verify memory stability with AddressSanitizer.\n- Month 4 (Apr 2027): Polish documentation, verify CJK and Unicode compliance test suites, and merge pull requests.",
+      githubLink: "https://github.com/c4punks/namo",
+    },
+
+    {
+      title: "Margo",
+      description: `Project 5: Margo
+
+- Project Name: Margo
+- Tech Stack:
+  - Languages: Margo (.margo), C (ANSI C, C99, C11).
+  - Build Systems & Tools: GNU Make, Clang / LLVM (llc, lld, LLVM IR), GCC, libclang (for C/C++ AST header parsing), fzf (autocorrect integration).
+  - Libraries & Frameworks: libttak (embedded systems runtime for generational arena allocation, owned memory, epoch reclamation, and shard tables), POSIX standard library.
+- Detailed Project Description:
+  - Problem Statement: Systems software developers who require strict C ABI compatibility and deterministic memory control are often restricted to verbose, boilerplate-heavy C syntax where manual malloc/free calls lead to memory leaks, pointer dimension mismatches (***ptr) are error-prone, and multi-dimensional tensor/matrix manipulations require nested index loops. Conversely, adopting languages like C++ or Rust brings complex ABIs, heavy standard libraries, or steep learning curves that slow down rapid prototyping.
+  - Focus Areas:
+    - Compiler frontend & code generation (Pratt expression parser, recursive descent declaration parser, single-pass streaming C transpiler, direct-to-LLVM IR pipeline via Clang).
+    - Scope-based RAII memory management (automatic injection of free() on scope exits and return paths for allocations, ownership transfer detection, and libttak generational arena backing).
+    - Ergonomic systems syntax (weird(T, n) multi-level pointer shorthand with [0, 8] dimension verification, auto type inference, string aliases, implicit loop variables, @import directive management).
+    - Numerical and matrix programming primitives (matrix/core, mat_find, mat_for, mat_neighbor radius traversal with automatic boundary clamping, byte-pattern literals).
+    - Semantic analysis and diagnostic tooling (sema.c, function signature registries with call arity verification, symbol tables with scope tracking, IDE-compatible multi-error accumulation).
+    - Self-hosting compiler toolchain (experiment/margo_compiler.margo, bootstrap compiler build/margo-c, multi-stage promotion pipeline).
+  - Student Contribution Guide (Idea Page):
+    - Starter Tasks:
+      - Add test cases for parser edge cases and control flow desugaring in tests/run_tests.sh.
+      - Implement standard library convenience wrappers under @import std/... (e.g., std/time, std/math).
+      - Enhance compiler error reporting with source line and column caret indicators.
+    - Potential Features & Improvements:
+      - Implement the fzf-powered interactive and build-time autocorrect suggestion engine for unknown identifiers.
+      - Deepen libttak integration: expose ttak_owner_t context-bridge policies and thread pool tasking as native Margo constructs.
+      - Prototype the @import c++/... binding generator leveraging libclang AST extraction.
+      - Advance self-compilation in experiment/margo_compiler.margo to eliminate remaining @style c escape blocks.
+    - Realistic Milestones (Jan–Apr 2027):
+      - Month 1 (Jan 2027): Set up Margo compiler bootstrap, build stage 1 and stage 2 compilers, review docs/compiler-architecture.md, and add test suites for new syntax edge cases.
+      - Month 2 (Feb 2027): Design and implement compiler semantic checks (e.g., improved diagnostic carets or a new @import std/ module).
+      - Month 3 (Mar 2027): Implement major feature (e.g., fzf autocorrect integration or expanded libttak concurrency runtime bindings); ensure clean self-compilation.
+      - Month 4 (Apr 2027): Author tutorial code under tutorials/, run regression test suites, verify self-hosting stability, and submit final code.
+
+- GitHub Repository Link: https://github.com/c4punks/margo`,
+      tech: [
+        "Margo",
+        "C (ANSI C, C99, C11)",
+        "GNU Make",
+        "Clang",
+        "LLVM",
+        "llc",
+        "lld",
+        "GCC",
+        "libclang",
+        "fzf",
+        "libttak",
+        "POSIX standard library",
+      ],
+      problemStatement:
+        "Systems software developers who require strict C ABI compatibility and deterministic memory control are often restricted to verbose, boilerplate-heavy C syntax where manual `malloc`/`free` calls lead to memory leaks, pointer dimension mismatches (`***ptr`) are error-prone, and multi-dimensional tensor/matrix manipulations require nested index loops. Conversely, adopting languages like C++ or Rust brings complex ABIs, heavy standard libraries, or steep learning curves that slow down rapid prototyping.",
+      focusArea:
+        "Compiler frontend & code generation (Pratt expression parser, recursive descent declaration parser, single-pass streaming C transpiler, direct-to-LLVM IR pipeline via Clang).\n\nScope-based RAII memory management (automatic injection of `free()` on scope exits and return paths for allocations, ownership transfer detection, and libttak generational arena backing).\n\nErgonomic systems syntax (`weird(T, n)` multi-level pointer shorthand with [0, 8] dimension verification, `auto` type inference, `string` aliases, implicit loop variables, `@import` directive management).\n\nNumerical and matrix programming primitives (`matrix/core`, `mat_find`, `mat_for`, `mat_neighbor` radius traversal with automatic boundary clamping, byte-pattern literals).\n\nSemantic analysis and diagnostic tooling (`sema.c`, function signature registries with call arity verification, symbol tables with scope tracking, IDE-compatible multi-error accumulation).\n\nSelf-hosting compiler toolchain (`experiment/margo_compiler.margo`, bootstrap compiler `build/margo-c`, multi-stage promotion pipeline).",
+      contributionGuide:
+        "Starter Tasks:\n- Add test cases for parser edge cases and control flow desugaring in `tests/run_tests.sh`.\n- Implement standard library convenience wrappers under `@import std/...` (e.g., `std/time`, `std/math`).\n- Enhance compiler error reporting with source line and column caret indicators.\n\nPotential Features & Improvements:\n- Implement the `fzf`-powered interactive and build-time autocorrect suggestion engine for unknown identifiers.\n- Deepen libttak integration: expose `ttak_owner_t` context-bridge policies and thread pool tasking as native Margo constructs.\n- Prototype the `@import c++/...` binding generator leveraging libclang AST extraction.\n- Advance self-compilation in `experiment/margo_compiler.margo` to eliminate remaining `@style c` escape blocks.\n\nRealistic Milestones (Jan–Apr 2027):\n- Month 1 (Jan 2027): Set up Margo compiler bootstrap, build stage 1 and stage 2 compilers, review `docs/compiler-architecture.md`, and add test suites for new syntax edge cases.\n- Month 2 (Feb 2027): Design and implement compiler semantic checks (e.g., improved diagnostic carets or a new `@import std/` module).\n- Month 3 (Mar 2027): Implement major feature (e.g., fzf autocorrect integration or expanded libttak concurrency runtime bindings); ensure clean self-compilation.\n- Month 4 (Apr 2027): Author tutorial code under `tutorials/`, run regression test suites, verify self-hosting stability, and submit final code.",
+      githubLink: "https://github.com/c4punks/margo",
+    },
+  ],
+},
+
+
+
 };
