@@ -1477,6 +1477,222 @@ holonrun: {
   ],
 },
 
+telemetryTracker: {
+  name: "Telemetry Tracker",
+  tagline: "A self-hostable observability platform for product events, errors and session activity.",
+
+  description:
+    "Telemetry Tracker is an MIT-licensed, self-hostable observability platform that helps small engineering teams understand application errors, product events and session activity. It combines a Fastify API, PostgreSQL, a Next.js dashboard, and JavaScript/TypeScript SDKs.",
+
+  heroImage: "/orgs/Telemetry Tracker.png",
+
+  website: "https://telemetry-tracker.com",
+  chat: "",
+  repo: "https://github.com/Telemetry-Tracker/telemetry-tracker",
+  email: "info@telemetry-tracker.com",
+
+  focusAreas: [
+    "TypeScript",
+    "Fastify",
+    "PostgreSQL",
+    "Prisma",
+    "Next.js",
+    "React",
+    "SQL",
+    "Observability",
+    "OpenTelemetry",
+    "Time Series Analysis",
+    "Backend Engineering",
+    "Performance Testing",
+  ],
+
+  stats: [
+    { label: "Student Placements", value: "2" },
+    { label: "Project Proposals", value: "5" },
+    { label: "Project Duration", value: "6 Weeks" },
+  ],
+
+  contacts: [
+    {
+      label: "Website",
+      value: "telemetry-tracker.com",
+      href: "https://telemetry-tracker.com",
+    },
+    {
+      label: "GitHub",
+      value: "github.com/Telemetry-Tracker/telemetry-tracker",
+      href: "https://github.com/Telemetry-Tracker/telemetry-tracker",
+    },
+    {
+      label: "Email",
+      value: "info@telemetry-tracker.com",
+      href: "mailto:info@telemetry-tracker.com",
+    },
+    {
+      label: "Phone",
+      value: "+386 70 539 821",
+    },
+    {
+      label: "Point of Contact",
+      value: "Sanja Malović",
+    },
+    {
+      label: "Discord",
+      value: "unjica",
+    },
+    {
+      label: "LinkedIn",
+      value: "Sanja Malović",
+    },
+  ],
+
+  mentors: [
+    {
+      name: "Sanja Malović",
+      desc:
+        "Founder and maintainer of Telemetry Tracker. A full-stack engineer with experience in TypeScript, web architecture, observability and mentoring through design and code review. She will serve as lead mentor for both student placements, subject to program approval.",
+      discord: "unjica",
+      email: "info@telemetry-tracker.com",
+    },
+  ],
+
+  projects: [
+    {
+      title: "Idempotent Event Ingestion",
+
+      description:
+        "An application may retry an event after losing a response that was sent after a database commit. In the current event path the retry can be assigned a fresh identifier. An atomic write of events, usage and eligible outbox jobs does not by itself make a retry safe.",
+
+      tech: [
+        "TypeScript",
+        "Fastify",
+        "PostgreSQL",
+        "Prisma",
+        "SQL",
+      ],
+
+      problemStatement:
+        "An application may retry an event after losing a response that was sent after a database commit. In the current event path the retry can be assigned a fresh identifier. An atomic write of events, usage and eligible outbox jobs does not by itself make a retry safe.",
+
+      focusArea:
+        "Model a single logical acceptance, including metering and eligible downstream jobs. Compare event-level uniqueness with a bounded receipt ledger and define how duplicate, conflicting and mixed batches should behave. Limit the prototype to custom-event/small-batch ingestion; preserve clients without new IDs. Storage expiry, retries beyond the chosen window and the limits of exactly-once claims must be explicit. SDK offline storage is out of scope.",
+
+      contributionGuide:
+        "Weeks 1–2: map the data flow, reproduce the acceptance ambiguity with synthetic workloads, and write an RFC with at least two alternatives, ownership of IDs and rollout/rollback.\n\nWeeks 3–4: build one compatible vertical slice, then cover concurrent submissions and lost responses using two local API replicas.\n\nWeeks 5–6: compare baseline and candidate on equal workloads, report storage/latency overhead and present the final design.\n\nAcceptance evidence: 10,000 logical synthetic events with retries converge to one accepted row, usage increment and eligible job per event within the stated window. Include unchanged legacy contracts and an explicit conflict policy. Show measurement methodology and a budget for clean-path latency, proposed at no more than 10% p95 regression. No production data or billing integration.\n\nLearning: transactions, idempotency, backwards-compatible HTTP contracts, observability and fault testing. Preparation: TypeScript + SQL, basic transactions.",
+
+      githubLink: "https://github.com/Telemetry-Tracker/telemetry-tracker",
+    },
+
+    {
+      title: "Reliable Check-in Scheduling",
+
+      description:
+        "A scheduled check and a late scheduler are different things: a missed evaluator tick must not look like proof that a monitored service is down. Telemetry Tracker already has a check-in evaluator and health plumbing.",
+
+      tech: [
+        "TypeScript",
+        "PostgreSQL",
+        "Workers",
+        "Controlled Clocks",
+        "SQL",
+      ],
+
+      problemStatement:
+        "A scheduled check and a late scheduler are different things: a missed evaluator tick must not look like proof that a monitored service is down. Telemetry Tracker already has a check-in evaluator and health plumbing.",
+
+      focusArea:
+        "Choose one check-in path. Make late work and unknown states observable and define reconciliation after interrupted scheduling. Compare cron plus catch-up against a leased polling design; explain clock and time-zone assumptions. Preserve the current meaning of a user-configured monitor. No rewrite of scheduling across the platform and no real notifications.",
+
+      contributionGuide:
+        "Weeks 1–2: document existing scheduling and establish a reproducible synthetic clock baseline. Propose a state machine, recovery policy and two design options.\n\nWeeks 3–4: implement a narrow local prototype with diagnostics and an explicit overlap/restart policy.\n\nWeeks 5–6: replay late ticks, dual workers and recovery scenarios with a stub receiver; benchmark and document operations.\n\nAcceptance evidence: A local harness with 10,000 synthetic monitors can distinguish delayed, unknown and overdue cases; restart and overlapping evaluations do not duplicate logical transitions. A proposed recovery budget is within two configured ticks after dependencies return. Show p95 lag, query load and failure-state coverage; justify calendar behavior with fixtures where relevant.\n\nLearning: scheduling under failure, state machines, monitoring and operational runbooks. Preparation: TypeScript, SQL and test clocks.",
+
+      githubLink: "https://github.com/Telemetry-Tracker/telemetry-tracker",
+    },
+
+    {
+      title: "Scalable Event Browsing",
+
+      description:
+        "The Events dashboard already has occurrence details and page navigation. Its current query shape includes counts and offset paging; deep pages and ties deserve a measured experiment.",
+
+      tech: [
+        "PostgreSQL",
+        "TypeScript",
+        "Next.js",
+        "SQL",
+        "React",
+      ],
+
+      problemStatement:
+        "The Events dashboard already has occurrence details and page navigation. Its current query shape includes counts and offset paging; deep pages and ties deserve a measured experiment.",
+
+      focusArea:
+        "Choose a stable browsing contract for one event list, including concurrent inserts, tied timestamps, filtering and navigation history. Compare offset paging, seek paging and anchored windows; explain exact counts versus has-more. Preserve scope checks and existing functionality. Export, streaming dashboards and replacing the database are out of scope.",
+
+      contributionGuide:
+        "Weeks 1–2: baseline the real query over synthetic skewed data, map the current browser-to-database flow, and present an RFC comparing strategies and index costs.\n\nWeeks 3–4: implement one compatible path with deterministic ordering, URL-based navigation and local UI integration.\n\nWeeks 5–6: test keyboard and narrow-width use, compare execution plans and performance, and explain rollback and operating costs.\n\nAcceptance evidence: At 100k and 1M generated rows, stable traversal does not duplicate or unintentionally skip records in the defined window, including ties and concurrent inserts. Demonstrate project-scope compatibility and keyboard navigation. Aim to halve p95 for a deep page on the agreed fixture, or explain a measured result that falsifies the hypothesis and why it matters.\n\nLearning: query plans, indexes, cursor contracts, front-end data flow and benchmark design. Preparation: SQL and TypeScript; React is helpful.",
+
+      githubLink: "https://github.com/Telemetry-Tracker/telemetry-tracker",
+    },
+
+    {
+      title: "Anomaly Detection",
+
+      description:
+        "Fixed count/rate thresholds and comparisons across windows are useful but can overreact to small samples, weekday effects or gaps in data. Build and evaluate one explainable signal without adding a notification system.",
+
+      tech: [
+        "TypeScript",
+        "SQL",
+        "Time Series Analysis",
+        "Statistics",
+        "Offline Evaluation",
+      ],
+
+      problemStatement:
+        "Fixed count/rate thresholds and comparisons across windows are useful but can overreact to small samples, weekday effects or gaps in data. Build and evaluate one explainable signal without adding a notification system.",
+
+      focusArea:
+        "Pick one event-count series. Compare the current threshold baseline with one robust alternative, such as EWMA or rolling median/MAD; a seasonal comparator is optional. State how much data is needed, how to treat missing/late points, and where the result cannot be trusted. Output a local report with the baseline, observation, support size and reason for each signal. Do not wire into the scheduler, notifications or production ingestion.",
+
+      contributionGuide:
+        "Week 1: define the metric, label synthetic spikes, low-volume counts, gaps and normal variation; reproduce the fixed baseline.\n\nWeek 2: write an RFC, choose one model and pre-register holdout scenarios, tuning limits, metrics and compute budget.\n\nWeeks 3–4: implement a deterministic offline backtest and per-signal explanations; test sparse data, cold starts, late events and timezone boundaries if relevant.\n\nWeeks 5–6: compare the same holdout at several scales, publish limitations and a runbook, and demonstrate where the baseline still wins.\n\nAcceptance evidence: Report precision, recall, false positives and detection delay on an unchanged, labeled holdout and run-time/SQL costs separately. Proposed target: 20% fewer false positives at matched recall; a defensible negative result is acceptable. Unknown intervals must not be interpreted as zero, runs are reproducible, and the feature makes no outbound calls.\n\nLearning: baseline design, time-series validation, confounders, statistics, explainable outputs and product judgment. Preparation: TypeScript or SQL, basic statistics.",
+
+      githubLink: "https://github.com/Telemetry-Tracker/telemetry-tracker",
+    },
+
+    {
+      title: "OpenTelemetry Bridge",
+
+      description:
+        "Users who already run OpenTelemetry need a small path for interoperable telemetry without replacing their existing stack. The OTLP bridge issue is a roadmap item, not an existing customer OTLP API. Internal monitoring alone does not provide this bridge.",
+
+      tech: [
+        "TypeScript",
+        "OpenTelemetry",
+        "OTLP",
+        "HTTP",
+        "Local Collector",
+        "Observability",
+      ],
+
+      problemStatement:
+        "Users who already run OpenTelemetry need a small path for interoperable telemetry without replacing their existing stack. The OTLP bridge issue is a roadmap item, not an existing customer OTLP API. Internal monitoring alone does not provide this bridge.",
+
+      focusArea:
+        "Prototype one optional outbound signal. Recommended default: structured error records mapped to OTLP logs, with trace correlation only where real context is present. A span is a defensible alternative only if a real operation, timing and parent context can be shown. Compare an SDK exporter and a worker-side mapping, choose one, and explain retry, queue bounds and data minimization. No OTLP ingest, trace store, UI or production deployment.",
+
+      contributionGuide:
+        "Week 1: map field semantics and define a minimal allowlist, then create two synthetic services and a local collector/sink.\n\nWeek 2: write the RFC comparing ownership, propagation and reliability; freeze the signal, cardinality budget and unsupported cases.\n\nWeeks 3–4: deliver one end-to-end optional adapter. Verify valid OTLP data, correlation and controlled collector failures without touching the event-ingest write path.\n\nWeeks 5–6: measure baseline and enabled overhead, exercise a bounded outage/recovery, and deliver an operator note and technical demo.\n\nAcceptance evidence: The unmodified local collector accepts all supported fixture records. Correlation is correct for every fixture that actually carries trace context; absence is explicit. With the bridge off, no outbound requests occur. Generated secret/identity fixtures do not cross the allowlist. Demonstrate bounded backlog, target <10% p95 overhead in the agreed clean workload (or explain the measured trade-off), and document retry/duplicate semantics without promising exactly-once.\n\nLearning: interoperable schemas, context propagation, asynchronous I/O, backpressure, privacy and standards-based integration. Preparation: TypeScript, HTTP and debugging; container familiarity helps.",
+
+      githubLink: "https://github.com/Telemetry-Tracker/telemetry-tracker",
+    },
+  ],
+},
+
+
+
+
 
 
 };
