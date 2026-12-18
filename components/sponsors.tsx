@@ -4,6 +4,7 @@ import sponsorsJson from '../data/sponsors.json';
 interface Sponsor {
     name: string;
     url: string;
+    image?: string; // optional override, e.g. "zynvo.png"
 }
 
 interface SponsorData {
@@ -36,17 +37,6 @@ const tier: { key: TierKey; name: string; accent: string }[] = [
 ];
 
 const Sponsors = () => {
-
-    // Map sponsor identifiers to actual image filenames in /public/sponsors.
-    const sponsorFileMap: Record<string, string> = {
-        devfolio: 'devfolio.png',
-        ethindia: 'ethindia.png',
-        indeed: 'Indeed.png',
-        interviewbuddy: 'interviewBuddy.png',
-        aops: 'aops.png',
-        fueler: 'fueler.png',
-        stockedge: 'stockedge.jpeg',
-    };
 
     // Customize individual sponsor logo sizes.
     // Format: 'sponsor-name': 'desktop-width mobile-width'
@@ -107,12 +97,12 @@ const Sponsors = () => {
                                         >
                                             <Image
                                                 className="backdrop-blur object-contain w-full h-auto max-h-full"
-                                                src={`/sponsors/${
-                                                    sponsorFileMap[sponsorKey] ??
-                                                    `${sponsorKey}.png`
-                                                }`}
+                                                src={`/sponsors/${encodeURIComponent(
+                                                    sponsor.image ?? `${sponsor.name}.png`
+                                                )}`}
                                                 width={600}
                                                 height={200}
+                                                unoptimized
                                                 alt={`${sponsor.name} Logo`}
                                             />
                                         </a>
