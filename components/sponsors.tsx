@@ -30,8 +30,9 @@ const tier: { key: TierKey; name: string; accent: string }[] = [
     { key: 'gold', name: 'Gold', accent: '#FFC933' },
     { key: 'silver', name: 'Silver', accent: '#C0C0C0' },
     { key: 'bronze', name: 'Bronze', accent: '#c28241' },
-    { key: 'platformPartner', name: 'Platform Partner', accent: '#b480bd' },
     { key: 'careerAndStartupPartner', name: 'Career and Startup Partner', accent: '#6FADBC' },
+    { key: 'platformPartner', name: 'Platform Partner', accent: '#b480bd' },
+    
 ];
 
 const Sponsors = () => {

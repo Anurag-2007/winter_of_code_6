@@ -23,9 +23,12 @@ const creatorData: CreatorPartner[] = creators;
 const PartnerCard = ({ partner }: { partner: Partner }) => {
     const isLarge =
         partner.name === 'CodeRushX' ||
-        partner.name === 'Linux Campus Club';
+        partner.name === 'Linux Campus Club' ||
+        partner.name === 'Open Source Chandigarh';
 
-    const whiteBg = partner.name === 'GDG JIS University';
+    const whiteBg = 
+    partner.name === 'GDG JIS University' ||
+    partner.name === 'Open Source Chandigarh';
 
     return (
         <a

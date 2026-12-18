@@ -4,8 +4,12 @@
     "diamond": [],
     "gold": [],
     "silver": [],
-    "bronze": [],
-    "platformPartner": [],
+    "bronze": [
+         { "name": "Zynvo Social", "url": "https://www.zynvosocial.com/" }
+    ],
+    "platformPartner": [
+         { "name": "Zynvo Social", "url": "https://www.zynvosocial.com/" }
+    ],
     "careerAndStartupPartner": [
         { "name": "Wyntrix", "url": "https://www.wyntrix.in/" }
     ]
