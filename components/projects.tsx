@@ -329,9 +329,12 @@ const Projects = () => {
   // Filter and sort projects
   const filteredProjects = useMemo(() => {
     let filtered = projectData.filter((project) => {
-      const matchesSearch = project.name
-        .toLowerCase()
-        .includes(searchTerm.toLowerCase());
+    
+const term = searchTerm.trim().toLowerCase();
+const matchesSearch =
+  !term ||
+  project.name.toLowerCase().includes(term) ||
+  project.developer.toLowerCase().includes(term);
 
       // Case-insensitive techstack match
       const matchesTech =
@@ -401,7 +404,7 @@ const Projects = () => {
         <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 items-stretch sm:items-center justify-end mt-10 mb-2 relative z-10 px-4 sm:px-0">
           <input
             type="text"
-            placeholder="Search by name"
+            placeholder="Search by project or org"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className="px-4 sm:px-6 py-3 bg-black border-[2px] border-brand rounded-lg text-brand font-chakra text-[14px] sm:text-[18px] focus:outline-none focus:border-[#CADEFF] w-full sm:w-[300px] appearance-none"
