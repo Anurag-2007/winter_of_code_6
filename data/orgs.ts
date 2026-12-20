@@ -2388,14 +2388,26 @@ obliqin: {
       name: "Abhiraj adhikary",
       desc:
         "Founding Engineer 2.",
+      email: "abhirajadhikary06@gmail.com",
       linkedin: "https://www.linkedin.com/in/abhirajadhikary06/",
     },
     {
       name: "Bhavika",
       desc:
         "",
+      email: "bhavika2844@gmail.com",
       linkedin: "https://www.linkedin.com/in/bhavika-188495281/",
     },
+
+     {
+      name: "Kanan Sangal",
+      desc:
+        "",
+      email: "kanansangal@gmail.com",
+      linkedin: "https://www.linkedin.com/in/kanan-sangal/",
+    },
+
+    
   ],
 
   projects: [
