@@ -42,5 +42,25 @@
     {
         "name": "Telemetry Tracker",
         "website": "/orgsPage/telemetryTracker"
+    },
+
+    {
+        "name": "PINNeAPPle-Labs",
+        "website": "/orgsPage/pinneapplelabs"
+    },
+
+    {
+        "name": "Flexmeasures",
+        "website": "/orgsPage/flexmeasures"
+    },
+
+    {
+        "name": "Apich Organization",
+        "website": "/orgsPage/apichorganization"
+    },
+
+    {
+        "name": "OBLIQ in",
+        "website": "/orgsPage/obliqin"
     }
 ]

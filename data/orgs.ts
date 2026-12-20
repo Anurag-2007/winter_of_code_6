@@ -1691,8 +1691,771 @@ telemetryTracker: {
 },
 
 
+// PINNeAPPle-Labs
 
+pinneapplelabs: {
+  name: "PINNeAPPle-Labs",
+  tagline: "",
 
+  description:
+    "PINNeAPPle-Labs develops open-source Physics AI tools for solving, simulating, forecasting and designing physical systems, with reproducible scientific evidence and physics-informed validation.",
 
+  heroImage: "/orgs/PINNeAPPle-Labs.png",
+
+  website: "https://pinneapple-labs.github.io/PINNeAPPle/",
+  chat: "",
+  repo: "https://github.com/PINNeAPPle-Labs",
+  email: "yan@pinneapple.org",
+
+  focusAreas: [
+    "Python",
+    "JAX",
+    "PyTorch",
+    "NumPy",
+    "SciPy",
+    "pytest",
+    "matplotlib",
+    "YAML",
+  ],
+
+  // No organisation statistics were provided.
+  stats: [],
+
+  contacts: [
+    {
+      label: "Website",
+      value: "pinneapple-labs.github.io/PINNeAPPle",
+      href: "https://pinneapple-labs.github.io/PINNeAPPle/",
+    },
+    {
+      label: "GitHub",
+      value: "github.com/PINNeAPPle-Labs",
+      href: "https://github.com/PINNeAPPle-Labs",
+    },
+    {
+      label: "Main Repository",
+      value: "github.com/PINNeAPPle-Labs/PINNeAPPle",
+      href: "https://github.com/PINNeAPPle-Labs/PINNeAPPle",
+    },
+    {
+      label: "Email",
+      value: "yan@pinneapple.org",
+      href: "mailto:yan@pinneapple.org",
+    },
+    {
+      label: "Discord",
+      value: "demariel",
+    },
+    {
+      label: "Point of Contact",
+      value: "Yan Barros",
+    },
+    {
+      label: "LinkedIn",
+      value: "Yan Barros",
+      href: "https://www.linkedin.com/in/yan-barros-yan/",
+    },
+    {
+      label: "Quickstart",
+      value: "GETTING_STARTED.md",
+      href: "https://github.com/PINNeAPPle-Labs/PINNeAPPle/blob/main/GETTING_STARTED.md",
+    },
+    {
+      label: "Contributor Guide",
+      value: "CONTRIBUTING.md",
+      href: "https://github.com/PINNeAPPle-Labs/PINNeAPPle/blob/main/CONTRIBUTING.md",
+    },
+    {
+      label: "Code of Conduct",
+      value: "CODE_OF_CONDUCT.md",
+      href: "https://github.com/PINNeAPPle-Labs/PINNeAPPle/blob/main/CODE_OF_CONDUCT.md",
+    },
+    {
+      label: "Security Policy",
+      value: "SECURITY.md",
+      href: "https://github.com/PINNeAPPle-Labs/PINNeAPPle/blob/main/SECURITY.md",
+    },
+    {
+      label: "Architecture Module Map",
+      value: "docs/architecture/module_map.md",
+      href: "https://github.com/PINNeAPPle-Labs/PINNeAPPle/blob/main/docs/architecture/module_map.md",
+    },
+    {
+      label: "Engineering Walkthrough",
+      value: "docs/program/walkthrough",
+      href: "https://github.com/PINNeAPPle-Labs/PINNeAPPle/tree/main/docs/program/walkthrough",
+    },
+    {
+      label: "Template Catalogue",
+      value: "templates",
+      href: "https://github.com/PINNeAPPle-Labs/PINNeAPPle/tree/main/templates",
+    },
+  ],
+
+  mentors: [
+    {
+      name: "Yan Barros",
+      desc:
+        "Founder and maintainer of PINNeAPPle; CEO & Co-Founder of ChordIQ, focused on scientific machine learning, physics-informed modelling and engineering AI. Primary mentor for all five project ideas and the organisation point of contact. Mentor responsibilities: proposal review, support during community bonding, weekly guidance during coding, timely feedback on pull requests, and final evaluation. Use public issue discussions for technical work and a private channel only for sensitive reports.",
+      discord: "demariel",
+      email: "yan@pinneapple.org",
+      linkedin: "https://www.linkedin.com/in/yan-barros-yan/",
+    },
+  ],
+
+  projects: [
+    {
+      title: "JAX Backend & Boundary Conditions",
+
+      description:
+        "The public PhysicalProblem path already has a partial JAX backend. Its shared residual supports a limited set of conditions; normal-based boundary conditions are still an explicit gap. Extend the existing architecture rather than create a second library or port the entire model zoo.",
+
+      tech: [
+        "Python",
+        "JAX (optional)",
+        "PyTorch",
+        "NumPy",
+        "pytest",
+        "existing shared residual engine",
+      ],
+
+      problemStatement:
+        "The public PhysicalProblem path already has a partial JAX backend. Its shared residual supports a limited set of conditions; normal-based boundary conditions are still an explicit gap. Extend the existing architecture rather than create a second library or port the entire model zoo.",
+
+      focusArea:
+        "Scientific computing, backend interoperability, PDE boundary conditions, numerical parity and regression testing.",
+
+      contributionGuide:
+        "Level and prerequisites: Advanced — Python, JAX, automatic differentiation and PDEs\n\nAudit the current boundary sampler and residual-engine contract. Implement outward-normal propagation for axis-aligned box faces, Neumann flux and Robin conditions; resolve tag-selected boundary sampling if it is still needed and small enough. Compare JAX and PyTorch residuals on fixed inputs, seeds and float64. Document unsupported geometry and interface conditions. Keep the JAX dependency optional.\n\nMilestones:\n• Weeks 1–2: reproduce current refusal; agree a manufactured solution, normals and parity tolerance; add tests for face/tag sampling.\n• Weeks 3–4: implement normal propagation and Neumann/Robin residuals; run deterministic parity and weight/sign tests.\n• Weeks 5–6: validate manufactured heat/Poisson cases; add negative tests, runnable example, documentation and final report.\n\nExpected outcomes and acceptance:\nAt least two CPU-reproducible manufactured cases (Neumann with a well-posed condition and Robin); same residual and objective within a predeclared float64 tolerance; tests for incorrect sign, unsupported conditions and missing optional dependency; no silent fallback. Benchmark compile/steady timing separately if measured. Interface coupling, a general JAX Trainer and GPU speedups are out of scope.\n\nRoadmap issues:\n• https://github.com/PINNeAPPle-Labs/PINNeAPPle/issues/3457\n• https://github.com/PINNeAPPle-Labs/PINNeAPPle/issues/3458\n\nPrimary mentor: Yan Barros",
+
+      githubLink: "https://github.com/PINNeAPPle-Labs/PINNeAPPle/issues/3457",
+    },
+
+    {
+      title: "Calibrated Uncertainty Quantification for Physics AI",
+
+      description:
+        "Predictive uncertainty is useful only when evaluated against held-out cases. Existing UQ and coverage checks provide a starting point, but we need a consistent, reproducible calibration protocol for small engineering surrogates.",
+
+      tech: [
+        "Python",
+        "NumPy",
+        "SciPy",
+        "PyTorch",
+        "matplotlib",
+        "pytest",
+        "existing pinneapple_analysis and public evidence interfaces",
+      ],
+
+      problemStatement:
+        "Predictive uncertainty is useful only when evaluated against held-out cases. Existing UQ and coverage checks provide a starting point, but we need a consistent, reproducible calibration protocol for small engineering surrogates.",
+
+      focusArea:
+        "Predictive uncertainty, calibration, held-out evaluation, applicability domains and scientific reporting.",
+
+      contributionGuide:
+        "Level and prerequisites: Intermediate–advanced — statistics, machine learning and scientific Python\n\nReuse existing UQ utilities; implement or strengthen a deep-ensemble baseline and split-conformal intervals for a scalar observable from a parametric heat or beam surrogate. Use disjoint train/calibration/test groups by physical parameter regime. Report nominal and empirical coverage, interval width and error, plus an OOD stress test. Expose machine-readable uncertainty evidence through public interfaces; do not change proprietary VeriPhysics rules.\n\nMilestones:\n• Weeks 1–2: audit UQ code; freeze a synthetic/analytic dataset, seeds, grouped splits and calibration protocol.\n• Weeks 3–4: evaluate uncalibrated and calibrated intervals, including low-data conditions; add tests for data leakage and invalid uncertainty inputs.\n• Weeks 5–6: report coverage and width with sample size and uncertainty, document OOD failure, add local demo and evidence record.\n\nExpected outcomes and acceptance:\nExecutable CPU benchmark on held-out cases at 80% and 90% nominal levels; report empirical coverage with sample count/confidence interval, sharpness and point error. Predeclare the decision threshold and report fail/insufficient evidence rather than claiming universal coverage. Add reproducibility and invalid-input tests. No claim of distribution-free coverage under distribution shift.\n\nRoadmap issues:\n• https://github.com/PINNeAPPle-Labs/PINNeAPPle/issues/439\n• https://github.com/PINNeAPPle-Labs/PINNeAPPle/issues/1938\n\nPrimary mentor: Yan Barros",
+
+      githubLink: "https://github.com/PINNeAPPle-Labs/PINNeAPPle/issues/439",
+    },
+
+    {
+      title: "Engineering Templates & High-Level Physics AI API",
+
+      description:
+        "New engineering users need a small number of discoverable, reusable examples that go from physical inputs to a checked result. Existing templates, presets and the high-level API should be made easier to apply without duplicating the core architecture.",
+
+      tech: [
+        "Python",
+        "NumPy/SciPy",
+        "PyTorch (where needed)",
+        "YAML",
+        "pytest",
+        "existing public high-level API",
+      ],
+
+      problemStatement:
+        "New engineering users need a small number of discoverable, reusable examples that go from physical inputs to a checked result. Existing templates, presets and the high-level API should be made easier to apply without duplicating the core architecture.",
+
+      focusArea:
+        "Developer experience, reusable engineering workflows, documentation, public API integration and regression tests.",
+
+      contributionGuide:
+        "Level and prerequisites: Intermediate — Python, basic engineering and software testing\n\nCreate or improve two end-to-end recipes using existing APIs: parametric heat conduction (temperature and heat flux) and laminar internal pipe flow (pressure drop and flow). Compare current presets/templates first; extend missing pieces rather than duplicate. Include SI units, parameter bounds, solver/reference comparison, output artifacts, clear failure behavior and a short Python/YAML how-to where already supported. No external commercial solver or CAD requirement.\n\nMilestones:\n• Weeks 1–2: audit templates/high-level API and agree exact supported inputs and independent references.\n• Weeks 3–4: deliver both reusable recipes and input-validation tests; use existing public API and avoid unnecessary new dependencies.\n• Weeks 5–6: add clean-install smoke tests, examples and docs; verify results against reference and record unsupported cases.\n\nExpected outcomes and acceptance:\nTwo self-contained CPU recipes from documented inputs to results/evidence. Quantify error vs a stated analytical reference, predeclare tolerance and test physically invalid parameters. Provide runnable scripts, tests, units, assumptions and limitations; preserve existing API behavior. No full Studio or CAD-workflow rewrite.\n\nRoadmap issues:\n• https://github.com/PINNeAPPle-Labs/PINNeAPPle/issues/3281\n• https://github.com/PINNeAPPle-Labs/PINNeAPPle/issues/552\n• https://github.com/PINNeAPPle-Labs/PINNeAPPle/issues/3328\n\nPrimary mentor: Yan Barros",
+
+      githubLink: "https://github.com/PINNeAPPle-Labs/PINNeAPPle/issues/3281",
+    },
+
+    {
+      title: "Composite Mechanics: Classical Lamination Theory",
+
+      description:
+        "Composite structures need constitutive models that account for ply orientation and orthotropic elastic properties. The 2027 composite mechanics epic spans many capabilities; a small verified CLT nucleus is a practical first contribution.",
+
+      tech: [
+        "Python",
+        "NumPy/SciPy",
+        "pytest",
+        "existing mechanics and validation modules",
+      ],
+
+      problemStatement:
+        "Composite structures need constitutive models that account for ply orientation and orthotropic elastic properties. The 2027 composite mechanics epic spans many capabilities; a small verified CLT nucleus is a practical first contribution.",
+
+      focusArea:
+        "Orthotropic constitutive laws, laminate stiffness, numerical validation and mechanics education.",
+
+      contributionGuide:
+        "Level and prerequisites: Advanced — solid mechanics, linear algebra and Python\n\nAudit existing solid mechanics code. Implement or extend plane-stress reduced stiffness Q, transformed Q̄, A/B/D matrices, membrane-bending response and ply stress recovery for linear elastic laminates. Document ply stacking, coordinate/sign/unit conventions. Use symmetric cross-ply and unsymmetric layups and an independently calculated reference. Include admissibility checks; thermal resultants only if time remains.\n\nMilestones:\n• Weeks 1–2: literature/reference audit and independent hand-computed cases; specify units, stacking and sign conventions.\n• Weeks 3–4: implement constitutive/ABD routines and ply recovery; test symmetry, coupling and valid/invalid material inputs.\n• Weeks 5–6: compare to independent solutions, provide a laminate example, diagnostic evidence and limitations.\n\nExpected outcomes and acceptance:\nTests for single-ply orientation, symmetric layup B≈0, unsymmetric nonzero coupling, positive/admissible stiffness and an independent reference case with justified tolerance. Deliver docs and local reproducible demonstration. No failure certification, nonlinear damage, FSDT, 3D FEM, aeroelasticity or production design claims.\n\nRoadmap issues:\n• https://github.com/PINNeAPPle-Labs/PINNeAPPle/issues/3399\n• https://github.com/PINNeAPPle-Labs/PINNeAPPle/issues/3401\n• https://github.com/PINNeAPPle-Labs/PINNeAPPle/issues/3404\n• https://github.com/PINNeAPPle-Labs/PINNeAPPle/issues/3409\n\nPrimary mentor: Yan Barros",
+
+      githubLink: "https://github.com/PINNeAPPle-Labs/PINNeAPPle/issues/3399",
+    },
+
+    {
+      title: "Reproducible Scientific Benchmarks & Physics Verification",
+
+      description:
+        "Industrial Physics AI needs evidence that is independently reproducible, rather than attractive plots or accuracy claims without provenance. The benchmark program tracks research targets and partial results; this project strengthens the public evidence trail.",
+
+      tech: [
+        "Python",
+        "NumPy/SciPy",
+        "PyTorch where relevant",
+        "pytest",
+        "public PINNeAPPle benchmark and physics-check tooling",
+      ],
+
+      problemStatement:
+        "Industrial Physics AI needs evidence that is independently reproducible, rather than attractive plots or accuracy claims without provenance. The benchmark program tracks research targets and partial results; this project strengthens the public evidence trail.",
+
+      focusArea:
+        "Benchmark reproducibility, reference baselines, provenance, verification and falsification tests.",
+
+      contributionGuide:
+        "Level and prerequisites: Intermediate — scientific Python, experiment design and reproducibility\n\nRe-run one small existing cold-plate or analytical heat benchmark under a frozen protocol and add a CPU-sized methodological replication from the #3150 backlog (prefer PDEBench subset only after licensing and data audit; fallback to a manufactured heat/Poisson case explicitly labeled as independent baseline). Compare to analytical or independent numerical reference, preserve splits/seeds/hardware, compute error and relevant physics checks, save artifacts with hashes and model cards if training occurs. Use public evidence interfaces only.\n\nMilestones:\n• Weeks 1–2: select cases after data/license/compute audit, fix comparison protocol and thresholds; reproduce the existing reference run.\n• Weeks 3–4: implement the second small case and baseline; run comparable metrics and deliberately corrupted/invalid controls.\n• Weeks 5–6: publish reproducible scripts/configs and evidence report, record limitations and artifact integrity; update #3150 truthfully.\n\nExpected outcomes and acceptance:\nTwo runnable benchmark protocols with provenance and exact commands; independent reference, quantitative accuracy and physical residual/conservation where applicable; positive and negative evidence tests; reload parity and checksums for trained artifacts. Distinguish exact reproduction, methodological replication and simulation-only results. Report negative results; leave incomplete study checkboxes open.\n\nRoadmap issues:\n• https://github.com/PINNeAPPle-Labs/PINNeAPPle/issues/3150\n\nPrimary mentor: Yan Barros",
+
+      githubLink: "https://github.com/PINNeAPPle-Labs/PINNeAPPle/issues/3150",
+    },
+  ],
+},
+
+// FlexMeasures
+
+flexmeasures: {
+  name: "FlexMeasures",
+  tagline: "",
+
+  description:
+    "FlexMeasures is an open-source energy scheduling and forecasting engine for flexible assets (batteries, EVs, heat pumps, industrial processes). It is an LF Energy project, created and maintained by Seita Energy Flexibility BV (Amsterdam, NL).",
+
+  heroImage: "/orgs/FlexMeasures.png",
+
+  website: "https://flexmeasures.io",
+  chat: "",
+  repo: "https://github.com/flexMeasures/flexmeasures-mcp",
+  email: "nicolas@seita.nl",
+
+  focusAreas: [
+    "Python",
+    "MCP",
+    "pytest",
+    "GitHub Actions",
+    "Docker",
+    "uv/PyPI",
+  ],
+
+  // No organisation statistics were provided.
+  stats: [],
+
+  contacts: [
+    {
+      label: "Website",
+      value: "flexmeasures.io",
+      href: "https://flexmeasures.io",
+    },
+    {
+      label: "LF Energy",
+      value: "lfenergy.org/projects/flexmeasures",
+      href: "https://lfenergy.org/projects/flexmeasures/",
+    },
+    {
+      label: "GitHub",
+      value: "github.com/flexMeasures/flexmeasures-mcp",
+      href: "https://github.com/flexMeasures/flexmeasures-mcp",
+    },
+    {
+      label: "Email",
+      value: "nicolas@seita.nl",
+      href: "mailto:nicolas@seita.nl",
+    },
+    {
+      label: "Point of Contact",
+      value: "Nicolas Höning",
+    },
+    {
+      label: "LinkedIn",
+      value: "Nicolas Höning",
+      href: "https://www.linkedin.com/in/nhoening/",
+    },
+  ],
+
+  mentors: [
+    {
+      name: "Nicolas Höning",
+      desc:
+        "Co-founder & CEO, Seita Energy Flexibility; FlexMeasures maintainer. PhD in Computer Science (TU Delft, energy flexibility optimization); 20+ years in software development, ~15 in energy optimization; leads FlexMeasures development at Seita; active in LF Energy, with recent talks at FOSDEM and the LF Energy Summit on the S2 standard.",
+      email: "nicolas@seita.nl",
+      linkedin: "https://www.linkedin.com/in/nhoening/",
+    },
+    {
+      name: "Mohamed Belhsan Hmida",
+      desc:
+        "Software developer & ML Engineer, Seita Energy Flexibility (works on FlexMeasures). Aspiring Ai Engineer with a strong background in data science and machine learning. Skilled in Python, SQL , TensorFlow, PyTorch, and Scikit-Learn, among other technologies. Experienced in developing AI-driven solutions and leveraging advanced NLP techniques for impactful projects.",
+      email: "mohamed@seita.nl",
+      linkedin: "https://www.linkedin.com/in/mohamedbelhsanhmida/",
+    },
+  ],
+
+  projects: [
+    {
+      title: "Take the FlexMeasures MCP server from prototype to first release: testing, compatibility and hardening",
+
+      description:
+        "The FlexMeasures platform optimizes energy flows for flexible assets like EVs, heat pumps, ACs, industrial processes etc. It thus helps to save energy costs, and to allow more renewable energy on grids. FlexMeasures comprises a light digital twin of energy sites, energy data, forecasts & scheduling. it is a multi-tenant setup and allows to automate recurring and computation-heavy tasks in queues. For outside users, it offers a rich API and UI - but obviously in the AI age users would like the help if their AI agents to learn what their data on FlexMeasures is, what they could do and ask their own questions, with the help if their own agent. This will unlock for many users a greater effectiveness in working with this platform.\n\nIn the FlexMeasures project, we created a PoC for an MCP server (github.com/flexMeasures/flexmeasures-mcp) that lets AI agents build and operate complete energy-flexibility sites: create assets and sensors, post time-series data, trigger forecasting and scheduling jobs, poll results, and manage report automations. The server exists and works (stdio and HTTP transports, a read-only mode, a plugin system), but it is a prototype: it has never been systematically tested across the MCP client ecosystem, it has no automated end-to-end tests, and it has not been properly released. Before it can be listed in the MCP Registry and trusted by real users, it needs real-world evaluation, automated verification, and hardening of what breaks.",
+
+      tech: [
+        "Python 3.11+",
+        "MCP 2.x",
+        "pytest",
+        "GitHub Actions",
+        "Docker",
+        "uv/PyPI",
+        "FlexMeasures REST API (Python/Flask, PostgreSQL)",
+      ],
+
+      problemStatement:
+        "The FlexMeasures platform optimizes energy flows for flexible assets like EVs, heat pumps, ACs, industrial processes etc. It thus helps to save energy costs, and to allow more renewable energy on grids. FlexMeasures comprises a light digital twin of energy sites, energy data, forecasts & scheduling. it is a multi-tenant setup and allows to automate recurring and computation-heavy tasks in queues. For outside users, it offers a rich API and UI - but obviously in the AI age users would like the help if their AI agents to learn what their data on FlexMeasures is, what they could do and ask their own questions, with the help if their own agent. This will unlock for many users a greater effectiveness in working with this platform.\n\nIn the FlexMeasures project, we created a PoC for an MCP server (github.com/flexMeasures/flexmeasures-mcp) that lets AI agents build and operate complete energy-flexibility sites: create assets and sensors, post time-series data, trigger forecasting and scheduling jobs, poll results, and manage report automations. The server exists and works (stdio and HTTP transports, a read-only mode, a plugin system), but it is a prototype: it has never been systematically tested across the MCP client ecosystem, it has no automated end-to-end tests, and it has not been properly released. Before it can be listed in the MCP Registry and trusted by real users, it needs real-world evaluation, automated verification, and hardening of what breaks.\n\nDeployment model:\nThe MCP server is a stateless client of the FlexMeasures REST API, so hosting is simple: any FlexMeasures host (Seita’s cloud, a self-hosting customer, an EMS vendor) runs it as a sidecar container next to their FlexMeasures server, behind a reverse proxy at e.g. /mcp, while individual developers run it locally via uvx against their own instance. A hosted multi-user endpoint (e.g. ems.seita.energy/mcp) additionally needs per-user authentication, OAuth 2.1 per the MCP spec or an authenticating proxy in front, since HTTP mode is currently single-identity. Because the server holds no state of its own, it scales horizontally by just adding replicas.",
+
+      focusArea:
+        "Testing and QA; compatibility evaluation across MCP clients; error handling and API hardening; CI/CD and release engineering; developer experience and documentation; small read-only tool additions that complete the operational surface (e.g. audit-log access). Explicitly out of scope: new optimization features, UI work.",
+
+      contributionGuide:
+        "Students work from a public issue roadmap in the repository, grouped into milestones that map onto the 6-week coding phase (1 Feb - 15 Mar 2027):\n\n• Milestone 1: Baseline (weeks 1-2)\n• Milestone 2: Compatibility and evaluation (weeks 2-3)\n• Milestone 3: Test automation (weeks 3-5)\n• Milestone 4: Release polish (weeks 5-6)\n• Demo & stretch\n\nSee the issues page for more details.\n\nExpected outcomes (“done” looks like):\n• pip install flexmeasures-mcp works and a tagged first release exists\n• A merged compatibility matrix in the docs, with an issue per discrepancy\n• Green end-to-end CI against a dockerized FlexMeasures instance\n• A quickstart tutorial a newcomer can actually follow\n\nThis is deliberately work that AI coding agents cannot do on the student’s behalf: installing, observing, comparing, and documenting what actually happens. Students who use AI tools are welcome (see our AI policy below), but the core deliverables are evaluated artifacts: matrices, test harnesses, tutorials.\n\nHow to apply to this project (about 1-2 hours; no account on our platform needed):\n1. Start your own FlexMeasures stack: clone github.com/FlexMeasures/flexmeasures, then docker compose build && docker compose up (see the “Running a complete stack with docker-compose” page in the dev docs). The API is served on http://localhost:5000 and a toy account with demo data is created on first start (credentials are in the toy tutorial docs). You do NOT need to add flexmeasures-mcp to the compose stack: the MCP server runs on your own machine and talks to the stack over HTTP.\n2. Run the MCP server locally: uvx flexmeasures-mcp with FLEXMEASURES_HOST=localhost:5000 (SSL auto-disables for localhost) and FLEXMEASURES_EMAIL / FLEXMEASURES_PASSWORD set to the toy account credentials.\n3. Connect an MCP client (e.g. npx @modelcontextprotocol/inspector, or Claude Desktop / Cursor using the stdio config in the README) and execute the bundled build_site_and_run_schedule walkthrough prompt.\n4. File at least one real issue in this repo describing friction you hit (setup, tools, errors, docs).\n5. Submit a proposal: which roadmap issues you would tackle and in what order, how you will prove completion, what risks you see, and which AI tools you used while preparing.\n\nWoC 6.0 screens applicants for project quality (inactive or gimmicky applications are filtered out), and each organisation holds an onboarding session for its selected contributors. Our run-and-report step exists so your proposal is concrete and reviewable; after selection we will invite you to our onboarding session.\n\nAI policy (also in CONTRIBUTING.md): AI tools are welcome. You must understand every line you submit and be able to explain it in review; you own the result, including green CI; mention which tools you used in your PR.\n\nCommunication: WoC Discord for day-to-day; GitHub issues and PRs for all project work.\n\nMentor availability: proposal review during Community Bonding / ideation (10-31 Jan 2027); weekly guidance and check-ins during the Coding Phase (1 Feb - 15 Mar 2027); final evaluation during the Evaluation Phase (15 Mar - 7 Apr 2027); closing ceremony 10 Apr 2027.",
+
+      githubLink: "https://github.com/flexMeasures/flexmeasures-mcp",
+    },
+  ],
+},
+
+// Apich Organization
+
+apichorganization: {
+  name: "Apich Organization",
+  tagline: "",
+
+  description:
+    "Apich Organization: An open-source organization dedicated in advancing the Rust ecosystem.",
+
+  heroImage: "/orgs/Apich Organization.png",
+
+  website: "https://apich.org/",
+  chat: "https://discord.gg/D5e2czMTT9",
+  repo: "https://github.com/Apich-Organization",
+  email: "info@apich.org",
+
+  focusAreas: [
+    "Rust",
+    "Bazel",
+    "C++",
+    "LLVM IR",
+    "C",
+  ],
+
+  // No organisation statistics were provided.
+  stats: [],
+
+  contacts: [
+    {
+      label: "Website",
+      value: "apich.org",
+      href: "https://apich.org/",
+    },
+    {
+      label: "GitHub",
+      value: "github.com/Apich-Organization",
+      href: "https://github.com/Apich-Organization",
+    },
+    {
+      label: "Discord",
+      value: "Join Community",
+      href: "https://discord.gg/D5e2czMTT9",
+    },
+    {
+      label: "Zulip",
+      value: "apich.zulipchat.com",
+      href: "https://apich.zulipchat.com/",
+    },
+    {
+      label: "Community Forum",
+      value: "forum.apich.org",
+      href: "https://forum.apich.org/",
+    },
+    {
+      label: "Bluesky",
+      value: "apich.org",
+      href: "https://bsky.app/profile/apich.org",
+    },
+    {
+      label: "Open Collective",
+      value: "opencollective.com/apich-organization",
+      href: "https://opencollective.com/apich-organization",
+    },
+    {
+      label: "Contributor Policy",
+      value: "docs.apich.org/policies/contributor-policy",
+      href: "https://docs.apich.org/policies/contributor-policy",
+    },
+    {
+      label: "Security Policy",
+      value: "docs.apich.org/policies/security-policy",
+      href: "https://docs.apich.org/policies/security-policy",
+    },
+    {
+      label: "Code of Conduct",
+      value: "docs.apich.org/policies/code-of-conduct",
+      href: "https://docs.apich.org/policies/code-of-conduct",
+    },
+    {
+      label: "Email",
+      value: "info@apich.org",
+      href: "mailto:info@apich.org",
+    },
+    {
+      label: "Security Team Email",
+      value: "security@apich.org",
+      href: "mailto:security@apich.org",
+    },
+    {
+      label: "R&D Lab Email",
+      value: "research@apich.org",
+      href: "mailto:research@apich.org",
+    },
+    {
+      label: "Administration Team Email",
+      value: "admin@apich.org",
+      href: "mailto:admin@apich.org",
+    },
+    {
+      label: "Point of Contact",
+      value: "Xinyu Yang (Pana Yang)",
+    },
+    {
+      label: "Point of Contact Email",
+      value: "Xinyu.Yang@apich.org",
+      href: "mailto:Xinyu.Yang@apich.org",
+    },
+    {
+      label: "Point of Contact Bluesky",
+      value: "panayang.apich.org",
+      href: "https://bsky.app/profile/panayang.apich.org",
+    },
+    {
+      label: "Point of Contact Wikipedia",
+      value: "User:Yangpana",
+      href: "https://zh.wikipedia.org/wiki/User:Yangpana",
+    },
+    {
+      label: "Point of Contact ORCID",
+      value: "0009-0007-2600-0948",
+      href: "https://orcid.org/0009-0007-2600-0948",
+    },
+  ],
+
+  mentors: [
+    {
+      name: "Xinyu Yang (Pana Yang)",
+      desc:
+        "Currently serving as a project co-maintainer, R&D Lab member, Fiscal admin, and Code of Conduct Committee member. Previously led both the Security and Development teams. ORCID: https://orcid.org/0009-0007-2600-0948",
+      discord: "panayang",
+      email: "Xinyu.Yang@apich.org",
+    },
+    {
+      name: "Owen Yang",
+      desc:
+        "Currently serving as a project co-maintainer and a member of the Code of Conduct Committee.",
+      discord: "owenygy",
+      email: "Owen.Yang@apich.org",
+      linkedin: "https://www.linkedin.com/in/owen-yang-ba286aa4/",
+    },
+  ],
+
+  projects: [
+    {
+      title: "rssn & aevia",
+
+      description:
+        "Scientific computing is fragmented across symbolic algebra systems, numerical libraries, and runtime unit-checking wrappers, so dimensional mistakes and symbolic–numeric mismatches surface late and performance-critical kernels are difficult to reuse across languages. RSSN addresses this with a unified Rust engine — an e-graph-based symbolic core with replayable proofs, a large numerical kernel library, CPU/GPU execution backends, and a stable C ABI with Python, Julia, C++, and R bindings. Aevia builds a dimension-checked functional language and full toolchain (compiler, LSP/DAP, package registry) on top of RSSN. This project invites students to extend the stack — numerical kernels, proof and dimension infrastructure, language tooling, bindings, and documentation — while preserving correctness, numerical verification, and cross-language consistency.",
+
+      tech: [
+        "Rust",
+        "Bazel",
+        "C++",
+        "LLVM IR",
+      ],
+
+      problemStatement:
+        "Scientific computing is fragmented across symbolic algebra systems, numerical libraries, and runtime unit-checking wrappers, so dimensional mistakes and symbolic–numeric mismatches surface late and performance-critical kernels are difficult to reuse across languages. RSSN addresses this with a unified Rust engine — an e-graph-based symbolic core with replayable proofs, a large numerical kernel library, CPU/GPU execution backends, and a stable C ABI with Python, Julia, C++, and R bindings. Aevia builds a dimension-checked functional language and full toolchain (compiler, LSP/DAP, package registry) on top of RSSN. This project invites students to extend the stack — numerical kernels, proof and dimension infrastructure, language tooling, bindings, and documentation — while preserving correctness, numerical verification, and cross-language consistency.",
+
+      focusArea:
+        "• [rssn] Symbolic reasoning and certified calculus: e-graph rewriting (CERG), trusted proof kernel (TPK), conditional rewrites, polynomial SOS/CAD certificates, integration decisions, and measure-interchange proofs\n• [rssn] Numerical kernels and performance: quadrature, ODE/SDE/PDE solvers, linear algebra, special functions, SIMD/GPU execution backends, and reproducible benchmarks\n• [rssn] Cross-language embedding: kernel manifest, host callbacks, C ABI, Python/Julia/C++/R bindings and conformance cases\n• [aevia] Dimension and unit type systems, language and compiler: dimensional inference, unit conversion, type checking, Core IR, JIT, LSP/DAP, and the package registry\n• [rssn & aevia] Developer tooling, documentation, bilingual guides, and reproducible scientific workflows",
+
+      contributionGuide:
+        "Student Contribution Guide (Idea Page): https://forum.apich.org/d/3\n\nGitHub Repositories:\n• https://github.com/Apich-Organization/rssn\n• https://github.com/Apich-Organization/aevia\n\nProject Documentation Pages:\n• https://docs.apich.org/projects/rssn\n• https://docs.apich.org/projects/aevia",
+
+      githubLink: "https://github.com/Apich-Organization/rssn",
+    },
+
+    {
+      title: "bincode-next",
+
+      description:
+        "Rust still lacks a compact, extremely fast binary serialization format that combines wire compatibility with the bincode ecosystem, modern capabilities (zero-copy access, bit-level packing, schema fingerprints, CBOR, async decoding, no_std), and rigorous memory-safety verification. Bincode-next began after the original bincode project ceased development following a doxxing incident, and is now the most downloaded and widely adopted bincode successor in the Rust ecosystem, ranking in the top 100 of its category on lib.rs. It continues the bincode 2.x line on Rust edition 2024 with SIMD varint scanning, a derive-based zero-copy builder API, compile-time size bounds, and Miri/Loom/fuzzing-backed unsafe code. Students can help harden correctness and interoperability, extend features such as bit-packing and zero-copy, improve performance and portability, and grow benchmarks, documentation, and migration guidance — without breaking the wire format or the performance contract.",
+
+      tech: [
+        "Rust",
+      ],
+
+      problemStatement:
+        "Rust still lacks a compact, extremely fast binary serialization format that combines wire compatibility with the bincode ecosystem, modern capabilities (zero-copy access, bit-level packing, schema fingerprints, CBOR, async decoding, no_std), and rigorous memory-safety verification. Bincode-next began after the original bincode project ceased development following a doxxing incident, and is now the most downloaded and widely adopted bincode successor in the Rust ecosystem, ranking in the top 100 of its category on lib.rs. It continues the bincode 2.x line on Rust edition 2024 with SIMD varint scanning, a derive-based zero-copy builder API, compile-time size bounds, and Miri/Loom/fuzzing-backed unsafe code. Students can help harden correctness and interoperability, extend features such as bit-packing and zero-copy, improve performance and portability, and grow benchmarks, documentation, and migration guidance — without breaking the wire format or the performance contract.",
+
+      focusArea:
+        "• Wire-format correctness and interoperability: bincode 1.x/2.x compatibility, RFC 8949 CBOR and deterministic encoding, schema fingerprinting, serde attribute coverage\n• Performance engineering: SIMD varint scanning, bulk copy, zero-copy layouts, Criterion benchmarks, and regression tracking\n• Memory safety and verification: Miri, Loom, fuzzing, bounded decoding, and audit of unsafe in zero-copy and SIMD paths\n• Feature development: bit-packing, zero-copy relative pointers, compile-time size bounds, async-fiber decoding, and no_std support\n• Documentation, migration tooling, examples, and ecosystem adoption",
+
+      contributionGuide:
+        "Student Contribution Guide (Idea Page): https://forum.apich.org/d/4\n\nGitHub Repository:\n• https://github.com/Apich-Organization/bincode\n\nProject Documentation Page:\n• https://docs.apich.org/projects/bincode-next",
+
+      githubLink: "https://github.com/Apich-Organization/bincode",
+    },
+
+    {
+      title: "dtact",
+
+      description:
+        "Mainstream Rust async runtimes are stackless and centralized, which complicates C/C++ interoperability and can become a bottleneck for Bag-of-Tasks and parallel batch workloads under hot-core contention. dtact explores a different design: non-preemptive stackful fibers allocated from a lock-free ContextPool, a decentralized P2P mesh scheduler with localized work deflection, hand-written assembly context switchers for x86_64/AArch64/RISC-V 64/LoongArch64, zero-copy futures, and a C ABI — with dtact-util providing pluggable native, Tokio, and sync I/O layers. Students can help extend scheduler capabilities, architecture portability, FFI ergonomics, async I/O modules, observability, and rigorous benchmarking.",
+
+      tech: [
+        "Rust",
+        "C",
+      ],
+
+      problemStatement:
+        "Mainstream Rust async runtimes are stackless and centralized, which complicates C/C++ interoperability and can become a bottleneck for Bag-of-Tasks and parallel batch workloads under hot-core contention. dtact explores a different design: non-preemptive stackful fibers allocated from a lock-free ContextPool, a decentralized P2P mesh scheduler with localized work deflection, hand-written assembly context switchers for x86_64/AArch64/RISC-V 64/LoongArch64, zero-copy futures, and a C ABI — with dtact-util providing pluggable native, Tokio, and sync I/O layers. Students can help extend scheduler capabilities, architecture portability, FFI ergonomics, async I/O modules, observability, and rigorous benchmarking.",
+
+      focusArea:
+        "• Scheduler and runtime internals: P2P mesh deflection, priority/affinity/topology controls, stack safety, cancellation, and structured concurrency\n• Architecture portability and assembly context switchers: x86_64, AArch64 (BTI/PAC), RISC-V 64, LoongArch64\n• C/C++ FFI and embedding: dtact.h/dtact.hpp, procedural macros, zero-copy futures, and C++ RAII wrappers\n• dtact-util async I/O: native io_uring/IOCP/kqueue, Tokio backend, sync primitives, process/signal/stream modules\n• Benchmarking, fuzzing/Loom verification, observability, and documentation",
+
+      contributionGuide:
+        "Student Contribution Guide (Idea Page): https://forum.apich.org/d/6\n\nGitHub Repository:\n• https://github.com/Apich-Organization/dtact\n\nProject Documentation Page:\n• https://docs.apich.org/projects/dtact",
+
+      githubLink: "https://github.com/Apich-Organization/dtact",
+    },
+
+    {
+      title: "ensia",
+
+      description:
+        "LLVM-based obfuscators have traditionally relied on central virtualizer interpreters that collapse once a single dispatch loop is recovered, and older OLLVM/Hikari forks lag behind modern LLVM toolchains. Ensia (OLLVM-Next) rebuilds the transformation engine for LLVM 21–23+ with 15 interleaved passes in a 12-stage non-linear cascade, aiming at symbolic-solver and dynamic-taint state-space explosion without a single point of failure. It ships reproducible evaluation across 79 cryptographic targets and a public crackme challenge, under an explicit dual-use ethics policy. Students can contribute to pass engineering, LLVM and Rust frontend compatibility, testing and configuration tooling, evaluation methodology, and documentation.",
+
+      tech: [
+        "C++",
+        "C",
+      ],
+
+      problemStatement:
+        "LLVM-based obfuscators have traditionally relied on central virtualizer interpreters that collapse once a single dispatch loop is recovered, and older OLLVM/Hikari forks lag behind modern LLVM toolchains. Ensia (OLLVM-Next) rebuilds the transformation engine for LLVM 21–23+ with 15 interleaved passes in a 12-stage non-linear cascade, aiming at symbolic-solver and dynamic-taint state-space explosion without a single point of failure. It ships reproducible evaluation across 79 cryptographic targets and a public crackme challenge, under an explicit dual-use ethics policy. Students can contribute to pass engineering, LLVM and Rust frontend compatibility, testing and configuration tooling, evaluation methodology, and documentation.",
+
+      focusArea:
+        "• Obfuscation pass engineering: MBA, chaos state machine / control-flow flattening, vector obfuscation, indirect branching, anti-hook and anti-debug passes, string and constant encryption\n• LLVM 21–23+ compatibility and Rust frontend support (RustCompat, version shims, CI matrix)\n• Correctness and testing: obfuscation test suite, crash/edge-case reduction, configuration validation and diagnostics\n• Evaluation and reverse-engineering benchmarks: angr/Z3 harness, additional cryptographic targets, reproducible reports\n• Dual-use governance, documentation, and CTF/challenge design",
+
+      contributionGuide:
+        "Student Contribution Guide (Idea Page): https://forum.apich.org/d/7\n\nGitHub Repository:\n• https://github.com/Apich-Organization/ensia\n\nProject Documentation Page:\n• https://docs.apich.org/projects/ensia",
+
+      githubLink: "https://github.com/Apich-Organization/ensia",
+    },
+
+    {
+      title: "cargo-jit",
+
+      description:
+        "Rust's default edit–build–test loop pays repeated compiler startup, cold analysis, and full test re-runs even for small edits, because mainstream build tools keep compilation largely stateless between invocations. cargo-jit is an experimental toolchain built on forks of rustc and Cargo that keeps compiler processes resident, compiles hot code through a Cranelift JIT backend with in-memory metadata, schedules hot-library compilation as a DAG, and incrementally selects affected tests — exposed as cargo jit check, build, run, and test. It is primarily an internal development tool for Apich Organization's own workspaces, released publicly and available for external use. Students can help evaluate its performance, harden the daemon and cache/checkpoint paths, improve diagnostics and cross-platform packaging, and document its architecture — without needing to modify the core Rust compiler front end.",
+
+      tech: [
+        "Rust",
+        "LLVM IR",
+      ],
+
+      problemStatement:
+        "Rust's default edit–build–test loop pays repeated compiler startup, cold analysis, and full test re-runs even for small edits, because mainstream build tools keep compilation largely stateless between invocations. cargo-jit is an experimental toolchain built on forks of rustc and Cargo that keeps compiler processes resident, compiles hot code through a Cranelift JIT backend with in-memory metadata, schedules hot-library compilation as a DAG, and incrementally selects affected tests — exposed as cargo jit check, build, run, and test. It is primarily an internal development tool for Apich Organization's own workspaces, released publicly and available for external use. Students can help evaluate its performance, harden the daemon and cache/checkpoint paths, improve diagnostics and cross-platform packaging, and document its architecture — without needing to modify the core Rust compiler front end.",
+
+      focusArea:
+        "• Resident compiler and JIT execution: Cranelift two-tier codegen, in-memory metadata and query persistence, hot-library DAG scheduling, archive worker pools\n• Build-system integration: the cargo jit command, compiler input capture and protocol, native worker pool, daemon lifecycle\n• Correctness and verification: worker crash/restart handling, checkpoint and cache validation, incremental test selection semantics, fault-injection and concurrency testing\n• Observability and performance: structured traces, benchmark harnesses against ordinary Cargo, cache-hit and scheduling analysis\n• Cross-platform packaging and documentation: Linux/macOS/Windows x86-64 and ARM64 archives, installers, rustup integration, architecture and rebase guides",
+
+      contributionGuide:
+        "Student Contribution Guide (Idea Page): https://forum.apich.org/d/8\n\nGitHub Repositories:\n• https://github.com/Apich-Organization/rust\n• https://github.com/Apich-Organization/cargo\n\nProject Documentation Page:\n• https://docs.apich.org/projects/cargo-jit",
+
+      githubLink: "https://github.com/Apich-Organization/rust",
+    },
+  ],
+},
+
+// OBLIQ.in
+
+obliqin: {
+  name: "OBLIQ.in",
+  tagline: "",
+
+  description:
+    "OBLIQ.in is an audit and compliance workflow platform designed for small and mid-sized Chartered Accountant (CA) firms. We are building technology-driven solutions to simplify financial workflows, automate document processing, and improve operational efficiency through modern software engineering and AI-powered tools.",
+
+  heroImage: "/orgs/OBLIQ in.png",
+
+  website: "https://www.obliq.in",
+  chat: "",
+  repo: "https://github.com/OBLIQ-in",
+  email: "naman@obliq.in",
+
+  focusAreas: [
+    "Next.js 15",
+    "React",
+    "TypeScript",
+    "Tailwind CSS v4",
+    "Lucide React",
+    "GSAP",
+    "CSS Animations",
+    "Python",
+    "PyMuPDF",
+    "RapidOCR",
+    "PP-OCRv4",
+    "ONNX Runtime",
+    "FastAPI",
+    "GitHub Actions",
+    "PyPI",
+  ],
+
+  // No organisation statistics were provided.
+  stats: [],
+
+  contacts: [
+    {
+      label: "Website",
+      value: "obliq.in",
+      href: "https://www.obliq.in",
+    },
+    {
+      label: "GitHub",
+      value: "github.com/OBLIQ-in",
+      href: "https://github.com/OBLIQ-in",
+    },
+    {
+      label: "Email",
+      value: "naman@obliq.in",
+      href: "mailto:naman@obliq.in",
+    },
+    {
+      label: "Discord",
+      value: "naman_iitm",
+    },
+    {
+      label: "Point of Contact",
+      value: "Naman Jha",
+    },
+    {
+      label: "LinkedIn",
+      value: "Naman Jha",
+      href: "https://www.linkedin.com/in/naman-iitm/",
+    },
+  ],
+
+  mentors: [
+    {
+      name: "Rahul Kate",
+      desc:
+        "OS Developer.",
+      email: "rahulkate173@gmail.com",
+      linkedin: "https://www.linkedin.com/in/rahul-kate-775437325/",
+    },
+    {
+      name: "Abhiraj adhikary",
+      desc:
+        "Founding Engineer 2.",
+      linkedin: "https://www.linkedin.com/in/abhirajadhikary06/",
+    },
+    {
+      name: "Bhavika",
+      desc:
+        "",
+      linkedin: "https://www.linkedin.com/in/bhavika-188495281/",
+    },
+  ],
+
+  projects: [
+    {
+      title: "OBLIQ Website — Modern CA Workflow Platform",
+
+      description:
+        "Small and mid-sized CA firms often rely on fragmented tools and manual processes to manage their workflows. OBLIQ aims to provide a modern digital platform that simplifies these processes and improves accessibility, usability, and operational efficiency.",
+
+      tech: [
+        "Next.js 15",
+        "React",
+        "TypeScript",
+        "Tailwind CSS v4",
+        "Lucide React",
+        "GSAP",
+        "CSS Animations",
+      ],
+
+      problemStatement:
+        "Small and mid-sized CA firms often rely on fragmented tools and manual processes to manage their workflows. OBLIQ aims to provide a modern digital platform that simplifies these processes and improves accessibility, usability, and operational efficiency.",
+
+      focusArea:
+        "• Frontend engineering\n• UI/UX design and accessibility\n• Responsive web development\n• Performance optimization\n• Component architecture\n• API integration\n• Testing and documentation",
+
+      contributionGuide:
+        "Contributors will work on improving and extending the OBLIQ web platform.\n\nPotential contributions include:\n1. Developing reusable and maintainable UI components.\n2. Improving responsive layouts and accessibility.\n3. Optimizing page loading and rendering performance.\n4. Implementing new dashboard and workflow interfaces.\n5. Integrating frontend components with backend APIs.\n6. Writing tests and improving developer documentation.\n\nSuggested Milestones:\n• Community Bonding: Understand the existing architecture, codebase, and contribution guidelines.\n• Phase 1: Codebase familiarization, issue analysis, and implementation planning.\n• Phase 2: Development of assigned features and UI improvements.\n• Phase 3: Testing, debugging, optimization, and code reviews.\n• Final Phase: Documentation, pull request completion, and final evaluation.\n\nExpected Outcome: A more scalable, accessible, maintainable, and user-friendly web platform.\n\nMentor Responsibilities:\n• Review student proposals during Community Bonding.\n• Help contributors understand project architecture and technical requirements.\n• Provide regular technical guidance and code reviews.\n• Monitor progress throughout the coding phase.\n• Participate in final project evaluation.\n\nAdditional Contribution Guidelines:\n• All contributions will follow the respective repository's contribution guidelines.\n• Contributors are expected to maintain clean, readable, and maintainable code.\n• All major changes should be submitted through Pull Requests.\n• Regular communication and progress updates will be encouraged.\n• Mentors will provide feedback through code reviews and scheduled discussions.",
+
+      githubLink: "https://github.com/OBLIQ-in/OBLIQ-Website",
+    },
+
+    {
+      title: "OBLIQ OCR — Intelligent Document Processing Engine",
+
+      description:
+        "Financial and compliance workflows involve processing large volumes of PDF documents, scanned files, and image-based records. Extracting structured information from these documents manually is time-consuming and inefficient.\n\nOBLIQ OCR aims to provide an accessible and developer-friendly OCR engine that enables efficient text extraction from digital and scanned documents.",
+
+      tech: [
+        "Python",
+        "PyMuPDF",
+        "RapidOCR",
+        "PP-OCRv4",
+        "ONNX Runtime",
+        "FastAPI",
+        "GitHub Actions",
+        "PyPI",
+      ],
+
+      problemStatement:
+        "Financial and compliance workflows involve processing large volumes of PDF documents, scanned files, and image-based records. Extracting structured information from these documents manually is time-consuming and inefficient.\n\nOBLIQ OCR aims to provide an accessible and developer-friendly OCR engine that enables efficient text extraction from digital and scanned documents.",
+
+      focusArea:
+        "• Optical Character Recognition (OCR)\n• Document processing and parsing\n• Python library development\n• Backend API development\n• Performance optimization\n• Testing and automation\n• Documentation and developer experience",
+
+      contributionGuide:
+        "Contributors will work on extending the OCR engine and improving its reliability, performance, and usability.\n\nPotential contributions include:\n1. Improving PDF and image preprocessing pipelines.\n2. Enhancing OCR accuracy and handling complex document layouts.\n3. Supporting additional document formats.\n4. Developing structured text extraction and output pipelines.\n5. Improving processing speed and memory efficiency.\n6. Building and extending FastAPI endpoints.\n7. Writing unit tests and integration tests.\n8. Improving packaging, CI/CD, and documentation.\n\nSuggested Milestones:\n• Community Bonding: Understand the OCR pipeline, existing architecture, and testing environment.\n• Phase 1: Identify limitations and implement preprocessing improvements.\n• Phase 2: Develop assigned OCR features and document-processing capabilities.\n• Phase 3: Benchmark performance, improve reliability, and add tests.\n• Final Phase: Documentation, integration, pull request reviews, and final evaluation.\n\nExpected Outcome: A more robust, extensible, and developer-friendly OCR engine suitable for document-intensive workflows.\n\nMentor Responsibilities:\n• Review student proposals during Community Bonding.\n• Help contributors understand project architecture and technical requirements.\n• Provide regular technical guidance and code reviews.\n• Monitor progress throughout the coding phase.\n• Participate in final project evaluation.\n\nAdditional Contribution Guidelines:\n• All contributions will follow the respective repository's contribution guidelines.\n• Contributors are expected to maintain clean, readable, and maintainable code.\n• All major changes should be submitted through Pull Requests.\n• Regular communication and progress updates will be encouraged.\n• Mentors will provide feedback through code reviews and scheduled discussions.",
+
+      githubLink: "https://github.com/OBLIQ-in/obliq-OCR",
+    },
+  ],
+},
 
 };
