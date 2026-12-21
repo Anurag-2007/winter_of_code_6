@@ -2470,4 +2470,258 @@ obliqin: {
   ],
 },
 
+trustpointlabs: {
+  name: "Trustpoint Labs GmbH",
+  tagline: "",
+
+  description:
+    "Trustpoint Labs provides engineering, integration and support for industrial cybersecurity and machine identity management. Its work builds on Trustpoint, an MIT-licensed open-source PKI platform maintained by Campus Schwarzwald. Trustpoint helps industrial devices, machines and applications obtain and manage digital certificates. The six proposed student projects extend its deployment options, interfaces, device integration and operational tooling. Each project can be developed independently using local test environments.",
+
+  heroImage: "/orgs/Trustpoint Labs.png",
+
+  website: "https://trustpoint-labs.com/",
+  chat: "",
+  repo: "https://github.com/Trustpoint-Project/trustpoint",
+  email: "contact@trustpoint-labs.com",
+
+  focusAreas: [
+    "Kubernetes & Helm deployment",
+    "MCP write interface",
+    "Trustpoint Agent in Rust",
+    "Bluetooth credential distribution",
+    "EST over CoAP",
+    "Automated PKI reporting",
+  ],
+
+  // No organisation statistics were provided.
+  stats: [],
+
+  contacts: [
+    {
+      label: "Website",
+      value: "trustpoint-labs.com",
+      href: "https://trustpoint-labs.com/",
+    },
+    {
+      label: "GitHub",
+      value: "github.com/Trustpoint-Project/trustpoint",
+      href: "https://github.com/Trustpoint-Project/trustpoint",
+    },
+    {
+      label: "Documentation",
+      value: "trustpoint.readthedocs.io",
+      href: "https://trustpoint.readthedocs.io/en/latest/",
+    },
+    {
+      label: "License",
+      value: "MIT",
+    },
+    {
+      label: "Contribution Guidelines",
+      value: "CONTRIBUTING.md",
+      href: "https://github.com/Trustpoint-Project/trustpoint/blob/main/CONTRIBUTING.md",
+    },
+    {
+      label: "Email",
+      value: "contact@trustpoint-labs.com",
+      href: "mailto:contact@trustpoint-labs.com",
+    },
+    {
+      label: "Point of Contact",
+      value: "Florian Handke",
+    },
+    {
+      label: "Point of Contact Email",
+      value: "florian.handke@trustpoint-labs.com",
+      href: "mailto:florian.handke@trustpoint-labs.com",
+    },
+    {
+      label: "Discord",
+      value: "fhatcsw",
+    },
+    {
+      label: "LinkedIn",
+      value: "Florian Handke",
+      href: "https://www.linkedin.com/in/florian-handke",
+    },
+  ],
+
+  mentors: [
+    {
+      name: "Florian Handke",
+      desc:
+        "Managing Director, Technical Department, Trustpoint Labs GmbH. Florian co-created Trustpoint and led its technical development. His work focuses on applied cryptography, PKI and industrial device identities. He also teaches industrial security at DHBW Stuttgart and the University of Stuttgart. Florian will review student proposals during ideation, guide implementation through regular progress discussions and code reviews, and evaluate final contributions against agreed milestones. The number of accepted students will be aligned with mentoring capacity.",
+      discord: "fhatcsw",
+      email: "florian.handke@trustpoint-labs.com",
+      linkedin: "https://www.linkedin.com/in/florian-handke",
+    },
+  ],
+
+  projects: [
+    {
+      title: "Kubernetes & Helm deployment",
+
+      description:
+        "Trustpoint supports container-based deployment. Users with Kubernetes infrastructure need a repeatable installation and upgrade path that respects application state and PKI key storage.",
+
+      tech: [
+        "Kubernetes",
+        "Helm",
+        "Docker",
+        "YAML",
+        "PostgreSQL",
+        "GitHub Actions",
+      ],
+
+      problemStatement:
+        "Trustpoint supports container-based deployment. Users with Kubernetes infrastructure need a repeatable installation and upgrade path that respects application state and PKI key storage.\n\nProposed single-instance deployment; high availability is outside the minimum scope.",
+
+      focusArea:
+        "• Analyse the container deployment and map its services, configuration and persistent data to Kubernetes resources.\n• Build a Helm chart with Services, configurable ingress, secrets references, storage, health probes and resource settings.\n• Validate installation and upgrade on a local cluster; document external database configuration and recovery considerations.",
+
+      contributionGuide:
+        "Difficulty: Intermediate\n\nMilestones:\n• Weeks 1–2: design and first working implementation.\n• Weeks 3–4: complete the minimum scope.\n• Weeks 5–6: security and regression tests, documentation, demonstration and pull request.\n\nExpected outcome:\nA working, tested Helm chart for a single Trustpoint instance.\n\nOptional extensions: OCI chart publishing, network policies or K3s validation.\n\nGitHub repository: https://github.com/Trustpoint-Project/trustpoint\nMentor: Florian Handke\n\nContribution guidelines: https://github.com/Trustpoint-Project/trustpoint/blob/main/CONTRIBUTING.md",
+
+      githubLink: "https://github.com/Trustpoint-Project/trustpoint",
+    },
+
+    {
+      title: "MCP write interface",
+
+      description:
+        "Trustpoint has a read-only Model Context Protocol (MCP) interface. Write tools would let authorized AI clients perform selected device and certificate operations without bypassing application policy.",
+
+      tech: [
+        "Python",
+        "Django",
+        "MCP",
+        "REST",
+        "JSON Schema",
+        "pytest",
+      ],
+
+      problemStatement:
+        "Trustpoint has a read-only Model Context Protocol (MCP) interface. Write tools would let authorized AI clients perform selected device and certificate operations without bypassing application policy.\n\nWrite tools must use existing application authorization and business logic.",
+
+      focusArea:
+        "• Review the existing MCP server and permission model; define a small allowlist of write tools.\n• Implement device registration and selected certificate lifecycle operations with strict input validation, scoped permissions and auditable results.\n• Test rejected requests, repeated operations and approval enforcement for sensitive actions.",
+
+      contributionGuide:
+        "Difficulty: Intermediate–advanced\n\nMilestones:\n• Weeks 1–2: design and first working implementation.\n• Weeks 3–4: complete the minimum scope.\n• Weeks 5–6: security and regression tests, documentation, demonstration and pull request.\n\nExpected outcome:\nA tested MCP write interface for an agreed subset of device and certificate operations.\n\nOptional extensions: Additional tools, dry-run support or approval-aware workflow execution.\n\nGitHub repository: https://github.com/Trustpoint-Project/trustpoint\nMentor: Florian Handke\n\nContribution guidelines: https://github.com/Trustpoint-Project/trustpoint/blob/main/CONTRIBUTING.md",
+
+      githubLink: "https://github.com/Trustpoint-Project/trustpoint",
+    },
+
+    {
+      title: "Trustpoint Agent in Rust",
+
+      description:
+        "The existing Python agent requires a Python runtime. A compatible native implementation could simplify deployment on industrial Linux devices and edge gateways.",
+
+      tech: [
+        "Rust",
+        "Cargo",
+        "Tokio",
+        "Serde",
+        "TLS libraries",
+        "Linux",
+        "GitHub Actions",
+      ],
+
+      problemStatement:
+        "The existing Python agent requires a Python runtime. A compatible native implementation could simplify deployment on industrial Linux devices and edge gateways.\n\nThe Rust agent must preserve the agreed protocol and security behavior.",
+
+      focusArea:
+        "• Review the Python agent, agree on a feature-parity matrix and implement configuration and authenticated communication.\n• Port an agreed lifecycle or deployment operation, including credential handling, error handling and reconnect behavior.\n• Demonstrate interoperability, test failure cases and produce native Linux builds with installation instructions.",
+
+      contributionGuide:
+        "Difficulty: Advanced\n\nMilestones:\n• Weeks 1–2: design and first working implementation.\n• Weeks 3–4: complete the minimum scope.\n• Weeks 5–6: security and regression tests, documentation, demonstration and pull request.\n\nExpected outcome:\nA native Rust agent implementing an agreed functional subset of the Python agent.\n\nOptional extensions: Further feature parity, ARM64 builds, systemd integration or comparative resource benchmarks.\n\nGitHub repository: https://github.com/Trustpoint-Project/trustpoint\nMentor: Florian Handke\n\nContribution guidelines: https://github.com/Trustpoint-Project/trustpoint/blob/main/CONTRIBUTING.md",
+
+      githubLink: "https://github.com/Trustpoint-Project/trustpoint",
+    },
+
+    {
+      title: "Bluetooth credential distribution",
+
+      description:
+        "Disconnected field devices may lack direct access to a certificate management server. A mobile operating device can carry authorized provisioning data between Trustpoint and a local BLE endpoint.",
+
+      tech: [
+        "Android",
+        "Kotlin",
+        "Bluetooth Low Energy (BLE)",
+        "REST",
+        "X.509",
+        "Python",
+      ],
+
+      problemStatement:
+        "Disconnected field devices may lack direct access to a certificate management server. A mobile operating device can carry authorized provisioning data between Trustpoint and a local BLE endpoint.\n\nThe phone carries public certificate data; device private keys remain on the device.",
+
+      focusArea:
+        "• Define one device-bound certificate transfer flow and a reference BLE peripheral using Linux or a suitable development board.\n• Implement authenticated retrieval and protected storage of the certificate on an Android device, plus BLE discovery and transfer.\n• Verify target identity, certificate/key binding and transfer integrity; test interrupted transfers and unauthorized requests.",
+
+      contributionGuide:
+        "Difficulty: Advanced\n\nMilestones:\n• Weeks 1–2: design and first working implementation.\n• Weeks 3–4: complete the minimum scope.\n• Weeks 5–6: security and regression tests, documentation, demonstration and pull request.\n\nExpected outcome:\nAn end-to-end demonstration of secure certificate delivery to a reference BLE device without direct network access to Trustpoint.\n\nOptional extensions: CSR collection, trust-anchor updates or return of device status and audit records.\n\nGitHub repository: https://github.com/Trustpoint-Project/trustpoint\nMentor: Florian Handke\n\nContribution guidelines: https://github.com/Trustpoint-Project/trustpoint/blob/main/CONTRIBUTING.md",
+
+      githubLink: "https://github.com/Trustpoint-Project/trustpoint",
+    },
+
+    {
+      title: "EST over CoAP",
+
+      description:
+        "Constrained endpoints may not be suited to conventional HTTPS-based certificate enrollment. EST over secure CoAP provides a standardized alternative for such environments (RFC 9148).",
+
+      tech: [
+        "Python",
+        "CoAP",
+        "DTLS",
+        "X.509",
+        "pytest",
+        "Linux",
+      ],
+
+      problemStatement:
+        "Constrained endpoints may not be suited to conventional HTTPS-based certificate enrollment. EST over secure CoAP provides a standardized alternative for such environments (RFC 9148).\n\nProposed integration with existing certificate issuance and enrollment policy.",
+
+      focusArea:
+        "• Study RFC 9148 and the existing EST implementation; select a compatible DTLS/CoAP stack and agree on supported operations.\n• Implement a minimal EST-coaps endpoint for CA certificate retrieval and simple enrollment, reusing Trustpoint policy and issuance logic.\n• Demonstrate enrollment with a reference client; test authentication, invalid CSRs, message fragmentation and error handling.",
+
+      contributionGuide:
+        "Difficulty: Advanced\n\nMilestones:\n• Weeks 1–2: design and first working implementation.\n• Weeks 3–4: complete the minimum scope.\n• Weeks 5–6: security and regression tests, documentation, demonstration and pull request.\n\nExpected outcome:\nA documented prototype of secure CoAP-based enrollment with reproducible interoperability tests.\n\nOptional extensions: Simple re-enrollment, constrained-device benchmarking or additional RFC 9148 operations.\n\nGitHub repository: https://github.com/Trustpoint-Project/trustpoint\nMentor: Florian Handke\n\nContribution guidelines: https://github.com/Trustpoint-Project/trustpoint/blob/main/CONTRIBUTING.md",
+
+      githubLink: "https://github.com/Trustpoint-Project/trustpoint",
+    },
+
+    {
+      title: "Automated PKI reporting",
+
+      description:
+        "PKI administrators need reproducible evidence of issued certificates, upcoming expiration and device identity status. Manual compilation of this information is time-consuming and difficult to repeat.",
+
+      tech: [
+        "Python",
+        "Django",
+        "HTML",
+        "CSS",
+        "PDF generation",
+        "CSV",
+        "pytest",
+      ],
+
+      problemStatement:
+        "PKI administrators need reproducible evidence of issued certificates, upcoming expiration and device identity status. Manual compilation of this information is time-consuming and difficult to repeat.\n\nReports reflect authorized data access and do not certify regulatory compliance.",
+
+      focusArea:
+        "• Define a reusable report structure and permission-aware data queries for certificate inventory and expiration.\n• Implement report filters, summary statistics, tables and a web preview with PDF and CSV export.\n• Test report correctness, permissions and empty data sets; document how to add further report types.",
+
+      contributionGuide:
+        "Difficulty: Intermediate\n\nMilestones:\n• Weeks 1–2: design and first working implementation.\n• Weeks 3–4: complete the minimum scope.\n• Weeks 5–6: security and regression tests, documentation, demonstration and pull request.\n\nExpected outcome:\nA reusable reporting framework with certificate inventory and expiration reports.\n\nOptional extensions: Scheduled reports, audit activity reports, custom branding or cryptographic inventory exports.\n\nGitHub repository: https://github.com/Trustpoint-Project/trustpoint\nMentor: Florian Handke\n\nContribution guidelines: https://github.com/Trustpoint-Project/trustpoint/blob/main/CONTRIBUTING.md",
+
+      githubLink: "https://github.com/Trustpoint-Project/trustpoint",
+    },
+  ],
+},
+
 };

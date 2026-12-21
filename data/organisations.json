@@ -62,5 +62,10 @@
     {
         "name": "OBLIQ in",
         "website": "/orgsPage/obliqin"
+    },
+
+    {
+        "name": "Trustpoint Labs",
+        "website": "/orgsPage/trustpointlabs"
     }
 ]
