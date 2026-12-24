@@ -2724,4 +2724,226 @@ trustpointlabs: {
   ],
 },
 
+
+
+// General Bots
+generalbots: {
+  name: "General Bots",
+  tagline: "",
+  description:
+    "General Bots is an MIT-licensed, self-hosted multi-agent AI platform written in Rust. It provides 80 sovereign workspace applications — Chat, Drive, CRM, Mail, Calendar, Meetings, Documents and Advanced RAG — running on the organisation's own infrastructure with local or hosted LLMs.\n\nWe want to mentor students in real open-source engineering: Rust backend development, accessible web UI, AI/bot tooling, integrations and technical documentation. Our codebase is active, documented and used in production since 2017, with clear contribution rules in AGENTS.md and a comprehensive botbook/.",
+
+  heroImage: "/orgs/General Bots.png",
+
+  website: "https://generalbots.org",
+  chat: "",
+  repo: "https://github.com/generalbots/generalbots",
+  email: "rodriguez@pragmatismo.com.br",
+
+  focusAreas: [
+    "Rust backend development",
+    "Accessible web UI",
+    "AI/bot tooling",
+    "Integrations",
+    "Technical documentation",
+  ],
+
+  // No organisation statistics were provided.
+  stats: [],
+
+  contacts: [
+    {
+      label: "Website",
+      value: "generalbots.org",
+      href: "https://generalbots.org",
+    },
+    {
+      label: "GitHub",
+      value: "github.com/generalbots/generalbots",
+      href: "https://github.com/generalbots/generalbots",
+    },
+    {
+      label: "License",
+      value: "MIT",
+    },
+    {
+      label: "Email",
+      value: "rodriguez@pragmatismo.com.br",
+      href: "mailto:rodriguez@pragmatismo.com.br",
+    },
+    {
+      label: "Point of Contact",
+      value: "Rodrigo Rodriguez",
+    },
+    {
+      label: "Phone",
+      value: "+55 (21) 97210-2162",
+      href: "tel:+5521972102162",
+    },
+    {
+      label: "LinkedIn",
+      value: "Rodrigo Rodriguez",
+      href: "https://www.linkedin.com/in/rodrigo-rodriguez-aa04373",
+    },
+  ],
+
+  mentors: [
+    {
+      name: "Eric Tkaczenko",
+      desc:
+        "CEO, Pragmatismo / General Bots. Leads Pragmatismo and the General Bots open-source platform. Focused on self-hosted, data-sovereign AI infrastructure, Rust platform engineering and practical AI adoption for organisations. Mentors students on backend/Rust and integration engineering.\n\nAvailability: Available for proposal review during Community Bonding (25–31 Jan 2027), regular guidance during Coding (1 Feb–15 Mar 2027) and final evaluation (16–31 Mar 2027). Weekly check-ins plus async PR review on GitHub/email; timezone CET/BRT overlap.",
+      email: "eric@pragmatismo.com.br",
+      linkedin: "https://www.linkedin.com/in/erictkaczenko/",
+    },
+    {
+      name: "Rodrigo Rodriguez",
+      desc:
+        "Founder & Software Architect, Pragmatismo / General Bots. Software architect and developer with 300+ projects across web, cloud and enterprise systems. Leads General Bots architecture, UI/UX and developer tooling, and works on open-source community and technical documentation.\n\nAvailability: Available for proposal review during Community Bonding (25–31 Jan 2027), regular guidance during Coding (1 Feb–15 Mar 2027) and final evaluation (16–31 Mar 2027). Weekly check-ins, GitHub PR review and Discord/email support (BRT, UTC-3).",
+      email: "rodriguez@pragmatismo.com.br",
+      linkedin: "https://www.linkedin.com/in/rodrigo-rodriguez-aa04373",
+    },
+  ],
+
+  projects: [
+    {
+      title: "BotBook: Sovereign Deployment & Bot-Building Cookbook",
+
+      description:
+        "General Bots is powerful, but new developers and small organisations need tested, end-to-end guides that take them from a clean machine to a working self-hosted bot with a knowledge base and a channel integration. Existing BotBook pages cover architecture deeply but the practical onboarding path has gaps and stale examples.",
+
+      tech: [
+        "Markdown",
+        "mdBook",
+        "BASIC (Rhai)",
+        "Git",
+        "Linux shell",
+        "Docker (optional)",
+      ],
+
+      problemStatement:
+        "General Bots is powerful, but new developers and small organisations need tested, end-to-end guides that take them from a clean machine to a working self-hosted bot with a knowledge base and a channel integration. Existing BotBook pages cover architecture deeply but the practical onboarding path has gaps and stale examples.",
+
+      focusArea:
+        "Technical documentation, developer experience, onboarding tutorials, reproducible examples, information architecture.",
+
+      contributionGuide:
+        "Audit existing BotBook pages and create a prioritised gap list; write and test 4–6 guides (local setup with restart.sh, creating a mybot.gbai bot, KB/RAG ingestion, using tools, connecting a channel, troubleshooting); validate every command on a clean Linux environment; add diagrams/screenshots and cross-links; fix broken links and outdated configuration references.\n\nMilestones: (1) audit and outline, (2) quickstart + bot tutorial, (3) KB and tools guide, (4) channel/deployment guide, (5) validation and final PR.\n\nOutcome: a tested Cookbook section linked from the README, with copy-pasteable commands and expected outputs.\n\nContribution guidelines:\n• All contributors must read AGENTS.md before opening a pull request. Key rules: no unwrap()/expect() in production paths, no #[allow()] suppressions, no CDN assets, source files under 450 lines, and documentation updates in botbook/ rather than scattered Markdown files.\n• Work is tracked through GitHub issues labelled woc-6.0 with small starter issues, clear acceptance criteria and “good first issue” markers where appropriate.\n• Communication: weekly async update in the project channel/email plus a short weekly call. PRs should include tests (where applicable), screenshots for UI changes and a concise description of verification performed.\n• All student contributions will be released under the repository's MIT licence with credit in release notes and contributor listings.",
+
+      githubLink:
+        "https://github.com/generalbots/generalbots/tree/main/botbook",
+    },
+
+    {
+      title:
+        "BotUI Accessibility & Keyboard Navigation for the Desktop Suite",
+
+      description:
+        "The desktop suite contains 80 dense applications. Keyboard-only users, screen-reader users and users on small screens need consistent focus management, accessible labels, semantic landmarks and predictable navigation. Accessibility is currently not systematically audited across the suite.",
+
+      tech: [
+        "HTML5",
+        "CSS3",
+        "JavaScript (vanilla ES modules)",
+        "Rust botui server",
+        "browser DevTools",
+      ],
+
+      problemStatement:
+        "The desktop suite contains 80 dense applications. Keyboard-only users, screen-reader users and users on small screens need consistent focus management, accessible labels, semantic landmarks and predictable navigation. Accessibility is currently not systematically audited across the suite.",
+
+      focusArea:
+        "Accessibility (WCAG 2.1 AA), keyboard navigation, ARIA/semantics, focus traps, colour contrast, responsive layout, UI consistency.",
+
+      contributionGuide:
+        "Audit 6–8 core apps (Chat, Drive, CRM, Mail, Calendar, Documents, Settings) for keyboard traps, missing labels, heading order, contrast and modal focus handling; fix issues in small PRs; add a reusable accessibility checklist and manual test script; verify keyboard paths and no visual regressions.\n\nMilestones: (1) audit report and checklist, (2) fixes for Chat/Drive, (3) fixes for CRM/Mail/Calendar, (4) modal/focus/contrast fixes, (5) final verification and documentation.\n\nOutcome: measurable accessibility improvements and a documented QA checklist the team can reuse for every new app.\n\nContribution guidelines:\n• All contributors must read AGENTS.md before opening a pull request. Key rules: no unwrap()/expect() in production paths, no #[allow()] suppressions, no CDN assets, source files under 450 lines, and documentation updates in botbook/ rather than scattered Markdown files.\n• Work is tracked through GitHub issues labelled woc-6.0 with small starter issues, clear acceptance criteria and “good first issue” markers where appropriate.\n• Communication: weekly async update in the project channel/email plus a short weekly call. PRs should include tests (where applicable), screenshots for UI changes and a concise description of verification performed.\n• All student contributions will be released under the repository's MIT licence with credit in release notes and contributor listings.",
+
+      githubLink:
+        "https://github.com/generalbots/generalbots/tree/main/botui/ui/suite",
+    },
+
+    {
+      title: "Rust Domain Hardening: Calendar & Tasks Crates",
+
+      description:
+        "Domain crates need stronger automated coverage and defensive error handling for edge cases such as invalid date ranges, timezone/DST transitions, overlapping events, permission boundaries and malformed API input. The project enforces strict rules in AGENTS.md (for example, no unwrap()/expect() in production paths and no #[allow()] suppressions).",
+
+      tech: [
+        "Rust (edition 2021)",
+        "Cargo",
+        "PostgreSQL/Diesel",
+        "REST/WebSocket APIs",
+        "unit/integration tests",
+      ],
+
+      problemStatement:
+        "Domain crates need stronger automated coverage and defensive error handling for edge cases such as invalid date ranges, timezone/DST transitions, overlapping events, permission boundaries and malformed API input. The project enforces strict rules in AGENTS.md (for example, no unwrap()/expect() in production paths and no #[allow()] suppressions).",
+
+      focusArea:
+        "Backend engineering, Rust, testing, input validation, reliability, security boundaries, API documentation.",
+
+      contributionGuide:
+        "Map public functions and handlers in botcalendar (and adjacent task/reminder paths); add unit tests for date/time validation, recurrence, timezone and DST, conflict detection and error mapping; add integration tests for representative REST/WebSocket flows; replace risky error paths with typed errors; document behaviours and edge cases.\n\nMilestones: (1) test gap map, (2) core validation tests, (3) timezone/recurrence tests, (4) integration tests and error cleanup, (5) final review.\n\nOutcome: higher coverage, safer error paths and a clear test suite future contributors can extend.\n\nContribution guidelines:\n• All contributors must read AGENTS.md before opening a pull request. Key rules: no unwrap()/expect() in production paths, no #[allow()] suppressions, no CDN assets, source files under 450 lines, and documentation updates in botbook/ rather than scattered Markdown files.\n• Work is tracked through GitHub issues labelled woc-6.0 with small starter issues, clear acceptance criteria and “good first issue” markers where appropriate.\n• Communication: weekly async update in the project channel/email plus a short weekly call. PRs should include tests (where applicable), screenshots for UI changes and a concise description of verification performed.\n• All student contributions will be released under the repository's MIT licence with credit in release notes and contributor listings.",
+
+      githubLink:
+        "https://github.com/generalbots/generalbots/tree/main/botserver/crates/botcalendar",
+    },
+
+    {
+      title: "New Bot Template: Sovereign Helpdesk / IT Triage Assistant",
+
+      description:
+        "Organisations want a ready-to-import helpdesk assistant that answers common IT questions from a knowledge base, collects structured details, creates and looks up tickets, and escalates safely when unsure. The template library needs a complete, well-documented reference bot built only with public General Bots features.",
+
+      tech: [
+        "BASIC (Rhai)",
+        "General Bots .gbai package format",
+        "Markdown",
+        "CSV/YAML",
+        "REST tool calls",
+      ],
+
+      problemStatement:
+        "Organisations want a ready-to-import helpdesk assistant that answers common IT questions from a knowledge base, collects structured details, creates and looks up tickets, and escalates safely when unsure. The template library needs a complete, well-documented reference bot built only with public General Bots features.",
+
+      focusArea:
+        "Conversational AI, low-code bot design, prompt/tool guardrails, knowledge-base ingestion, documentation, user experience.",
+
+      contributionGuide:
+        "Design and implement a new helpdesk.gbai template following existing template structure; write start.bas and supporting BASIC dialogs; include a small public/sample KB and tool definitions for ticket creation/lookup; add consent and escalation flows; create automated script checks and a step-by-step README with screenshots; test with both a local model and an OpenAI-compatible endpoint.\n\nMilestones: (1) conversation flow and data schema, (2) KB and basic QA flow, (3) ticket tools and validation, (4) guardrails and tests, (5) documentation and demo.\n\nOutcome: a working, reusable template available in the public repository.\n\nContribution guidelines:\n• All contributors must read AGENTS.md before opening a pull request. Key rules: no unwrap()/expect() in production paths, no #[allow()] suppressions, no CDN assets, source files under 450 lines, and documentation updates in botbook/ rather than scattered Markdown files.\n• Work is tracked through GitHub issues labelled woc-6.0 with small starter issues, clear acceptance criteria and “good first issue” markers where appropriate.\n• Communication: weekly async update in the project channel/email plus a short weekly call. PRs should include tests (where applicable), screenshots for UI changes and a concise description of verification performed.\n• All student contributions will be released under the repository's MIT licence with credit in release notes and contributor listings.",
+
+      githubLink:
+        "https://github.com/generalbots/generalbots/tree/main/bottemplates/bots",
+    },
+
+    {
+      title: "Integration Provider Test Harness for botintegrations",
+
+      description:
+        "External integrations (for example banking and OAuth-based providers) contain complex sync, pagination, retry and token-refresh logic. Tests currently depend on limited fakes, making regressions in error mapping, redaction and retry behaviour hard to catch without live services.",
+
+      tech: [
+        "Rust",
+        "Tokio/HTTP",
+        "OAuth2",
+        "JSON",
+        "PostgreSQL",
+        "Cargo tests",
+        "offline HTTP fixtures",
+      ],
+
+      problemStatement:
+        "External integrations (for example banking and OAuth-based providers) contain complex sync, pagination, retry and token-refresh logic. Tests currently depend on limited fakes, making regressions in error mapping, redaction and retry behaviour hard to catch without live services.",
+
+      focusArea:
+        "Integrations, test infrastructure, reliability, OAuth/token handling, data redaction, error handling, documentation.",
+
+      contributionGuide:
+        "Build an offline mock HTTP/provider harness with recorded JSON fixtures; add tests for success, pagination, rate limit/retry, expired token refresh, malformed payloads and redaction; test at least two representative provider flows; ensure no secrets leak in logs/errors; document how to add a provider test.\n\nMilestones: (1) harness design and fixture format, (2) provider A happy path + pagination, (3) retry/error/token cases, (4) provider B and redaction tests, (5) docs and final review.\n\nOutcome: fast offline tests that make integrations safer to change.\n\nContribution guidelines:\n• All contributors must read AGENTS.md before opening a pull request. Key rules: no unwrap()/expect() in production paths, no #[allow()] suppressions, no CDN assets, source files under 450 lines, and documentation updates in botbook/ rather than scattered Markdown files.\n• Work is tracked through GitHub issues labelled woc-6.0 with small starter issues, clear acceptance criteria and “good first issue” markers where appropriate.\n• Communication: weekly async update in the project channel/email plus a short weekly call. PRs should include tests (where applicable), screenshots for UI changes and a concise description of verification performed.\n• All student contributions will be released under the repository's MIT licence with credit in release notes and contributor listings.",
+
+      githubLink:
+        "https://github.com/generalbots/generalbots/tree/main/botserver/crates/botintegrations",
+    },
+  ],
+},
+
 };

@@ -67,5 +67,10 @@
     {
         "name": "Trustpoint Labs",
         "website": "/orgsPage/trustpointlabs"
+    },
+
+    {
+        "name": "General Bots",
+        "website": "/orgsPage/generalbots"
     }
 ]
