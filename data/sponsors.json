@@ -1,6 +1,8 @@
 {
     "title": [],
-    "platinum": [],
+    "platinum": [
+        {"name": "Fueler", "url": "https://fueler.io/"}
+    ],
     "diamond": [],
     "gold": [],
     "silver": [],
