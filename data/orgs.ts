@@ -2725,225 +2725,108 @@ trustpointlabs: {
 },
 
 
-
 // General Bots
 generalbots: {
   name: "General Bots",
-  tagline: "",
-  description:
-    "General Bots is an MIT-licensed, self-hosted multi-agent AI platform written in Rust. It provides 80 sovereign workspace applications — Chat, Drive, CRM, Mail, Calendar, Meetings, Documents and Advanced RAG — running on the organisation's own infrastructure with local or hosted LLMs.\n\nWe want to mentor students in real open-source engineering: Rust backend development, accessible web UI, AI/bot tooling, integrations and technical documentation. Our codebase is active, documented and used in production since 2017, with clear contribution rules in AGENTS.md and a comprehensive botbook/.",
-
+  tagline: "Unlock innovation",
+  description: "General Bots is an MIT-licensed, self-hosted multi-agent AI platform written in Rust. It provides 80 sovereign workspace applications — Chat, Drive, Docs, Sheets, Slides, Mail, XRM/CRM, Billing, Calendar, Meetings, Vibe and Advanced RAG — running on the organisation's own infrastructure with local or hosted LLMs.\n\nOur objective is to unlock innovation and give each student the chance to become part of a movement that breaks Big Tech's dominance by creating their own AI company. Students will learn real open-source engineering and close a sliced MVP inside the platform as it exists today.",
   heroImage: "/orgs/General Bots.png",
-
   website: "https://generalbots.org",
   chat: "",
   repo: "https://github.com/generalbots/generalbots",
-  email: "rodriguez@pragmatismo.com.br",
-
+  email: "me@rodrigorodriguez.com",
   focusAreas: [
-    "Rust backend development",
-    "Accessible web UI",
-    "AI/bot tooling",
-    "Integrations",
-    "Technical documentation",
+    "Chat/Drive (main consumer)",
+    "Office Apps (Docs, Sheets, Slides, Email)",
+    "Business Apps (XRM, Billing and more)",
+    "Utility Apps",
+    "Vibe",
+    "Channels & Integrations",
+    "Architecture",
+    "Cloud/SaaS & Entrepreneurship"
   ],
-
-  // No organisation statistics were provided.
   stats: [],
-
   contacts: [
+    {
+      label: "Organisation",
+      value: "General Bots (Pragmatismo Inovações Ltda.)"
+    },
     {
       label: "Website",
       value: "generalbots.org",
-      href: "https://generalbots.org",
+      href: "https://generalbots.org"
+    },
+    {
+      label: "Documentation",
+      value: "docs.generalbots.org",
+      href: "https://docs.generalbots.org"
     },
     {
       label: "GitHub",
       value: "github.com/generalbots/generalbots",
-      href: "https://github.com/generalbots/generalbots",
+      href: "https://github.com/generalbots/generalbots"
     },
     {
       label: "License",
-      value: "MIT",
+      value: "MIT (open source since 2017)"
     },
     {
       label: "Email",
-      value: "rodriguez@pragmatismo.com.br",
-      href: "mailto:rodriguez@pragmatismo.com.br",
+      value: "me@rodrigorodriguez.com",
+      href: "mailto:me@rodrigorodriguez.com"
     },
     {
       label: "Point of Contact",
-      value: "Rodrigo Rodriguez",
+      value: "Rodrigo Rodriguez"
     },
     {
       label: "Phone",
       value: "+55 (21) 97210-2162",
-      href: "tel:+5521972102162",
+      href: "tel:+5521972102162"
+    },
+    {
+      label: "Discord",
+      value: "me@rodrigorodriguez.com"
     },
     {
       label: "LinkedIn",
       value: "Rodrigo Rodriguez",
-      href: "https://www.linkedin.com/in/rodrigo-rodriguez-aa04373",
-    },
+      href: "https://www.linkedin.com/in/rodrigo-rodriguez-aa04373"
+    }
   ],
-
   mentors: [
     {
-      name: "Eric Tkaczenko",
-      desc:
-        "CEO, Pragmatismo / General Bots. Leads Pragmatismo and the General Bots open-source platform. Focused on self-hosted, data-sovereign AI infrastructure, Rust platform engineering and practical AI adoption for organisations. Mentors students on backend/Rust and integration engineering.\n\nAvailability: Available for proposal review during Community Bonding (25–31 Jan 2027), regular guidance during Coding (1 Feb–15 Mar 2027) and final evaluation (16–31 Mar 2027). Weekly check-ins plus async PR review on GitHub/email; timezone CET/BRT overlap.",
-      email: "eric@pragmatismo.com.br",
-      linkedin: "https://www.linkedin.com/in/erictkaczenko/",
-    },
-    {
       name: "Rodrigo Rodriguez",
-      desc:
-        "Founder & Software Architect, Pragmatismo / General Bots. Software architect and developer with 300+ projects across web, cloud and enterprise systems. Leads General Bots architecture, UI/UX and developer tooling, and works on open-source community and technical documentation.\n\nAvailability: Available for proposal review during Community Bonding (25–31 Jan 2027), regular guidance during Coding (1 Feb–15 Mar 2027) and final evaluation (16–31 Mar 2027). Weekly check-ins, GitHub PR review and Discord/email support (BRT, UTC-3).",
-      email: "rodriguez@pragmatismo.com.br",
-      linkedin: "https://www.linkedin.com/in/rodrigo-rodriguez-aa04373",
-    },
+      desc: "Founder & Software Architect, Pragmatismo / General Bots. Software architect and developer with 300+ projects across web, cloud and enterprise systems. Leads General Bots architecture, UI/UX and developer tooling, and works on open-source community and technical documentation. Mentors students on Office Apps, Vibe, architecture and SaaS operations.\n\nAvailability: Available for proposal review during Community Bonding (25–31 Jan 2027), regular guidance during Coding (1 Feb–15 Mar 2027) and final evaluation (16–31 Mar 2027). Weekly check-ins, GitHub PR review and e-mail support (BRT, UTC-3).",
+      discord: "me@rodrigorodriguez.com",
+      email: "me@rodrigorodriguez.com",
+      linkedin: "https://www.linkedin.com/in/rodrigo-rodriguez-aa04373"
+    }
   ],
-
   projects: [
     {
-      title: "BotBook: Sovereign Deployment & Bot-Building Cookbook",
-
-      description:
-        "General Bots is powerful, but new developers and small organisations need tested, end-to-end guides that take them from a clean machine to a working self-hosted bot with a knowledge base and a channel integration. Existing BotBook pages cover architecture deeply but the practical onboarding path has gaps and stale examples.",
-
+      title: "General Bots",
+      description: "Main Areas: Chat/Drive (main consumer) · Office Apps (Docs, Sheets, Slides, Email) · Business Apps (XRM, Billing, CRM/Sales, POS, Retail, HR, Tax, Banking) · Utility Apps (Calendar, Tasks, Meet, Notes, People, Database, Settings and other utilities) · Vibe · Channels & Integrations · Architecture · Cloud/SaaS & Entrepreneurship",
       tech: [
-        "Markdown",
-        "mdBook",
-        "BASIC (Rhai)",
-        "Git",
-        "Linux shell",
-        "Docker (optional)",
-      ],
-
-      problemStatement:
-        "General Bots is powerful, but new developers and small organisations need tested, end-to-end guides that take them from a clean machine to a working self-hosted bot with a knowledge base and a channel integration. Existing BotBook pages cover architecture deeply but the practical onboarding path has gaps and stale examples.",
-
-      focusArea:
-        "Technical documentation, developer experience, onboarding tutorials, reproducible examples, information architecture.",
-
-      contributionGuide:
-        "Audit existing BotBook pages and create a prioritised gap list; write and test 4–6 guides (local setup with restart.sh, creating a mybot.gbai bot, KB/RAG ingestion, using tools, connecting a channel, troubleshooting); validate every command on a clean Linux environment; add diagrams/screenshots and cross-links; fix broken links and outdated configuration references.\n\nMilestones: (1) audit and outline, (2) quickstart + bot tutorial, (3) KB and tools guide, (4) channel/deployment guide, (5) validation and final PR.\n\nOutcome: a tested Cookbook section linked from the README, with copy-pasteable commands and expected outputs.\n\nContribution guidelines:\n• All contributors must read AGENTS.md before opening a pull request. Key rules: no unwrap()/expect() in production paths, no #[allow()] suppressions, no CDN assets, source files under 450 lines, and documentation updates in botbook/ rather than scattered Markdown files.\n• Work is tracked through GitHub issues labelled woc-6.0 with small starter issues, clear acceptance criteria and “good first issue” markers where appropriate.\n• Communication: weekly async update in the project channel/email plus a short weekly call. PRs should include tests (where applicable), screenshots for UI changes and a concise description of verification performed.\n• All student contributions will be released under the repository's MIT licence with credit in release notes and contributor listings.",
-
-      githubLink:
-        "https://github.com/generalbots/generalbots/tree/main/botbook",
-    },
-
-    {
-      title:
-        "BotUI Accessibility & Keyboard Navigation for the Desktop Suite",
-
-      description:
-        "The desktop suite contains 80 dense applications. Keyboard-only users, screen-reader users and users on small screens need consistent focus management, accessible labels, semantic landmarks and predictable navigation. Accessibility is currently not systematically audited across the suite.",
-
-      tech: [
-        "HTML5",
-        "CSS3",
-        "JavaScript (vanilla ES modules)",
-        "Rust botui server",
-        "browser DevTools",
-      ],
-
-      problemStatement:
-        "The desktop suite contains 80 dense applications. Keyboard-only users, screen-reader users and users on small screens need consistent focus management, accessible labels, semantic landmarks and predictable navigation. Accessibility is currently not systematically audited across the suite.",
-
-      focusArea:
-        "Accessibility (WCAG 2.1 AA), keyboard navigation, ARIA/semantics, focus traps, colour contrast, responsive layout, UI consistency.",
-
-      contributionGuide:
-        "Audit 6–8 core apps (Chat, Drive, CRM, Mail, Calendar, Documents, Settings) for keyboard traps, missing labels, heading order, contrast and modal focus handling; fix issues in small PRs; add a reusable accessibility checklist and manual test script; verify keyboard paths and no visual regressions.\n\nMilestones: (1) audit report and checklist, (2) fixes for Chat/Drive, (3) fixes for CRM/Mail/Calendar, (4) modal/focus/contrast fixes, (5) final verification and documentation.\n\nOutcome: measurable accessibility improvements and a documented QA checklist the team can reuse for every new app.\n\nContribution guidelines:\n• All contributors must read AGENTS.md before opening a pull request. Key rules: no unwrap()/expect() in production paths, no #[allow()] suppressions, no CDN assets, source files under 450 lines, and documentation updates in botbook/ rather than scattered Markdown files.\n• Work is tracked through GitHub issues labelled woc-6.0 with small starter issues, clear acceptance criteria and “good first issue” markers where appropriate.\n• Communication: weekly async update in the project channel/email plus a short weekly call. PRs should include tests (where applicable), screenshots for UI changes and a concise description of verification performed.\n• All student contributions will be released under the repository's MIT licence with credit in release notes and contributor listings.",
-
-      githubLink:
-        "https://github.com/generalbots/generalbots/tree/main/botui/ui/suite",
-    },
-
-    {
-      title: "Rust Domain Hardening: Calendar & Tasks Crates",
-
-      description:
-        "Domain crates need stronger automated coverage and defensive error handling for edge cases such as invalid date ranges, timezone/DST transitions, overlapping events, permission boundaries and malformed API input. The project enforces strict rules in AGENTS.md (for example, no unwrap()/expect() in production paths and no #[allow()] suppressions).",
-
-      tech: [
-        "Rust (edition 2021)",
-        "Cargo",
-        "PostgreSQL/Diesel",
-        "REST/WebSocket APIs",
-        "unit/integration tests",
-      ],
-
-      problemStatement:
-        "Domain crates need stronger automated coverage and defensive error handling for edge cases such as invalid date ranges, timezone/DST transitions, overlapping events, permission boundaries and malformed API input. The project enforces strict rules in AGENTS.md (for example, no unwrap()/expect() in production paths and no #[allow()] suppressions).",
-
-      focusArea:
-        "Backend engineering, Rust, testing, input validation, reliability, security boundaries, API documentation.",
-
-      contributionGuide:
-        "Map public functions and handlers in botcalendar (and adjacent task/reminder paths); add unit tests for date/time validation, recurrence, timezone and DST, conflict detection and error mapping; add integration tests for representative REST/WebSocket flows; replace risky error paths with typed errors; document behaviours and edge cases.\n\nMilestones: (1) test gap map, (2) core validation tests, (3) timezone/recurrence tests, (4) integration tests and error cleanup, (5) final review.\n\nOutcome: higher coverage, safer error paths and a clear test suite future contributors can extend.\n\nContribution guidelines:\n• All contributors must read AGENTS.md before opening a pull request. Key rules: no unwrap()/expect() in production paths, no #[allow()] suppressions, no CDN assets, source files under 450 lines, and documentation updates in botbook/ rather than scattered Markdown files.\n• Work is tracked through GitHub issues labelled woc-6.0 with small starter issues, clear acceptance criteria and “good first issue” markers where appropriate.\n• Communication: weekly async update in the project channel/email plus a short weekly call. PRs should include tests (where applicable), screenshots for UI changes and a concise description of verification performed.\n• All student contributions will be released under the repository's MIT licence with credit in release notes and contributor listings.",
-
-      githubLink:
-        "https://github.com/generalbots/generalbots/tree/main/botserver/crates/botcalendar",
-    },
-
-    {
-      title: "New Bot Template: Sovereign Helpdesk / IT Triage Assistant",
-
-      description:
-        "Organisations want a ready-to-import helpdesk assistant that answers common IT questions from a knowledge base, collects structured details, creates and looks up tickets, and escalates safely when unsure. The template library needs a complete, well-documented reference bot built only with public General Bots features.",
-
-      tech: [
-        "BASIC (Rhai)",
-        "General Bots .gbai package format",
-        "Markdown",
-        "CSV/YAML",
-        "REST tool calls",
-      ],
-
-      problemStatement:
-        "Organisations want a ready-to-import helpdesk assistant that answers common IT questions from a knowledge base, collects structured details, creates and looks up tickets, and escalates safely when unsure. The template library needs a complete, well-documented reference bot built only with public General Bots features.",
-
-      focusArea:
-        "Conversational AI, low-code bot design, prompt/tool guardrails, knowledge-base ingestion, documentation, user experience.",
-
-      contributionGuide:
-        "Design and implement a new helpdesk.gbai template following existing template structure; write start.bas and supporting BASIC dialogs; include a small public/sample KB and tool definitions for ticket creation/lookup; add consent and escalation flows; create automated script checks and a step-by-step README with screenshots; test with both a local model and an OpenAI-compatible endpoint.\n\nMilestones: (1) conversation flow and data schema, (2) KB and basic QA flow, (3) ticket tools and validation, (4) guardrails and tests, (5) documentation and demo.\n\nOutcome: a working, reusable template available in the public repository.\n\nContribution guidelines:\n• All contributors must read AGENTS.md before opening a pull request. Key rules: no unwrap()/expect() in production paths, no #[allow()] suppressions, no CDN assets, source files under 450 lines, and documentation updates in botbook/ rather than scattered Markdown files.\n• Work is tracked through GitHub issues labelled woc-6.0 with small starter issues, clear acceptance criteria and “good first issue” markers where appropriate.\n• Communication: weekly async update in the project channel/email plus a short weekly call. PRs should include tests (where applicable), screenshots for UI changes and a concise description of verification performed.\n• All student contributions will be released under the repository's MIT licence with credit in release notes and contributor listings.",
-
-      githubLink:
-        "https://github.com/generalbots/generalbots/tree/main/bottemplates/bots",
-    },
-
-    {
-      title: "Integration Provider Test Harness for botintegrations",
-
-      description:
-        "External integrations (for example banking and OAuth-based providers) contain complex sync, pagination, retry and token-refresh logic. Tests currently depend on limited fakes, making regressions in error mapping, redaction and retry behaviour hard to catch without live services.",
-
-      tech: [
-        "Rust",
-        "Tokio/HTTP",
-        "OAuth2",
-        "JSON",
+        "Rust (Axum, Diesel, Tokio)",
         "PostgreSQL",
-        "Cargo tests",
-        "offline HTTP fixtures",
+        "HTMX",
+        "HTML5/CSS3/JavaScript (vanilla ES modules)",
+        "S3-compatible storage (OtterIO)",
+        "Qdrant",
+        "Valkey",
+        "OIDC/Zitadel",
+        "Stalwart mail server",
+        "Linux",
+        "Incus (only container layer)",
+        "local/open-weight LLMs",
+        "cloud infrastructure and SaaS deployment tooling"
       ],
-
-      problemStatement:
-        "External integrations (for example banking and OAuth-based providers) contain complex sync, pagination, retry and token-refresh logic. Tests currently depend on limited fakes, making regressions in error mapping, redaction and retry behaviour hard to catch without live services.",
-
-      focusArea:
-        "Integrations, test infrastructure, reliability, OAuth/token handling, data redaction, error handling, documentation.",
-
-      contributionGuide:
-        "Build an offline mock HTTP/provider harness with recorded JSON fixtures; add tests for success, pagination, rate limit/retry, expired token refresh, malformed payloads and redaction; test at least two representative provider flows; ensure no secrets leak in logs/errors; document how to add a provider test.\n\nMilestones: (1) harness design and fixture format, (2) provider A happy path + pagination, (3) retry/error/token cases, (4) provider B and redaction tests, (5) docs and final review.\n\nOutcome: fast offline tests that make integrations safer to change.\n\nContribution guidelines:\n• All contributors must read AGENTS.md before opening a pull request. Key rules: no unwrap()/expect() in production paths, no #[allow()] suppressions, no CDN assets, source files under 450 lines, and documentation updates in botbook/ rather than scattered Markdown files.\n• Work is tracked through GitHub issues labelled woc-6.0 with small starter issues, clear acceptance criteria and “good first issue” markers where appropriate.\n• Communication: weekly async update in the project channel/email plus a short weekly call. PRs should include tests (where applicable), screenshots for UI changes and a concise description of verification performed.\n• All student contributions will be released under the repository's MIT licence with credit in release notes and contributor listings.",
-
-      githubLink:
-        "https://github.com/generalbots/generalbots/tree/main/botserver/crates/botintegrations",
-    },
-  ],
+      problemStatement: "Big Tech concentrates the AI stack, the data, the cloud and the customer relationship inside a few foreign platforms — and makes organisations, developers and society dependent on their pricing, terms and infrastructure. Organisations need a sovereign, self-hosted alternative to Microsoft 365 and Google Workspace without per-user licences or mandatory cloud lock-in. Students need a real path to own AI companies instead of only consuming Big Tech products. General Bots already delivers 80 workspace applications, the Vibe AI Dev Environment and a multi-tenant Rust platform. The challenge is to strengthen the product across Chat/Drive, Office Apps, Business Apps, Utility Apps, Vibe, Channels & Integrations, Architecture and Cloud/SaaS while giving each student the chance to create their own AI company on their own cloud, with their own stack and zero dependency on Big Tech players — and to offer customers that same possibility. This is a break with Big Tech's model, not just a new product. We are not asking for a finished product: we are asking for ideas in their purest stage, tested in sliced MVPs inside the platform as it exists today — even when they do not satisfy a KPI. That is how GB Lite was born.",
+      focusArea: "Projects to Choose Inside General Bots Rust/HTMX platform:\n\n1. Chat/Drive (main consumer) — The primary user entry point and daily consumer surface: Chat, Drive, files and folders, uploads/downloads, search, sharing and permissions, knowledge/RAG, agents, real-time chat/WebSocket flows, offline behaviour, performance, accessibility and documentation.\n\n2. Office Apps (Docs, Sheets, Slides, Email) — Focus on the four core office products: Docs, Sheets, Slides and Email (Mail). Improve editing and formatting fidelity, import/export, templates, collaboration, search, accessibility, keyboard navigation, performance, tests and documentation.\n\n3. Business Apps (XRM, Billing and more) — Work on business-critical apps: XRM (CRM/Sales), Billing, POS, Retail, HR, Tax, Banking, Campaigns, Approvals, Tickets/Helpdesk and related workflows — data models, reports, permissions, compliance, integrations, tests and documentation.\n\n4. Utility Apps — Improve the supporting workspace utilities: Calendar, Tasks, Meet, Notes, People, Database, Research, Translation, Calculator, Clock/Timer, Weather, Photos, Player, Browser, Terminal, Settings and other utilities — usability, offline behaviour, accessibility, performance, tests and documentation.\n\n5. Vibe — Advance the AI Dev Environment: project creation, code generation, per-project databases, dev/prod twins, source control, deploy/publish flows, Incus VMs, knowledge graph, metering, UI/UX and developer documentation.\n\n6. Channels & Integrations — Build and harden channel adapters and external integrations: Email/SMTP/IMAP, WhatsApp, Telegram, Teams, Slack, SMS, voice, OAuth2 providers, banking/tax integrations, webhooks, sync/pagination/retry/token refresh, redaction, offline fixture tests and documentation.\n\n7. Architecture — Work on the Rust backend and platform contracts: modular crates, multi-tenancy and RBAC, security, storage, mail, search/RAG, observability, migrations, backups/restore, tests and API documentation.\n\n8. Cloud/SaaS & Entrepreneurship — Build the business and operations layer: tenant provisioning, sovereign cloud deployment, custom domains and white-label, billing/metering, onboarding, monitoring, support and go-to-market. Each student launches their own AI company, powered by General Bots, hosted on their own cloud/own stack — not at any Big Tech cloud and with zero dependency on Big Tech players. The student can even create their own cloud in a data center at home and sell automation services from there, using General Bots Cloud/SaaS management, which is also open source. Customers can have the same setup: their own cloud, their own stack and their own data.",
+      contributionGuide: "Each student will choose one or more areas for technical contributions — Chat/Drive, Office Apps (Docs, Sheets, Slides, Email), Business Apps (XRM, Billing and others), Utility Apps, Vibe, Channels & Integrations, Architecture and/or Cloud/SaaS & Entrepreneurship — and will also create their own AI company powered by General Bots, using their own cloud and own stack. The objective is to give the student the chance to become part of a movement that breaks Big Tech's dominance: owning the company, the brand, the customer relationship, the data, the models, the infrastructure and the full stack — without hosting at any Big Tech cloud and with zero dependency on Big Tech players. The objective is not to finish the product. It is to advance in different areas, let each student give their own ideas in the implementation and close a sliced MVP inside the giant platform as it exists today — even if it does not satisfy a KPI. The pure idea comes first; delivery is a consequence. GB Lite is the reference: a focused slice of General Bots, available for Windows download with its Drive/Chat set at https://generalbots.org/#download. Students should feel free to propose new directions, experiment and build their own slice.\n\nThe company can target a local niche (for example clinics, law firms, accounting offices, schools, agencies or local government suppliers). Students are encouraged to define their own positioning and build a real, independent sovereign AI business — not merely a reseller. Customers must get the same chance: they can also have their own cloud, own stack and own AI environment, instead of depending on Big Tech. The student can even create their own cloud in a data center at home and sell automation services from there, using General Bots Cloud/SaaS management, which is also open source.\n\nSuggested milestones:\n\n1. Discovery and scope: audit the repository in the chosen area(s), select starter issues, define the target market and draft the company/cloud architecture.\n\n2. Technical contribution: deliver reviewed pull requests in Chat/Drive, Office Apps, Business Apps, Utility Apps, Vibe, Channels & Integrations, Architecture and/or Cloud/SaaS, with tests and documentation where applicable.\n\n3. Own cloud deployment: deploy a General Bots instance on the student's own cloud infrastructure using their own stack — which can even be a data center at home — with no Big Tech cloud hosting and zero dependency on Big Tech players; configure a tenant, custom domain/branding, backups and a basic support/onboarding flow using General Bots Cloud/SaaS management (open source).\n\n4. AI company and first customers: create the company identity and commercial offer, define pricing and packages, sell automation services from their own cloud/data center, onboard at least one pilot customer or design partner, and offer the customer the chance to also own their cloud/stack; collect feedback.\n\n5. Final delivery: publish a public technical demo, a repeatable deployment/sales playbook and the company landing page, with metrics for usage, costs and customer feedback.\n\nExpected outcomes: merged open-source contributions in the chosen area(s), a sliced MVP running inside General Bots, a working deployment on the student's own cloud and own stack — including, if desired, a data center at home selling automation services — and a new independent AI company ready to operate using the open-source General Bots Cloud/SaaS management. Documentation the next cohort can reuse is part of the delivery. Each student leaves with the technical skills, the company structure and the confidence to build a sovereign alternative to Big Tech, and to give their customers that same independence. The goal is not the finished product: it is the unlocked idea, the sliced MVP, the shared knowledge and the break with Big Tech.\n\nContribution guidelines:\n• All contributors must read AGENTS.md before opening a pull request. Key rules: no unwrap() / expect() in production paths, no #[allow()] suppressions, no CDN assets, source files under 450 lines, and documentation updates in botbook/ rather than scattered Markdown files.\n• Work is tracked through GitHub issues labelled woc-6.0 with small starter issues, clear acceptance criteria and “good first issue” markers where appropriate.\n• Each student maintains a short weekly update covering: technical PRs, cloud deployment status, company/customer progress and blockers.\n• PRs should include tests (where applicable), screenshots for UI changes and a concise description of verification performed.\n• All student contributions will be released under the repository's MIT licence with credit in release notes and contributor listings.\n\nWhy we are here — Unlock innovation\n\nWe are not here to finish a product. We are here to unlock innovation. General Bots is already a giant platform. The goal of this project is not to deliver a polished final product, but to advance in different areas, allow students to bring their own ideas into the implementation, and close a sliced MVP inside the platform as it exists today — even if that MVP does not satisfy a KPI. The idea matters in its purest stage. Innovation comes before delivery. That is how GB Lite was built: a focused slice of General Bots, available for Windows download with its Drive/Chat set at https://generalbots.org/#download. We do not idolize tech leaders. In this moment, every student is the “billionaire” of AI — not because of money, but because we carry in our hearts the capacity to create in order to help. General Bots is a union of broad forces with the same meaning: sharing knowledge for true innovation. That is the moral of this project. Big Tech will never allow this through salaries — this is bigger than a paycheck. This event is hosted by Google; we respect the house, and we will not be intimidated by it. We are here to build, to question, and to open the road.\n\nWhy WoC 6.0: Our objective is to unlock innovation and give each student the chance to become part of a movement that breaks Big Tech's dominance by creating their own AI company. We are not asking students to finish the product: we want them to advance across different areas, propose their own ideas in the implementation, and close a sliced MVP inside the platform as it exists today — even if it does not satisfy a KPI, as GB Lite did at https://generalbots.org/#download. Students will learn real open-source engineering across Chat/Drive, Office Apps (Docs, Sheets, Slides, Email), Business Apps (XRM, Billing and others), Utility Apps, Vibe, Channels & Integrations, Architecture and Cloud/SaaS & Entrepreneurship, and use General Bots on their own cloud to launch an independent, sovereign AI company. This is clear: the company must not be hosted at any Big Tech cloud and must have zero dependency on Big Tech players — own stack, own infrastructure, own data and own customer relationship. Each student can even create their own cloud in a data center at home and sell automation services from there, using General Bots Cloud/SaaS management, which is also open source. Customers must get the same chance: they can also own their cloud and stack, instead of renting a Big Tech platform. This is a break with Big Tech, not a new layer on top of it.\n\nMovement — General Bots Magazine, Blog & Partner Companies\n\nThis is not only a code project; it is part of a public movement led by companies like Sentient Pixel, OER Labs, Dario Executive Sales and MapAgency, together with Pragmatismo / General Bots — with the General Bots Magazine, the General Bots blog and public communication.\n\nMagazine: https://generalbots.org/magazine — editions include Nº 01 — Preto & Branco Veio (October 2026), Nº 02 — O Cavalo de General Bots (November 2026) and Nº 03 (December 2026).\n\nBlog: https://generalbots.org/blog — articles, technical essays and sovereignty stories.\n\nThe magazines and blog posts are the public voice of this movement: they document the sovereign AI work, show that a self-hosted stack owned by the organisation is possible, and inspire students, developers and customers to break with Big Tech dependency — creating their own AI companies, their own clouds and their own futures.",
+      githubLink: "https://github.com/generalbots/generalbots"
+    }
+  ]
 },
-
 };

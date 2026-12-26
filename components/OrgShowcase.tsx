@@ -102,7 +102,7 @@ const ProjectCard = ({
                         </p>
                     </div>
 
-                    <p className="text-base leading-relaxed text-white/85">
+                    <p className="whitespace-pre-line text-base leading-relaxed text-white/85">
                         {project.problemStatement}
                     </p>
                 </div>
@@ -117,7 +117,7 @@ const ProjectCard = ({
                         </p>
                     </div>
 
-                    <p className="text-base leading-relaxed text-white/85">
+                    <p className="whitespace-pre-line text-base leading-relaxed text-white/85">
                         {project.focusArea}
                     </p>
                 </div>
@@ -132,7 +132,7 @@ const ProjectCard = ({
                         </p>
                     </div>
 
-                    <p className="text-base leading-relaxed text-white/85">
+                    <p className="whitespace-pre-line text-base leading-relaxed text-white/85">
                         {project.contributionGuide}
                     </p>
                 </div>
