@@ -23,6 +23,26 @@ npm run site:check
 # Add --dry-run to any update to preview
 ```
 
+## Add a YouTube resource
+
+```bash
+npm run video:add -- "https://youtu.be/tPd-CEu6q4Q"
+
+# Override or add a description/timestamp list
+npm run video:add -- "https://youtu.be/tPd-CEu6q4Q" \
+  --title "Complete Registration Guide" \
+  --creator "GDG On Campus IIIT Kalyani" \
+  --desc "00:00 Introduction\n01:38 Registration Steps"
+
+# Preview or replace an existing video ID
+npm run video:add -- "https://www.youtube.com/watch?v=tPd-CEu6q4Q" --dry-run
+npm run video:add -- "https://youtu.be/tPd-CEu6q4Q" --replace
+```
+
+The script fetches the public YouTube title, channel name, and description.
+Use `--desc` to override the fetched description or replace it with timestamps
+and custom text. Descriptions can contain newlines and timestamps.
+
 ## Where things live
 
 | What | File | Notes |

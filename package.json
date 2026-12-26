@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "next lint",
     "site:update": "node scripts/update-site.mjs",
-    "site:check": "node scripts/update-site.mjs --check"
+    "site:check": "node scripts/update-site.mjs --check",
+    "video:add": "node scripts/add-video.mjs"
   },
   "dependencies": {
     "@vercel/speed-insights": "^1.2.0",
