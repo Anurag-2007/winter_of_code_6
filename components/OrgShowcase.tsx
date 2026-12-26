@@ -1,4 +1,3 @@
-
 "use client";
 
 import JumbleText from "@/components/jumble";
@@ -26,9 +25,9 @@ const Badge = ({ text }: { text: string }) => (
 );
 
 const MentorCard = ({ mentor }: { mentor: Org["mentors"][number] }) => (
-    <div className="relative flex min-h-20 items-center justify-between rounded-2xl bg-brand/10 px-4 py-3">
+    <div className="relative flex min-h-28 md:min-h-20 items-center justify-between rounded-2xl bg-brand/10 px-4 py-3">
         <div>
-            <p className="absolute left-8 top-0 rounded-b-xl bg-black px-4 py-2 font-chakra text-xl font-semibold text-white">
+            <p className="absolute left-4 top-0 max-w-[calc(100%-2rem)] break-words rounded-b-xl bg-black px-4 py-2 font-chakra text-base md:left-8 md:text-xl font-semibold text-white">
                 {mentor.name || "Mentor"}
             </p>
         </div>
@@ -68,13 +67,13 @@ const ProjectCard = ({
 }: {
     project: Org["projects"][number];
 }) => (
-    <div className="group relative h-fit overflow-hidden rounded-3xl bg-gradient-to-r from-brand/10 to-white/5 px-16 pb-10 pt-4 font-chakra shadow-[0_30px_80px_-40px_rgba(0,0,0,0.6)] backdrop-blur-sm">
+    <div className="group relative h-fit overflow-hidden rounded-3xl bg-gradient-to-r from-brand/10 to-white/5 break-words px-5 md:px-16 pb-10 pt-4 font-chakra shadow-[0_30px_80px_-40px_rgba(0,0,0,0.6)] backdrop-blur-sm">
         <div>
-            <p className="absolute left-14 top-0 rounded-b-xl bg-black px-4 py-2 text-2xl font-semibold text-white">
+            <p className="relative -mt-4 w-fit max-w-full rounded-b-xl bg-black px-4 py-2 text-xl md:absolute md:left-14 md:top-0 md:mt-0 md:text-2xl font-semibold text-white">
                 {project.title}
             </p>
 
-            <p className="mt-14 text-base text-white/75">
+            <p className="mt-4 text-base text-white/75 md:mt-14">
                 {project.description}
             </p>
         </div>
@@ -238,21 +237,21 @@ const OrgShowcase = ({ org }: { org: Org }) => {
                 />
             </div>
 
-            <div className="relative mx-auto flex w-full flex-col gap-10 px-8">
+            <div className="relative mx-auto flex w-full flex-col gap-10 px-3 md:px-8">
 
                 {/* Organisation header */}
 
-                <header className="grid h-[80vh] gap-8 rounded-[32px] bg-white/5 px-24 py-10 backdrop-blur">
-                    <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+                <header className="grid min-h-[80vh] gap-8 rounded-[32px] bg-white/5 px-5 pb-8 pt-20 md:px-24 md:py-10 backdrop-blur">
+                    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
 
                         {/* Organisation information */}
 
-                        <div className="space-y-4">
+                        <div className="min-w-0 space-y-4">
                             <p className="absolute top-0 w-fit rounded-b-xl bg-black px-4 py-4 font-kleemax text-base uppercase tracking-[0.18em] text-brand">
                                 Organisation Profile
                             </p>
 
-                            <h1 className="font-kleemax text-3xl font-bold leading-tight text-white sm:text-5xl">
+                            <h1 className="break-words font-kleemax text-2xl font-bold leading-tight text-white sm:text-5xl">
                                 <JumbleText
                                     text={org.name.toUpperCase()}
                                     id="registerhere"
@@ -265,7 +264,7 @@ const OrgShowcase = ({ org }: { org: Org }) => {
                                 </p>
                             )}
 
-                            <p className="font-chakra text-base text-white/70">
+                            <p className="whitespace-pre-line break-words font-chakra text-base text-white/70">
                                 {org.description}
                             </p>
 
@@ -337,7 +336,7 @@ const OrgShowcase = ({ org }: { org: Org }) => {
 
                 {/* Mentors and projects */}
 
-                <div className="px-8">
+                <div className="md:px-8">
                     <div className="space-y-6">
 
                         {/* Mentors section */}
@@ -390,10 +389,10 @@ const OrgShowcase = ({ org }: { org: Org }) => {
 
                 {/* Collaboration section */}
 
-                <div className="relative mx-8 rounded-3xl bg-gradient-to-r from-brand/20 via-white/5 to-brand/10 px-24 py-10 text-white shadow-[0_22px_70px_-50px_rgba(0,0,0,0.7)]">
+                <div className="relative rounded-3xl md:mx-8 bg-gradient-to-r from-brand/20 via-white/5 to-brand/10 px-6 py-8 text-white md:px-24 md:py-10 shadow-[0_22px_70px_-50px_rgba(0,0,0,0.7)]">
                     <div className="flex flex-wrap items-center justify-between gap-4">
                         <div className="space-y-2">
-                            <h2 className="font-chakra text-4xl font-semibold">
+                            <h2 className="font-chakra text-2xl font-semibold md:text-4xl">
                                 Ready to collaborate?
                             </h2>
 
@@ -405,7 +404,7 @@ const OrgShowcase = ({ org }: { org: Org }) => {
                             </p>
                         </div>
 
-                        <div className="absolute bottom-0 right-5 flex flex-wrap gap-3 rounded-t-xl bg-black px-4 py-2">
+                        <div className="flex flex-wrap gap-3 rounded-xl md:absolute md:bottom-0 md:right-5 md:rounded-b-none bg-black px-4 py-2">
                             <IconLink
                                 href={org.chat}
                                 label="Chat"
