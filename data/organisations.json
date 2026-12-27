@@ -72,5 +72,10 @@
     {
         "name": "General Bots",
         "website": "/orgsPage/generalbots"
+    },
+
+    {
+        "name": "MemoryOS",
+        "website": "/orgsPage/memoryos"
     }
 ]

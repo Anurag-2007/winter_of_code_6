@@ -2829,4 +2829,97 @@ generalbots: {
     }
   ]
 },
+
+memoryos: {
+  name: "MemoryOS",
+  tagline: "Open-source persistent memory API for AI agents.",
+  description:
+    "MemoryOS is an open-source persistent memory API for AI agents. It helps applications retrieve current information with source evidence, track record changes, and handle conflicting updates that require review.",
+
+  heroImage: "/orgs/MemoryOS.png",
+
+  website: "https://memoryo.dev",
+  chat: "",
+  repo: "https://github.com/memengine/memory-api",
+  email: "aditykushwaha69@gmail.com",
+
+  focusAreas: [
+    "Event ingestion and replay safety",
+    "Source-correction review and visibility",
+    "Retrieval consistency during cache or search-index lag",
+    "API resilience and regression testing",
+  ],
+
+  stats: [],
+
+  contacts: [
+    {
+      label: "Website",
+      value: "memoryo.dev",
+      href: "https://memoryo.dev",
+    },
+    {
+      label: "GitHub",
+      value: "github.com/memengine/memory-api",
+      href: "https://github.com/memengine/memory-api",
+    },
+    {
+      label: "Email",
+      value: "aditykushwaha69@gmail.com",
+      href: "mailto:aditykushwaha69@gmail.com",
+    },
+    {
+      label: "Point of Contact",
+      value: "ADITY",
+    },
+    {
+      label: "LinkedIn",
+      value: "ADITY",
+      href: "https://www.linkedin.com/in/adity-kushwaha-a14677349",
+    },
+  ],
+
+  mentors: [
+    {
+      name: "ADITY",
+      desc:
+        "Core Backend Maintainer. Mentor allocation to be confirmed. The mentor will review proposals, agree milestones, provide technical guidance and code reviews, coordinate weekly written progress updates, and complete the final evaluation.",
+      email: "aditykushwaha69@gmail.com",
+      linkedin: "https://www.linkedin.com/in/adity-kushwaha-a14677349",
+    },
+  ],
+
+  projects: [
+    {
+      title: "MemoryOS Core API: Reliability and Source-Aware Memory Management",
+      description:
+        "MemoryOS is an open-source persistent memory API for AI agents. It helps applications retrieve current information with source evidence, track record changes, and handle conflicting updates that require review.",
+
+      tech: [
+        "Python 3.12+",
+        "FastAPI",
+        "PostgreSQL",
+        "SQLAlchemy",
+        "Alembic",
+        "Qdrant",
+        "Redis",
+        "Celery",
+        "Docker",
+        "Pytest",
+        "GitHub Actions",
+      ],
+
+      problemStatement:
+        "AI agents need up-to-date, trustworthy information when records change across conversations or external services. MemoryOS already persists source events, manages asynchronous writes, indexes records and supports correction review; the project will strengthen reliability in these existing backend workflows.",
+
+      focusArea:
+        "• Event ingestion and replay safety\n• Source-correction review and visibility\n• Retrieval consistency during cache or search-index lag\n• API resilience and regression testing",
+
+      contributionGuide:
+        "Contributors will audit existing coverage and deliver at least one substantive, maintainer-approved backend improvement. Extend the current test suite with three distinct lifecycle scenarios or variants: (1) retries or duplicate events must not create duplicate logical records; (2) pending and resolved corrections must preserve visibility rules, source evidence and history; (3) stale cache or index results must not override authoritative PostgreSQL state. Select currently uncovered or weakly tested variants after baseline review, then implement, test and document the agreed improvements in focused pull requests.\n\nContributor resources:\n• Architecture: https://github.com/memengine/memory-api/blob/main/ARCHITECTURE.md\n• Contribution guide: https://github.com/memengine/memory-api/blob/main/CONTRIBUTING.md\n• Development guide: https://github.com/memengine/memory-api/blob/main/DEVELOPMENT.md\n\nScope and safeguards: Backend API, service code, tests and related documentation only. Use synthetic data, mocked providers and disposable local services. Preserve tenant isolation, source provenance, review safeguards and compatibility. Production credentials or customer data are not required; larger schema or policy changes require maintainer approval.\n\nDevelopment milestones and expected deliverables:\n• Weeks 1–2: Run the contributor quickstart and relevant baseline checks. Trace ingestion, correction and retrieval behavior; review existing CI coverage. Agree on three scenario variants, a specific backend improvement, and measurable acceptance criteria. Deliver a short design note and reproducible baseline.\n• Weeks 3–4: Implement the approved backend change in focused pull requests. Add or strengthen deterministic tests for the agreed scenarios, including a retry, failure or recovery case. Demonstrate expected memory visibility, replay safety and history preservation; review changes with the mentor.\n• Weeks 5–6: Run relevant unit and disposable-service integration checks, plus the applicable existing CI/benchmark gates. Compare baseline and revised behavior; document test commands, results and limitations. Deliver a reproducible API demonstration or scenario report and final reviewed PRs.\n\nAcceptance: At least one reviewed backend implementation PR; regression coverage for three distinct scenarios with explicit expected outcomes; relevant existing checks passing; a reproducible before/after validation report; and updated technical documentation. For performance-focused changes, report baseline and revised latency using the same synthetic workload. No weakening of authorization or visibility checks.",
+
+      githubLink: "https://github.com/memengine/memory-api",
+    },
+  ],
+},
 };
