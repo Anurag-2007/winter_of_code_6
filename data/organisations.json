@@ -77,5 +77,10 @@
     {
         "name": "MemoryOS",
         "website": "/orgsPage/memoryos"
+    },
+
+    {
+        "name": "LogChimp",
+        "website": "/orgsPage/logchimp"
     }
 ]

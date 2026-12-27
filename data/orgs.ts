@@ -2922,4 +2922,96 @@ memoryos: {
     },
   ],
 },
+
+logchimp: {
+  name: "LogChimp",
+  tagline: "Customer feedback collection software.",
+  description:
+    "LogChimp is a customer feedback collection software giving product teams with a clear roadmap to build better, customer-driven products with confidence.",
+
+  heroImage: "/orgs/LogChimp.png",
+
+  website: "https://logchimp.app",
+  chat: "",
+  repo: "https://github.com/logchimp/logchimp",
+  email: "mittalyashu77@gmail.com",
+
+  focusAreas: [
+    "Codebase improvements (Frontend & Backend)",
+    "Performance optimization",
+    "Security vulnerabilities",
+    "Bug fixes",
+  ],
+
+  stats: [],
+
+  contacts: [
+    {
+      label: "Parent company",
+      value: "Shinkly Private Limited",
+    },
+    {
+      label: "Website",
+      value: "logchimp.app",
+      href: "https://logchimp.app",
+    },
+    {
+      label: "GitHub",
+      value: "github.com/logchimp/logchimp",
+      href: "https://github.com/logchimp/logchimp",
+    },
+    {
+      label: "Email",
+      value: "mittalyashu77@gmail.com",
+      href: "mailto:mittalyashu77@gmail.com",
+    },
+    {
+      label: "Discord",
+      value: "mittalyashu",
+    },
+    {
+      label: "LinkedIn",
+      value: "Yashu Mittal",
+      href: "https://www.linkedin.com/in/mittalyashu/",
+    },
+  ],
+
+  mentors: [
+    {
+      name: "Yashu Mittal",
+      desc:
+        "Founder (software engineer). Software engineer and founder building LogChimp.\n\nGitHub profile: https://github.com/mittalyashu/",
+      discord: "mittalyashu",
+      email: "mittalyashu77@gmail.com",
+      linkedin: "https://www.linkedin.com/in/mittalyashu/",
+    },
+  ],
+
+  projects: [
+    {
+      title: "LogChimp",
+      description:
+        "LogChimp is a customer feedback collection software giving product teams with a clear roadmap to build better, customer-driven products with confidence.",
+
+      tech: [
+        "Node.js (express)",
+        "Vue.js",
+        "Docker",
+        "Vite/Vitest",
+        "GitHub",
+      ],
+
+      problemStatement:
+        "Customers feedback can be scattered on different places Emails, Spreadsheets, Slack messages and Social media. LogChimp helps de-clutter customer feedback and helps product teams build a customer-driven product development roadmap they can follow with confidence.",
+
+      focusArea:
+        "• Codebase improvements (Frontend & Backend)\n• Performance optimization\n• Security vulnerabilities\n• Bug fixes",
+
+      contributionGuide:
+        "LogChimp repositories operate under mandatory CLA (PRs are not merged without CLA acceptance).\n\nContributors propose scoped work across codebase improvements, performance, bug fixes, and security hardening.\n\nExample Work & Ideas:\n• Backend API improvements: Request validation, pagination/filtering consistency, cleaner error responses, and integration test coverage.\n• Performance optimization: Profiling slow endpoints/queries, reducing N+1 patterns or payload sizes, with before/after benchmarks.\n• Bug fixes: Reproducible issue tickets tagged for contributors.\n• Security hardening: Scoped input sanitization, auth edge cases, and safe dependency updates (report sensitive issues privately first).\n\nOut of Scope:\n• Unrequested architectural rewrites.\n\nExpected Outcomes:\n• CLA & review compliance: Mandatory CLA signed before merge, and timely responses to code review feedback.\n• AI Usage Policy: We welcome AI as a tool, but we strictly ban undisclosed or unverified AI output. All contributors must disclose any AI usage, manually test their code, and follow our full AI Usage Policy in the repository: https://github.com/logchimp/logchimp/blob/master/AI_POLICY.md\n• Production-ready, scoped PRs: Clean, reviewable Pull Requests that solve a specific issue or improvement without breaking existing behavior.\n• Automated test coverage: New or updated tests covering the changed API endpoints, bug fixes, or edge cases, with CI checks passing.\n• Measurable performance gains: For optimization tasks, documented before-and-after benchmarks (e.g., query count, response time, or payload size) showing a real improvement.\n• Clear security hygiene: Any identified vulnerability fixes include a safe reproduction test case and follow private disclosure first (no public exploit details in PRs/issues).\n• Updated documentation: Relevant API docs, inline comments, or changelogs updated to match the code changes.",
+
+      githubLink: "https://github.com/logchimp/logchimp",
+    },
+  ],
+},
 };
