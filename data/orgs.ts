@@ -3629,4 +3629,158 @@ aimdb: {
     },
   ],
 },
+
+reacherx: {
+  name: "ReacherX",
+  tagline: "",
+
+  description:
+    "ReacherX is an open-source platform and infrastructure aiming to solve the problem of connecting with the right people based on intent.",
+
+  heroImage: "/orgs/ReacherX.png",
+
+  website: "https://reacherx.com",
+  chat: "https://discord.gg/vrwnUNCXs",
+  repo: "https://github.com/VecterAI",
+  email: "creativecoder.crco@gmail.com",
+
+  focusAreas: [
+    "ReacherX",
+    "ReacherX Benchmarks",
+  ],
+
+  // No organisation statistics were provided.
+  stats: [],
+
+  contacts: [
+    {
+      label: "Website",
+      value: "reacherx.com",
+      href: "https://reacherx.com",
+    },
+    {
+      label: "GitHub",
+      value: "github.com/VecterAI",
+      href: "https://github.com/VecterAI",
+    },
+    {
+      label: "Interactive Demo",
+      value: "reacherx-demos.vercel.app",
+      href: "https://reacherx-demos.vercel.app",
+    },
+    {
+      label: "Community Discord",
+      value: "discord.gg/vrwnUNCXs",
+      href: "https://discord.gg/vrwnUNCXs",
+    },
+    {
+      label: "Email",
+      value: "creativecoder.crco@gmail.com",
+      href: "mailto:creativecoder.crco@gmail.com",
+    },
+    {
+      label: "Point of Contact",
+      value: "Muhammad Salman Farooq",
+    },
+    {
+      label: "Point of Contact Role",
+      value: "Founder & Lead Maintainer",
+    },
+    {
+      label: "Point of Contact Email",
+      value: "creativecoder.crco@gmail.com",
+      href: "mailto:creativecoder.crco@gmail.com",
+    },
+    {
+      label: "Phone",
+      value: "+92 331 0362536",
+      href: "tel:+923310362536",
+    },
+    {
+      label: "Discord",
+      value: "reacherxfounder",
+    },
+    {
+      label: "LinkedIn",
+      value: "Muhammad Salman Farooq",
+      href: "https://www.linkedin.com/in/noobships",
+    },
+  ],
+
+  mentors: [
+    {
+      name: "Muhammad Salman Farooq",
+      desc:
+        "Role in the Organisation: Founder & Lead Maintainer\n\nDesigner-turned-developer, Computer Science graduate, and full-time open-source founder who has been building ReacherX since 2023. Experienced across TypeScript, Next.js, React, Convex, distributed AI agent workflows, and product UI/UX design. Passionate about building simple, high-craft tools and helping contributors grow through direct architecture discussions, thorough code reviews, and hands-on mentorship.\n\nGitHub: https://github.com/noobships\n\nMentor Availability & Commitment\n• Proposal Review (Ideation Phase, Jan 10 to Jan 31, 2027): Available to brainstorm ideas on Discord/GitHub Issues, review student proposals, and help scope realistic milestones.\n• Coding Phase Guidance (Feb 1 to Mar 15, 2027): Active daily/async guidance on Discord and GitHub, timely PR reviews, and technical unblocking.\n• Weekly Updates: Structured weekly check-ins to track progress, review demos/screenshots, and keep deliverables on schedule.\n• Final Evaluation (Mar 16 to Apr 7, 2027): Complete, fair final project evaluations and constructive feedback for every contributor.",
+      discord: "reacherxfounder",
+      email: "creativecoder.crco@gmail.com",
+      linkedin: "https://www.linkedin.com/in/noobships",
+    },
+  ],
+
+  projects: [
+    {
+      title: "ReacherX",
+
+      description:
+        "Finding the right person is still hard. Founders struggle to reach potential customers, and recruiters struggle to find ideal candidates. ReacherX finds people based on what they're looking for right now, using signals from social platforms and the web.",
+
+      tech: [
+        "TypeScript",
+        "Next.js 16",
+        "React 19",
+        "Convex (durable workflows, agents, RAG, rate limiter, workpools)",
+        "Tailwind CSS",
+        "Vercel AI SDK",
+        "OpenRouter",
+        "WorkOS AuthKit",
+        "Lexical",
+        "Radix UI",
+        "Vitest",
+        "Oxlint",
+      ],
+
+      problemStatement:
+        "Finding the right person is still hard. Founders struggle to reach potential customers, and recruiters struggle to find ideal candidates. ReacherX finds people based on what they're looking for right now, using signals from social platforms and the web.",
+
+      focusArea:
+        "• Backend & Durable Workflows: Convex three-layer architecture (convex/agents/tools/, convex/workflows/, convex/lib/*Core.ts), multi-platform discovery cycles, retry and recovery logic, and cost-efficient AI orchestration.\n• Frontend UI/UX & Performance Optimization: List and timeline virtualization, responsive mobile and desktop polish, accessibility improvements, composer UX, and interactive prospect profile panels.\n• Platform Integrations & Product Capabilities: Email integration, Google/Outlook Calendar scheduling, cross-platform identity resolution, CSV export, and richer document/artifact extraction (PDFs, spreadsheets, slides).\n• AI Agent Quality, Memory & Guardrails: Structured qualification scoring, grounded outreach planning, approval gates, agent memory evaluation, and context trimming.\n• Developer Experience & Testing: Automated Vitest/Convex integration tests, local setup ergonomics, and contributor documentation.",
+
+      contributionGuide:
+        "Students can choose from focused, real-world tracks tied directly to our open GitHub issues and ROADMAP.md:\n1. Frontend Performance & Virtualization Track (Issues #200 to #205, #244)\n   – Virtualize prospect activity timelines, notifications inbox, archive feeds, and X/LinkedIn profile timelines; isolate chat composer state; reduce animation/repaint overhead; and add CSV export from prospect list pages.\n   – Expected Outcome: Measurably smoother rendering on large workspaces, clean desktop/mobile responsiveness, and zero lint or type regressions.\n2. Workflow Reliability & Approval Guardrails Track (Issues #119, #126 to #129, #163, #165)\n   – Split prospecting discovery into independent per-platform cycles, add per-cycle qualification bounds, clean up stale approval notifications on plan state transitions, enforce single-gate plan approval, and harden paused-plan recovery.\n   – Expected Outcome: Stronger end-to-end reliability backed by targeted Convex unit and integration tests.\n3. New Integrations & Cross-Platform Identity Track (Roadmap: Next)\n   – Build manual and agent-assisted Email sending, Google/Outlook Calendar booking inside ReacherX, or cross-platform identity resolution to link the same person across X/Twitter and LinkedIn in the prospect profile panel.\n   – Expected Outcome: Clean three-layer Convex implementation (core logic, durable workflow, thin agent tool) paired with matching UI controls and test coverage.\n4. Agent Experience & Modern UI Track (Issues #211 to #214, #179)\n   – Improve agent conversation history trimming, modern streaming trace display, and UI accessibility across modals, drawers, and panels.\n   – Expected Outcome: Lower token overhead, clearer agent observability for end users, and clean visual proof on desktop and mobile.\n\nSuggested Coding Phase Milestones (Feb 1 to Mar 15, 2027)\n• Weeks 1 to 2 (Discovery & Architecture Alignment): Complete local setup (docs/development-setup.md), align on technical spec and edge cases with the mentor via GitHub issue/Discord, and ship an initial vertical slice or foundational PR.\n• Weeks 3 to 4 (Core Implementation): Implement the primary feature or performance/reliability improvements following the three-layer Convex architecture and DESIGN.md UI guidelines, with incremental PRs and reviews.\n• Weeks 5 to 6 (Testing, Polish & Documentation): Add unit and integration tests, verify desktop and mobile behavior (with visual proof via uploads.sh), update affected docs, and pass all CI checks (tsc, oxlint, prettier, vitest).\n\nContributor Guidelines & Onboarding Resources\nTo help Winter of Code students get started smoothly during the Ideation and Coding phases, the repository includes dedicated onboarding guides and architecture walkthroughs:\n• Start Here: Read VISION.md, CONTRIBUTING.md, and docs/architecture.md.\n• Local Setup: Follow docs/development-setup.md. Students only need keys for the feature area they work on, and can configure low-cost OpenRouter models locally (or contribute to UI, tests, docs, and $0 synthetic benchmarks with zero API spend).\n• Engineering Deep-Dives: Every stage of the system (Discovery, Qualification, Enrichment, Planning, Outreach, Memory, Reporting) has a dedicated code walkthrough on the blog starting at https://reacherx.com/blog/how-reacherx-agent-works.\n• Discussion First: For features, roadmap work, or architectural changes, contributors should open a GitHub issue or reach out in Discord to align before writing code.\n• PR Verification: Before opening a PR, run pnpm exec tsc --noEmit, pnpm lint:strict, pnpm test:convex (or pnpm test:benchmark), and pnpm exec prettier --check on changed files. For UI changes, attach screenshots using uploads.sh rather than committing image files to the repo.\n\nLicense: AGPL-3.0-only",
+
+      githubLink: "https://github.com/VecterAI/reacher-x",
+    },
+
+    {
+      title: "ReacherX Benchmarks",
+
+      description:
+        "AI people-search, contact enrichment, and writing-assistant products rarely publish reproducible evaluations, leaving builders to rely on anecdotes when comparing models, providers, or prompt pipelines. ReacherX Benchmarks solves this by providing an open, deterministic, and cost-guarded evaluation harness with synthetic $0 dry runs, exact HTTP/LLM replay, blind judge panels, statistical reporting (Wilson intervals, paired bootstrap, Cohen's kappa), and privacy-safe aggregate publishing.",
+
+      tech: [
+        "TypeScript",
+        "Node.js 22+",
+        "pnpm",
+        "tsx",
+        "Zod",
+        "OpenRouter",
+        "Exa",
+        "Tavily",
+        "Node Test Runner",
+      ],
+
+      problemStatement:
+        "AI people-search, contact enrichment, and writing-assistant products rarely publish reproducible evaluations, leaving builders to rely on anecdotes when comparing models, providers, or prompt pipelines. ReacherX Benchmarks solves this by providing an open, deterministic, and cost-guarded evaluation harness with synthetic $0 dry runs, exact HTTP/LLM replay, blind judge panels, statistical reporting (Wilson intervals, paired bootstrap, Cohen's kappa), and privacy-safe aggregate publishing.",
+
+      focusArea:
+        "• Evaluation Harnesses & Statistical Analysis: People-search quality, contact enrichment hit-rate and waterfall evaluation, and inline autocomplete model benchmarking.\n• Provider & Competitor Adapters: Clean TypeScript adapters with structured receipts, unexpressed-filter tracking, and zero-cost synthetic replay fixtures.\n• New Benchmark Suites: Web scraping and content extraction (Issue #174), agent tool routers (Issue #173), and cross-platform profile discovery (Issue #172).\n• Offline Testing & Reporting: Deterministic synthetic dry-run datasets, personal-data leak guards, and clearer Markdown/JSON reporting outputs.",
+
+      contributionGuide:
+        "This repository is lightweight and runs standalone without requiring a Next.js or Convex deployment (pnpm benchmark:contact --dry-run and pnpm benchmark --dry-run run locally at $0), making it especially approachable for students interested in AI evaluations, TypeScript tooling, and data engineering:\n1. New Benchmark Suites (Issues #172, #173, #174, #175)\n   – Design and implement modular benchmark harnesses for web scraping/content extraction (Firecrawl vs. Exa vs. Context.dev), agent tool routers, or cross-platform profile discovery, reusing shared spend guards, checkpointing, and statistical helpers in core/.\n   – Expected Outcome: Working CLI commands, $0 synthetic dry-run mode, strict aggregate-only report validation, and full offline test coverage.\n2. Inline Autocomplete & Qualification Replay Enhancements\n   – Expand inline-autocomplete test scenarios across composer surfaces, add latency/cost trade-off summaries, and improve replay scoring diagnostics.\n   – Expected Outcome: Reproducible evaluation runs with clear comparison tables and regression tests.\n3. Reporting, Visualization & Developer Ergonomics\n   – Improve aggregate report readability, add summary charts/tables, strengthen privacy/PII leak guards, and improve onboarding documentation for external researchers.\n   – Expected Outcome: Self-contained PRs verified by pnpm test and pnpm typecheck.\n\nSuggested Coding Phase Milestones (Feb 1 to Mar 15, 2027)\n• Weeks 1 to 2 (Setup & Design): Run existing synthetic dry runs and test suites locally, review core/ contracts (checkpointing, spend guards, stats, PII guards), and finalize the benchmark specification with the mentor.\n• Weeks 3 to 4 (Harness & Adapters): Implement the benchmark schemas, provider adapters, synthetic fixtures, and scoring metrics.\n• Weeks 5 to 6 (Validation & Reporting): Add comprehensive offline unit/integration tests, verify aggregate-only report guards, and document usage in README.md.\n\nContributor Guidelines & Onboarding Resources\nTo help Winter of Code students get started smoothly during the Ideation and Coding phases, the repository includes dedicated onboarding guides and architecture walkthroughs:\n• Start Here: Read VISION.md, CONTRIBUTING.md, and docs/architecture.md.\n• Local Setup: Follow docs/development-setup.md. Students only need keys for the feature area they work on, and can configure low-cost OpenRouter models locally (or contribute to UI, tests, docs, and $0 synthetic benchmarks with zero API spend).\n• Engineering Deep-Dives: Every stage of the system (Discovery, Qualification, Enrichment, Planning, Outreach, Memory, Reporting) has a dedicated code walkthrough on the blog starting at https://reacherx.com/blog/how-reacherx-agent-works.\n• Discussion First: For features, roadmap work, or architectural changes, contributors should open a GitHub issue or reach out in Discord to align before writing code.\n• PR Verification: Before opening a PR, run pnpm exec tsc --noEmit, pnpm lint:strict, pnpm test:convex (or pnpm test:benchmark), and pnpm exec prettier --check on changed files. For UI changes, attach screenshots using uploads.sh rather than committing image files to the repo.\n\nLicense: AGPL-3.0-only",
+
+      githubLink: "https://github.com/VecterAI/benchmarks",
+    },
+  ],
+},
 };
