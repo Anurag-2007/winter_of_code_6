@@ -87,5 +87,10 @@
     { 
         "name" : "Eschatia Labs",
         "website" : "/orgsPage/eschatialabs"
+    },
+
+    { 
+        "name" : "AmpUp ( A79 )",
+        "website" : "/orgsPage/ampupa79"
     }
 ]

@@ -3254,4 +3254,243 @@ eschatialabs: {
     },
   ],
 },
+
+
+ampup: {
+  name: "AmpUp (A79)",
+  tagline: "",
+
+  description:
+    "AmpUp builds AmpUp Memory, an open source memory for AI coding agents that learns from how their sessions turn out.",
+
+  heroImage: "/orgs/AmpUp.png",
+
+  website: "https://www.ampup.ai/",
+  chat: "",
+  repo: "https://github.com/A79-ai/ampup-memory",
+  email: "aakash@ampup.ai",
+
+  focusAreas: [
+    "Server, importers and source connectors (Rust)",
+    "Client libraries (Python and TypeScript)",
+    "Web app (React)",
+  ],
+
+  // No organisation statistics were provided.
+  stats: [],
+
+  contacts: [
+    {
+      label: "Website",
+      value: "ampup.ai",
+      href: "https://www.ampup.ai/",
+    },
+    {
+      label: "GitHub",
+      value: "github.com/A79-ai/ampup-memory",
+      href: "https://github.com/A79-ai/ampup-memory",
+    },
+    {
+      label: "License",
+      value: "Apache-2.0",
+    },
+    {
+      label: "Contribution Guidelines",
+      value: "CONTRIBUTING.md",
+      href: "https://github.com/A79-ai/ampup-memory/blob/main/.github/CONTRIBUTING.md",
+    },
+    {
+      label: "Email",
+      value: "aakash@ampup.ai",
+      href: "mailto:aakash@ampup.ai",
+    },
+    {
+      label: "Point of Contact",
+      value: "Aakash Kumar",
+    },
+    {
+      label: "Point of Contact Role",
+      value: "Member of Technical Staff",
+    },
+    {
+      label: "Point of Contact Email",
+      value: "aakash@ampup.ai",
+      href: "mailto:aakash@ampup.ai",
+    },
+    {
+      label: "Phone",
+      value: "+91 95575 21160",
+      href: "tel:+919557521160",
+    },
+    {
+      label: "Discord",
+      value: "aksherwalampup",
+    },
+    {
+      label: "LinkedIn",
+      value: "Aakash Kumar",
+      href: "https://www.linkedin.com/in/aksherwal",
+    },
+  ],
+
+  mentors: [
+    {
+      name: "Aakash Kumar",
+      desc:
+        "Member of Technical Staff",
+      discord: "aksherwalampup",
+      email: "aakash@ampup.ai",
+      linkedin: "https://www.linkedin.com/in/aksherwal",
+    },
+  ],
+
+  projects: [
+    {
+      title: "AmpUp Memory",
+
+      description:
+        "AI coding agents start each session without knowing what the team has already decided, tried or fixed. AmpUp Memory keeps that knowledge in a store the team hosts itself. Agents read it over MCP. Each fact cites its source, and people only see what they have permission to read.",
+
+      tech: [
+        "Rust",
+        "Python",
+        "TypeScript",
+        "React",
+        "Vite",
+        "MCP",
+        "Apache Iceberg",
+      ],
+
+      problemStatement:
+        "AI coding agents start each session without knowing what the team has already decided, tried or fixed. AmpUp Memory keeps that knowledge in a store the team hosts itself. Agents read it over MCP. Each fact cites its source, and people only see what they have permission to read.",
+
+      focusArea:
+        "• Server, importers and source connectors (Rust)\n• Client libraries (Python and TypeScript)\n• Web app (React)",
+
+      contributionGuide:
+        "Idea 1: Date imported notes correctly (intermediate; Rust)\nIssue: https://github.com/A79-ai/ampup-memory/issues/638\nProblem: notes from a folder, such as an Obsidian vault, are dated by when the file last changed. After a sync or a clone, years of notes can all show today's date.\nStudent work: read the date written in the note itself, and make sure an edited note still replaces its older copy.\nOutcome: imported notes keep their real dates, and importing an unchanged dated note again adds nothing.\nMilestones: agree the plan on the issue; read dates from notes; handle edited notes, with and without a server running; show before and after results and update the documentation.\n\nIdea 2: A weekly digest people act on (advanced; Rust, React, product design)\nIssue: https://github.com/A79-ai/ampup-memory/issues/554\nProblem: the weekly email reports what the memory learned, but gives the reader nothing to do.\nStudent work: choose the one action worth asking for, then build it so that it takes a single click.\nOutcome: a digest with one safe, single-use action link, and a page in the web app that previews your next digest.\nMilestones: agree a proposal on the issue; build the action link on the server; build the preview page; test the whole flow and document it.\n\nIf an idea is taken by the time coding starts, we will offer another of similar size. All open issues: https://github.com/A79-ai/ampup-memory/issues\n\nContribution Guidelines\nhttps://github.com/A79-ai/ampup-memory/blob/main/.github/CONTRIBUTING.md\nComment on an issue with a short plan and wait to be assigned before starting. Contributors sign a Contributor License Agreement once, by commenting on their first pull request. They keep the copyright in their work.",
+
+      githubLink: "https://github.com/A79-ai/ampup-memory",
+    },
+  ],
+},
+
+ampupa79: {
+  name: "AmpUp (A79)",
+  tagline: "",
+
+  description:
+    "AmpUp builds AmpUp Memory, an open source memory for AI coding agents that learns from how their sessions turn out.",
+
+  heroImage: "/orgs/AmpUp ( A79 ).png",
+
+  website: "https://www.ampup.ai/",
+  chat: "",
+  repo: "https://github.com/A79-ai/ampup-memory",
+  email: "aakash@ampup.ai",
+
+  focusAreas: [
+    "Server, importers and source connectors (Rust)",
+    "Client libraries (Python and TypeScript)",
+    "Web app (React)",
+  ],
+
+  // No organisation statistics were provided.
+  stats: [],
+
+  contacts: [
+    {
+      label: "Website",
+      value: "ampup.ai",
+      href: "https://www.ampup.ai/",
+    },
+    {
+      label: "GitHub",
+      value: "github.com/A79-ai/ampup-memory",
+      href: "https://github.com/A79-ai/ampup-memory",
+    },
+    {
+      label: "License",
+      value: "Apache-2.0",
+    },
+    {
+      label: "Contribution Guidelines",
+      value: "CONTRIBUTING.md",
+      href: "https://github.com/A79-ai/ampup-memory/blob/main/.github/CONTRIBUTING.md",
+    },
+    {
+      label: "Email",
+      value: "aakash@ampup.ai",
+      href: "mailto:aakash@ampup.ai",
+    },
+    {
+      label: "Point of Contact",
+      value: "Aakash Kumar",
+    },
+    {
+      label: "Point of Contact Role",
+      value: "Member of Technical Staff",
+    },
+    {
+      label: "Point of Contact Email",
+      value: "aakash@ampup.ai",
+      href: "mailto:aakash@ampup.ai",
+    },
+    {
+      label: "Phone",
+      value: "+91 95575 21160",
+      href: "tel:+919557521160",
+    },
+    {
+      label: "Discord",
+      value: "aksherwalampup",
+    },
+    {
+      label: "LinkedIn",
+      value: "Aakash Kumar",
+      href: "https://www.linkedin.com/in/aksherwal",
+    },
+  ],
+
+  mentors: [
+    {
+      name: "Aakash Kumar",
+      desc:
+        "Member of Technical Staff",
+      discord: "aksherwalampup",
+      email: "aakash@ampup.ai",
+      linkedin: "https://www.linkedin.com/in/aksherwal",
+    },
+  ],
+
+  projects: [
+    {
+      title: "AmpUp Memory",
+
+      description:
+        "AI coding agents start each session without knowing what the team has already decided, tried or fixed. AmpUp Memory keeps that knowledge in a store the team hosts itself. Agents read it over MCP. Each fact cites its source, and people only see what they have permission to read.",
+
+      tech: [
+        "Rust",
+        "Python",
+        "TypeScript",
+        "React",
+        "Vite",
+        "MCP",
+        "Apache Iceberg",
+      ],
+
+      problemStatement:
+        "AI coding agents start each session without knowing what the team has already decided, tried or fixed. AmpUp Memory keeps that knowledge in a store the team hosts itself. Agents read it over MCP. Each fact cites its source, and people only see what they have permission to read.",
+
+      focusArea:
+        "• Server, importers and source connectors (Rust)\n• Client libraries (Python and TypeScript)\n• Web app (React)",
+
+      contributionGuide:
+        "Idea 1: Date imported notes correctly (intermediate; Rust)\nIssue: https://github.com/A79-ai/ampup-memory/issues/638\nProblem: notes from a folder, such as an Obsidian vault, are dated by when the file last changed. After a sync or a clone, years of notes can all show today's date.\nStudent work: read the date written in the note itself, and make sure an edited note still replaces its older copy.\nOutcome: imported notes keep their real dates, and importing an unchanged dated note again adds nothing.\nMilestones: agree the plan on the issue; read dates from notes; handle edited notes, with and without a server running; show before and after results and update the documentation.\n\nIdea 2: A weekly digest people act on (advanced; Rust, React, product design)\nIssue: https://github.com/A79-ai/ampup-memory/issues/554\nProblem: the weekly email reports what the memory learned, but gives the reader nothing to do.\nStudent work: choose the one action worth asking for, then build it so that it takes a single click.\nOutcome: a digest with one safe, single-use action link, and a page in the web app that previews your next digest.\nMilestones: agree a proposal on the issue; build the action link on the server; build the preview page; test the whole flow and document it.\n\nIf an idea is taken by the time coding starts, we will offer another of similar size. All open issues: https://github.com/A79-ai/ampup-memory/issues\n\nContribution Guidelines\nhttps://github.com/A79-ai/ampup-memory/blob/main/.github/CONTRIBUTING.md\nComment on an issue with a short plan and wait to be assigned before starting. Contributors sign a Contributor License Agreement once, by commenting on their first pull request. They keep the copyright in their work.",
+
+      githubLink: "https://github.com/A79-ai/ampup-memory",
+    },
+  ],
+},
 };

@@ -1736,4 +1736,38 @@
       "twitter": ""
     }
   }
+
+  ,
+  {
+    "name": "AmpUp Memory",
+    "developer": "AmpUp (A79)",
+    "desc": "AmpUp builds AmpUp Memory, an open source memory for AI coding agents that learns from how their sessions turn out.\n\nWebsite: https://www.ampup.ai/\nGitHub: https://github.com/A79-ai/ampup-memory\nLicense: Apache-2.0\nTech Stack: Rust, Python, TypeScript, React, Vite, MCP, Apache Iceberg\n\nProblem Statement\nAI coding agents start each session without knowing what the team has already decided, tried or fixed. AmpUp Memory keeps that knowledge in a store the team hosts itself. Agents read it over MCP. Each fact cites its source, and people only see what they have permission to read.\n\nFocus Areas\n• Server, importers and source connectors (Rust)\n• Client libraries (Python and TypeScript)\n• Web app (React)\n\nStudent Contribution Guide\nIdea 1: Date imported notes correctly (intermediate; Rust)\nIssue: https://github.com/A79-ai/ampup-memory/issues/638\nProblem: notes from a folder, such as an Obsidian vault, are dated by when the file last changed. After a sync or a clone, years of notes can all show today's date.\nStudent work: read the date written in the note itself, and make sure an edited note still replaces its older copy.\nOutcome: imported notes keep their real dates, and importing an unchanged dated note again adds nothing.\nMilestones: agree the plan on the issue; read dates from notes; handle edited notes, with and without a server running; show before and after results and update the documentation.\n\nIdea 2: A weekly digest people act on (advanced; Rust, React, product design)\nIssue: https://github.com/A79-ai/ampup-memory/issues/554\nProblem: the weekly email reports what the memory learned, but gives the reader nothing to do.\nStudent work: choose the one action worth asking for, then build it so that it takes a single click.\nOutcome: a digest with one safe, single-use action link, and a page in the web app that previews your next digest.\nMilestones: agree a proposal on the issue; build the action link on the server; build the preview page; test the whole flow and document it.\n\nIf an idea is taken by the time coding starts, we will offer another of similar size. All open issues: https://github.com/A79-ai/ampup-memory/issues\n\nContribution Guidelines\nhttps://github.com/A79-ai/ampup-memory/blob/main/.github/CONTRIBUTING.md\nComment on an issue with a short plan and wait to be assigned before starting. Contributors sign a Contributor License Agreement once, by commenting on their first pull request. They keep the copyright in their work.\n\nMentor\nAakash Kumar — Member of Technical Staff\n\nPoint of Contact\nAakash Kumar — Member of Technical Staff\nPhone: +91 95575 21160\nEmail: aakash@ampup.ai\nDiscord: aksherwalampup\nLinkedIn: https://www.linkedin.com/in/aksherwal",
+    "techstack": [
+      "Rust",
+      "Python",
+      "TypeScript",
+      "React",
+      "Vite",
+      "MCP",
+      "Apache Iceberg"
+    ],
+    "github": "https://github.com/A79-ai/ampup-memory",
+    "mentors": [
+      {
+        "name": "Aakash Kumar",
+        "socials": {
+          "linkedin": "https://www.linkedin.com/in/aksherwal",
+          "discord": "aksherwalampup",
+          "email": "aakash@ampup.ai",
+          "twitter": ""
+        }
+      }
+    ],
+    "socials": {
+      "linkedin": "https://www.linkedin.com/in/aksherwal",
+      "discord": "aksherwalampup",
+      "email": "aakash@ampup.ai",
+      "twitter": ""
+    }
+  }
 ]
