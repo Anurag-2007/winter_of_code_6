@@ -3493,4 +3493,140 @@ ampupa79: {
     },
   ],
 },
+
+aimdb: {
+  name: "AimDB",
+  tagline: "",
+
+  description:
+    "AimDB is an open-source, in-memory database for Rust applications. It lets devices share typed records and react to changes, from microcontrollers to cloud services.\n\nAimDB proposes two open-source projects with one contributor each. The first builds a reusable Android SDK. The second uses it to detect possible neighbourhood power outages. Together they show how phones can preserve observations offline and help residents understand what happened when connectivity returns.",
+
+  heroImage: "/orgs/AimDB.png",
+
+  website: "https://aimdb.dev",
+  chat: "",
+  repo: "https://github.com/aimdb-dev/aimdb",
+  email: "hello@aimdb.dev",
+
+  focusAreas: [
+    "AimDB Mobile",
+    "Talk to Your Phone",
+  ],
+
+  // No organisation statistics were provided.
+  stats: [],
+
+  contacts: [
+    {
+      label: "Website",
+      value: "aimdb.dev",
+      href: "https://aimdb.dev",
+    },
+    {
+      label: "GitHub",
+      value: "github.com/aimdb-dev/aimdb",
+      href: "https://github.com/aimdb-dev/aimdb",
+    },
+    {
+      label: "Community",
+      value: "github.com/aimdb-dev/aimdb/discussions",
+      href: "https://github.com/aimdb-dev/aimdb/discussions",
+    },
+    {
+      label: "Reference demonstration",
+      value: "github.com/lxsaah/talk-to-your-fleet",
+      href: "https://github.com/lxsaah/talk-to-your-fleet",
+    },
+    {
+      label: "Email",
+      value: "hello@aimdb.dev",
+      href: "mailto:hello@aimdb.dev",
+    },
+    {
+      label: "Point of Contact",
+      value: "Alex",
+    },
+    {
+      label: "Point of Contact Email",
+      value: "hello@aimdb.dev",
+      href: "mailto:hello@aimdb.dev",
+    },
+    {
+      label: "Phone",
+      value: "Unavailable, please use email",
+    },
+    {
+      label: "Discord",
+      value: "lx0189",
+    },
+  ],
+
+  mentors: [
+    {
+      name: "Alex",
+      desc:
+        "Volunteer mentor for both projects and AimDB’s point of contact. Alex mentors independently in a personal capacity. All communication is asynchronous, with GitHub for technical discussion and email for programme coordination and private concerns.",
+      discord: "lx0189",
+      email: "hello@aimdb.dev",
+    },
+  ],
+
+  projects: [
+    {
+      title: "AimDB Mobile",
+
+      description:
+        "AimDB Mobile brings AimDB’s Rust runtime, typed records and MQTT connectivity to Kotlin developers.",
+
+      tech: [
+        "Rust",
+        "Tokio",
+        "Kotlin",
+        "UniFFI",
+        "Android NDK",
+        "Gradle",
+        "MQTT",
+      ],
+
+      problemStatement:
+        "Android developers need a way to use AimDB without managing native handles in each application.",
+
+      focusArea:
+        "Native bindings, Kotlin Flow, Android lifecycle, persistence and reconnect behaviour.",
+
+      contributionGuide:
+        "Difficulty: Advanced\n\nBuild a reusable Android library for publishing and observing typed AimDB records in Kotlin. Use external power as the first example. Keep outage detection in the application.\n\n1–14 February — Run the Rust runtime on an Android emulator. Expose one record through UniFFI and document a reproducible build.\n\n15–28 February — Demonstrate Kotlin Flow subscription and cancellation. Publish events to a test broker through the existing MQTT connector.\n\n1–15 March — Add a small persistent queue for the sample. Preserve event IDs and observation times across reconnects. Deliver the library (AAR), sample app, automated tests and setup guide.\n\nAcceptance test — From a clean checkout, observe two changes and cancel without further callbacks. Disconnect the broker, record a change, restart the sample and reconnect. Verify that the hub receives the original event ID and time.\n\nIndependent development — Test against synthetic events and a local broker. The SDK can be evaluated without the outage app.\n\nOptional extension — Add an arm64 build and compare binary size and memory use with the emulator build.\n\nWhat students will demonstrate\nStudents will simulate a single unplugged phone and a power cut affecting several homes. They will use AimDB’s existing read-only Model Context Protocol (MCP) server to inspect the evidence for each case. The demonstration requires no additional hardware or paid AI subscription.\n\nProject preparedness\nBoth projects build on AimDB’s existing Rust runtime, MQTT connector and read-only MCP server. A shared event format lets the SDK contributor test offline delivery while the application contributor works with simulated reports. Each project can be assessed independently.\n\n2027 programme schedule\n10–20 January / Proposal writing. Students outline an approach and test plan.\n25–31 January / During community bonding, the mentor reviews proposals in writing and agrees on the event format with both contributors.\n1 February–15 March / Contributors develop and test their projects, integrate the SDK and app, and submit code, tests and documentation.\nMarch / After coding ends, the mentor evaluates both projects and provides written feedback.\n\nMentoring and communication\nContributors post weekly progress updates on GitHub. The mentor provides written feedback through issues and pull requests. Contributors can submit runnable examples or recorded walkthroughs.\n\nEvidence for evaluation\nAt the midpoint, each contributor demonstrates a working example and describes the design. Final evaluation covers the project’s acceptance test, automated tests and reproducibility from the setup guide. Optional extensions do not affect completion.\n\nPrivacy and accessibility\nPublic demonstrations and evaluation use synthetic data. Testing on a personal device is optional. Sharing is off by default, and contributors can complete both projects without disclosing personal telemetry.\n\nPublic resources\nCommunity https://github.com/aimdb-dev/aimdb/discussions\nSource https://github.com/aimdb-dev/aimdb\nReference demonstration https://github.com/lxsaah/talk-to-your-fleet",
+
+      githubLink: "https://github.com/aimdb-dev/aimdb",
+    },
+
+    {
+      title: "Talk to Your Phone",
+
+      description:
+        "Talk to Your Phone uses Android power, Wi-Fi and motion events to identify possible outages and compare reports from participating households.",
+
+      tech: [
+        "Kotlin",
+        "Android sensor APIs",
+        "Jetpack Compose",
+        "Rust",
+        "MQTT",
+        "AimDB",
+        "MCP",
+      ],
+
+      problemStatement:
+        "A disconnected charger alone says little about a neighbourhood. Residents need a way to compare observations across homes while keeping personal sensor data private.",
+
+      focusArea:
+        "Sensor events, local inference, simulation, correlation across households and read-only queries.",
+
+      contributionGuide:
+        "Difficulty: Intermediate to advanced\n\nBuild an opt-in monitoring screen. Flag a possible outage when external power and Wi-Fi disappear together while the phone remains stationary. Share only a summary with a coarse area, pseudonymous household ID, event ID, event type and observation time. Keep raw motion data on the phone.\n\n1–14 February — Test charger, Wi-Fi and motion events using mock bindings. Create simulated reports for an individual unplugging a phone, a Wi-Fi interruption and a power cut across several homes.\n\n15–28 February — Connect the app to the SDK and replay events through MQTT. Group reports by area and observation time. Count distinct households and ignore duplicate events.\n\n1–15 March — Deliver the app, simulator scenarios, a basic area correlation rule and a scripted read-only MCP demonstration. Show outage and restoration times, distinguish delayed reports from current status and explain the limits of the evidence.\n\nAcceptance test — A single unplug, Wi-Fi loss alone or repeated reports from one home must not trigger an area alert. For the demo, three distinct households reporting within two minutes in one area should produce one probable outage. Replay a delayed report after restoration and verify that the incident stays closed.\n\nIndependent development — Evaluate the correlation rule with simulated reports and test Android collection with mock bindings. A live community deployment is optional.\n\nScope — The prototype identifies probable outages. It cannot determine their cause, and it may miss outages when routers have backup power.\n\nWhat students will demonstrate\nStudents will simulate a single unplugged phone and a power cut affecting several homes. They will use AimDB’s existing read-only Model Context Protocol (MCP) server to inspect the evidence for each case. The demonstration requires no additional hardware or paid AI subscription.\n\nProject preparedness\nBoth projects build on AimDB’s existing Rust runtime, MQTT connector and read-only MCP server. A shared event format lets the SDK contributor test offline delivery while the application contributor works with simulated reports. Each project can be assessed independently.\n\n2027 programme schedule\n10–20 January / Proposal writing. Students outline an approach and test plan.\n25–31 January / During community bonding, the mentor reviews proposals in writing and agrees on the event format with both contributors.\n1 February–15 March / Contributors develop and test their projects, integrate the SDK and app, and submit code, tests and documentation.\nMarch / After coding ends, the mentor evaluates both projects and provides written feedback.\n\nMentoring and communication\nContributors post weekly progress updates on GitHub. The mentor provides written feedback through issues and pull requests. Contributors can submit runnable examples or recorded walkthroughs.\n\nEvidence for evaluation\nAt the midpoint, each contributor demonstrates a working example and describes the design. Final evaluation covers the project’s acceptance test, automated tests and reproducibility from the setup guide. Optional extensions do not affect completion.\n\nPrivacy and accessibility\nPublic demonstrations and evaluation use synthetic data. Testing on a personal device is optional. Sharing is off by default, and contributors can complete both projects without disclosing personal telemetry.\n\nPublic resources\nCommunity https://github.com/aimdb-dev/aimdb/discussions\nSource https://github.com/aimdb-dev/aimdb\nReference demonstration https://github.com/lxsaah/talk-to-your-fleet",
+
+      githubLink: "https://github.com/aimdb-dev/aimdb",
+    },
+  ],
+},
 };
