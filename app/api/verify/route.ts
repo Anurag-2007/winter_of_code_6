@@ -326,6 +326,7 @@ export async function POST(request: NextRequest) {
     if (!participant) {
       return NextResponse.json({
         success: false,
+        rsvp: true,
         message: "This email was not found in Winter of Code 6.0 registrations.",
       });
     }
@@ -341,8 +342,8 @@ export async function POST(request: NextRequest) {
     if (!verified) {
       return NextResponse.json({
         success: false,
-        message:
-          "We couldn't find a matching verification form submission for this email.",
+        rsvp: true,
+        message: "We couldn't find a matching verification form submission for this email.",
       });
     }
 
