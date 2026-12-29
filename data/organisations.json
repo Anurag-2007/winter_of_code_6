@@ -82,5 +82,10 @@
     {
         "name": "LogChimp",
         "website": "/orgsPage/logchimp"
+    },
+
+    { 
+        "name" : "Eschatia Labs",
+        "website" : "/orgsPage/eschatialabs"
     }
 ]

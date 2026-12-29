@@ -1521,4 +1521,219 @@
     "twitter": ""
   }
 }
+,
+  {
+    "name": "LocalDive: local, voice-driven computer use for macOS, Windows and Linux",
+    "developer": "Eschatia Labs",
+    "desc": "Eschatia Labs is an independent, non-profit, international open-source AI research lab based in Türkiye, founded by Mert Kaya and Betül Keleş Kaya. We are a growing team of 10+ researchers building small models for specific jobs, together with the open benchmarks that measure them: local task assistants, screen grounding models, decision models for English, Turkish and German, and explainable deepfake detection.\n\nWebsite: https://eschatialabs.com\nGitHub: https://github.com/EschatiaLabs (code is also published under https://github.com/mertkayacs)\nHugging Face: https://huggingface.co/eschatialabs\nContact: founders@eschatialabs.com\n\nProject 1: LocalDive: local, voice-driven computer use for macOS, Windows and Linux\nTech Stack: Python 3.11 to 3.13, uv, pytest, Ruff, local models served through Ollama, llama.cpp or any OpenAI-compatible endpoint, Deixis vision-language models (GGUF), local speech models (sherpa-onnx with Moonshine, Kokoro and Piper, plus VoxCPM), Model Context Protocol (MCP), platform APIs for Windows, macOS and Linux X11, GitHub Actions\nGitHub Repository: https://github.com/EschatiaLabs/localdive\nProject site: https://localdive.info\nLicense: Apache-2.0\n\nProblem Statement\nMost computer-use assistants run in the cloud, so screenshots and audio leave the user's machine, and many are tied to paid plans or specific regions. LocalDive is a free, open-source assistant that listens, answers, points and clicks with models that run on the user's own Mac, Windows PC or Linux machine. It has no account and sends no telemetry. It works in two modes: Do mode carries out a task (click, type, scroll, drag, open apps, press keys), and Show me mode points at the right control and explains the next step without clicking. A local MCP server and a Hermes Agent plugin let other agents use the same screen, input and voice tools.\n\nFocus Areas\n• Linux desktop support (native Wayland capture and input)\n• Accessibility (accessibility-tree grounding, reduced motion)\n• Agent safety (scoped workflows, confirmation for risky actions)\n• MCP and agent integrations (browser control, tool results)\n• Voice (opt-in wake word, echo cancellation)\n• Installation and packaging (winget, AUR, signed builds and checksums)\n• Documentation, translations and platform testing\n\nStudent Contribution Guide\nContributors will work on open roadmap and help-wanted issues. Possible projects include:\n1. Native Wayland support on Linux (#28, #17). Add a Wayland input backend through the XDG RemoteDesktop portal, with ydotool as a fallback, and portal or PipeWire screen capture. The goal is a click-and-type task that works on GNOME and KDE Wayland without XWayland.\n2. Accessibility-tree grounding (#27). Make the OS accessibility tree a first-class grounding source next to the vision model, with tree readers on Windows, macOS and Linux and a resolver that picks tree, vision or both for each target.\n3. Scoped workflows (#31). Give a task explicit limits (a selected app, folder, time budget or action budget) that the loop and safety policy enforce, so a task that tries to leave its scope stops.\n4. Browser control through the Playwright MCP server (#24). Wire the Playwright MCP server into the tool registry so browser tasks can use the DOM, under the same safety policy.\n5. Opt-in always-on wake word (#29, #19). Add a local wake word, off by default, with per-microphone voice activity tuning and voice interruption with \"stop\".\n6. Smaller scoped tasks. Packaging for winget and AUR (#21), LM Studio and MLX presets on macOS (#22), a Raycast or Alfred launcher (#23), verified profiles for more decision models (#44), README translation reviews (#42, #45, #46, #49), and good first issues in the MCP server, installer and docs.\n\nSuggested milestones\n• Community bonding and proposal (January 2027): set up the development environment with uv, run the test suite, pick a project above, and agree on scope and acceptance checks with the mentor.\n• Coding phase, first half (February 2027): design, a first working implementation behind a flag where needed, and unit tests with fakes.\n• Coding phase, second half (to March 15, 2027): finish the acceptance checks in the issue, test on real hardware for the target platform, and update the docs.\n• Evaluation (March 16 to 31, 2027): final review, fixes from review, and a short report on what was built and tested.\n\nGetting started\nuv sync --all-extras\nuv run pytest\nuv run localdive doctor\nSee CONTRIBUTING.md and ROADMAP.md in the repository, and the issues labelled \"good first issue\" and \"help wanted\".\n\nContribution Guidelines\n• Where to start: issues labelled \"good first issue\" (small, with the files to look at and a clear \"done when\") and \"help wanted\" (bigger but scoped). Search across all our repositories: https://github.com/search?q=user%3Amertkayacs+org%3AEschatiaLabs+label%3A%22good+first+issue%22+state%3Aopen+is%3Aissue\n• Claiming an issue: comment /claim on an issue. The first claim gets it. A contributor can hold two assigned issues at a time across all our projects and has 48 hours to open a pull request (a draft is fine) before the issue goes back to the pool.\n• Before large changes: open an issue first so the approach can be agreed before the work starts. Keep pull requests small, with one behavior per pull request.\n• Quality: add or update tests for every behavior change, run the repository's checks before pushing, and update the docs when behavior changes.\n• Commits and pull requests: use Conventional Commits (type(scope): subject) and link the issue the pull request closes, for example Closes #12.\n• Communication: GitHub Issues and Discussions in each repository.\n• Guides: https://github.com/EschatiaLabs/.github/blob/main/CONTRIBUTING.md and the CONTRIBUTING.md file in each repository.\n\nMentors\nMert Kaya\nRole in the organisation: Founder\nProjects mentored: LocalDive, Tholos, Deixis, ReevesAgents\n\nMert Kaya is the founder of Eschatia Labs and a Senior AI Engineer at Enocta. He works on local task assistants, small decision and screen models, explainable deepfake detection, and tools that coordinate coding assistants. He holds an MSc in Computer Science from TED University. GitHub: https://github.com/mertkayacs\n\nBetül Keleş Kaya\nRole in the organisation: Co-founder and Head of Design\nProjects mentored: LocalDive, Tholos, Deixis, ReevesAgents\n\nBetül Keleş Kaya is co-founder and head of design at Eschatia Labs, where she works on brand identity and web design, including the lab's pixel and engraving artwork. She is a master's student in architecture at Anhalt University of Applied Sciences (DIA) and graduated top of the architecture class at Çankaya University.\n\nDiscord: Not on Discord, please reach by email (founders@eschatialabs.com)\n\nBerk Demirci\nRole in the organisation: Independent researcher\nProjects mentored: LocalDive, Tholos, Deixis, ReevesAgents\n\nBerk Demirci is an independent researcher at Eschatia Labs and co-author of the Deixis paper, which is submitted to ICAIIC 2027. He works on retrieval for AI assistants, training small models from larger ones, and AI agents. He is a part-time AI engineer at Enocta and a final-year computer engineering student at TED University. GitHub: https://github.com/demirciberk\n\nMentors will be available for proposal review during Community Bonding, guidance during the Coding Phase, regular progress updates, and the final evaluation.\n\nPoint of Contact\nMert Kaya — Founder, Eschatia Labs\nPhone: +90 530 831 59 46\nEmail: founders@eschatialabs.com\nDiscord: mertkayacs\nLinkedIn: https://www.linkedin.com/in/mertkayacs",
+    "techstack": [
+      "Python 3.11 to 3.13",
+      "uv",
+      "pytest",
+      "Ruff",
+      "local models served through Ollama, llama.cpp or any OpenAI-compatible endpoint",
+      "Deixis vision-language models (GGUF)",
+      "local speech models (sherpa-onnx with Moonshine, Kokoro and Piper, plus VoxCPM)",
+      "Model Context Protocol (MCP)",
+      "platform APIs for Windows, macOS and Linux X11",
+      "GitHub Actions"
+    ],
+    "github": "https://github.com/EschatiaLabs/localdive",
+    "mentors": [
+      {
+        "name": "Mert Kaya",
+        "socials": {
+          "linkedin": "https://www.linkedin.com/in/mertkayacs",
+          "discord": "mertkayacs",
+          "email": "founders@eschatialabs.com",
+          "twitter": ""
+        }
+      },
+      {
+        "name": "Betül Keleş Kaya",
+        "socials": {
+          "linkedin": "https://www.linkedin.com/in/bet%C3%BClkele%C5%9F/",
+          "discord": "",
+          "email": "founders@eschatialabs.com",
+          "twitter": ""
+        }
+      },
+      {
+        "name": "Berk Demirci",
+        "socials": {
+          "linkedin": "https://www.linkedin.com/in/berkdemirci1/",
+          "discord": "knrlo",
+          "email": "demirciberk.db@gmail.com",
+          "twitter": ""
+        }
+      }
+    ],
+    "socials": {
+      "linkedin": "https://www.linkedin.com/in/mertkayacs",
+      "discord": "mertkayacs",
+      "email": "founders@eschatialabs.com",
+      "twitter": ""
+    }
+  },
+  {
+    "name": "Tholos: a local workspace where small AI assistants share tables, notes and tasks",
+    "developer": "Eschatia Labs",
+    "desc": "Eschatia Labs is an independent, non-profit, international open-source AI research lab based in Türkiye, founded by Mert Kaya and Betül Keleş Kaya. We are a growing team of 10+ researchers building small models for specific jobs, together with the open benchmarks that measure them: local task assistants, screen grounding models, decision models for English, Turkish and German, and explainable deepfake detection.\n\nWebsite: https://eschatialabs.com\nGitHub: https://github.com/EschatiaLabs (code is also published under https://github.com/mertkayacs)\nHugging Face: https://huggingface.co/eschatialabs\nContact: founders@eschatialabs.com\n\nProject 2: Tholos: a local workspace where small AI assistants share tables, notes and tasks\nTech Stack: Python 3.11 or newer, uv, SQLite, Starlette, Jinja templates, htmx (server-rendered web UI), any OpenAI-compatible model server (Ollama, llama.cpp), Docker, pytest, Ruff, GitHub Actions\nGitHub Repository: https://github.com/mertkayacs/tholos\nProject site: https://tholos.mertkayacs.com\nLicense: Apache-2.0\n\nProblem Statement\nAssistants that run on a schedule need shared records and clear permissions. Tholos is a local app, one Python process with a SQLite database, where small AI assistants share tables, notes and a task board. Each agent has a role, a model, a list of tools and schedules. Every tool call is checked against allow, ask or deny rules for an agent, a tool and a target, and approvals show the exact tool and arguments before anything runs. Tholos-2B, the small model used by the assistants, passes 137 of 160 Tholos-Bench tasks on one Kaggle T4, against 112 for MiniCPM5-2B, the model it was trained from. The app, model weights, benchmark and training code are all open.\n\nFocus Areas\n• Web UI usability (Activity log, filters, workspace views)\n• Agent scheduling and control features\n• Benchmark scenarios and evaluation tooling\n• Test maintenance and dependency updates\n• Documentation and examples\n\nStudent Contribution Guide\n1. Activity filters (#43). Add actor and event-kind filters to the Activity page, keep filters active during live refreshes, and add tests.\n2. Workspace and UI improvements. Make the board, tables and run timeline easier to follow for owners who run several scheduled agents. Specific changes will be agreed with the mentor in an issue first.\n3. New Tholos-Bench scenarios. Propose new benchmark scenarios in an issue (existing scenarios back published results and are not edited), then add them with tests.\n4. Test maintenance (#23). Move the test client off the deprecated httpx backend without changing behaviour.\n5. Documentation. Add walkthroughs for the starter teams and for connecting different local model servers.\n\nSuggested milestones\n• Community bonding and proposal (January 2027): run Tholos locally with the default Tholos-2B model, load a starter team, and agree on a project scope with the mentor.\n• Coding phase, first half (February 2027): first implementation and tests.\n• Coding phase, second half (to March 15, 2027): complete the agreed acceptance checks, keep security defaults strict (loopback by default, CSRF on every change), and update the docs.\n• Evaluation (March 16 to 31, 2027): final review and a short report.\n\nGetting started\nuv sync --locked\nuv run tholos\nuv run ruff check\nuv run pytest -q\nThe tests use a fake model, so no model server is needed to contribute.\n\nContribution Guidelines\n• Where to start: issues labelled \"good first issue\" (small, with the files to look at and a clear \"done when\") and \"help wanted\" (bigger but scoped). Search across all our repositories: https://github.com/search?q=user%3Amertkayacs+org%3AEschatiaLabs+label%3A%22good+first+issue%22+state%3Aopen+is%3Aissue\n• Claiming an issue: comment /claim on an issue. The first claim gets it. A contributor can hold two assigned issues at a time across all our projects and has 48 hours to open a pull request (a draft is fine) before the issue goes back to the pool.\n• Before large changes: open an issue first so the approach can be agreed before the work starts. Keep pull requests small, with one behavior per pull request.\n• Quality: add or update tests for every behavior change, run the repository's checks before pushing, and update the docs when behavior changes.\n• Commits and pull requests: use Conventional Commits (type(scope): subject) and link the issue the pull request closes, for example Closes #12.\n• Communication: GitHub Issues and Discussions in each repository.\n• Guides: https://github.com/EschatiaLabs/.github/blob/main/CONTRIBUTING.md and the CONTRIBUTING.md file in each repository.\n\nMentors\nMert Kaya\nRole in the organisation: Founder\nProjects mentored: LocalDive, Tholos, Deixis, ReevesAgents\n\nMert Kaya is the founder of Eschatia Labs and a Senior AI Engineer at Enocta. He works on local task assistants, small decision and screen models, explainable deepfake detection, and tools that coordinate coding assistants. He holds an MSc in Computer Science from TED University. GitHub: https://github.com/mertkayacs\n\nBetül Keleş Kaya\nRole in the organisation: Co-founder and Head of Design\nProjects mentored: LocalDive, Tholos, Deixis, ReevesAgents\n\nBetül Keleş Kaya is co-founder and head of design at Eschatia Labs, where she works on brand identity and web design, including the lab's pixel and engraving artwork. She is a master's student in architecture at Anhalt University of Applied Sciences (DIA) and graduated top of the architecture class at Çankaya University.\n\nDiscord: Not on Discord, please reach by email (founders@eschatialabs.com)\n\nBerk Demirci\nRole in the organisation: Independent researcher\nProjects mentored: LocalDive, Tholos, Deixis, ReevesAgents\n\nBerk Demirci is an independent researcher at Eschatia Labs and co-author of the Deixis paper, which is submitted to ICAIIC 2027. He works on retrieval for AI assistants, training small models from larger ones, and AI agents. He is a part-time AI engineer at Enocta and a final-year computer engineering student at TED University. GitHub: https://github.com/demirciberk\n\nMentors will be available for proposal review during Community Bonding, guidance during the Coding Phase, regular progress updates, and the final evaluation.\n\nPoint of Contact\nMert Kaya — Founder, Eschatia Labs\nPhone: +90 530 831 59 46\nEmail: founders@eschatialabs.com\nDiscord: mertkayacs\nLinkedIn: https://www.linkedin.com/in/mertkayacs",
+    "techstack": [
+      "Python 3.11 or newer",
+      "uv",
+      "SQLite",
+      "Starlette",
+      "Jinja templates",
+      "htmx (server-rendered web UI)",
+      "any OpenAI-compatible model server (Ollama, llama.cpp)",
+      "Docker",
+      "pytest",
+      "Ruff",
+      "GitHub Actions"
+    ],
+    "github": "https://github.com/mertkayacs/tholos",
+    "mentors": [
+      {
+        "name": "Mert Kaya",
+        "socials": {
+          "linkedin": "https://www.linkedin.com/in/mertkayacs",
+          "discord": "mertkayacs",
+          "email": "founders@eschatialabs.com",
+          "twitter": ""
+        }
+      },
+      {
+        "name": "Betül Keleş Kaya",
+        "socials": {
+          "linkedin": "https://www.linkedin.com/in/bet%C3%BClkele%C5%9F/",
+          "discord": "",
+          "email": "founders@eschatialabs.com",
+          "twitter": ""
+        }
+      },
+      {
+        "name": "Berk Demirci",
+        "socials": {
+          "linkedin": "https://www.linkedin.com/in/berkdemirci1/",
+          "discord": "knrlo",
+          "email": "demirciberk.db@gmail.com",
+          "twitter": ""
+        }
+      }
+    ],
+    "socials": {
+      "linkedin": "https://www.linkedin.com/in/mertkayacs",
+      "discord": "mertkayacs",
+      "email": "founders@eschatialabs.com",
+      "twitter": ""
+    }
+  },
+  {
+    "name": "Deixis: small multilingual vision-language models that point, box, drag and refuse on screens",
+    "developer": "Eschatia Labs",
+    "desc": "Eschatia Labs is an independent, non-profit, international open-source AI research lab based in Türkiye, founded by Mert Kaya and Betül Keleş Kaya. We are a growing team of 10+ researchers building small models for specific jobs, together with the open benchmarks that measure them: local task assistants, screen grounding models, decision models for English, Turkish and German, and explainable deepfake detection.\n\nWebsite: https://eschatialabs.com\nGitHub: https://github.com/EschatiaLabs (code is also published under https://github.com/mertkayacs)\nHugging Face: https://huggingface.co/eschatialabs\nContact: founders@eschatialabs.com\n\nProject 3: Deixis: small multilingual vision-language models that point, box, drag and refuse on screens\nTech Stack: Python 3.12, PyTorch, Transformers, vLLM, LoRA fine-tuning, llama.cpp (GGUF), MLX and ONNX export scripts, Playwright (screen generators), pytest, TypeScript, Vite and Gradio (web demo), GitHub Actions\nGitHub Repository: https://github.com/EschatiaLabs/Deixis\nProject site: https://deixisai.com\nModels and benchmark: https://huggingface.co/collections/eschatialabs/deixis and https://huggingface.co/datasets/eschatialabs/DeixisBench\nLicense: Apache-2.0 for code and weights, CC BY 4.0 for DeixisBench\n\nProblem Statement\nComputer-use agents need to find the right spot on a screen, and they also need to notice when the target is not there. Deixis-0.8B and Deixis-4B are small open vision-language models that read a screenshot and an instruction in English, Turkish, German, Japanese, Korean or Simplified Chinese, and answer with a click, a box, a drag, or \"not found\". On DeixisBench, Deixis-4B refuses 70.6% of absent targets, compared with 6.7% for its base model. The repository contains the data pipeline, screen generators, benchmark builder and scorer, evaluation harness, training and export code, and the web demo.\n\nFocus Areas\n• Benchmark and evaluation tooling (DeixisBench, scoring documentation)\n• Continuous integration and tests\n• Demo interface and localization\n• Data pipeline and screen generators\n• Reproduction reports and documentation\n\nStudent Contribution Guide\n1. Run every CPU test suite in CI (#14). Today CI runs only data/tests. Add one CI job per lane so the harness, teacher, bench scorer and demo tests run on every pull request, with GPU and network tests marked and skipped. Workflow changes need a maintainer OK in the issue first.\n2. Publish the answer format and scoring rules (#12). Write docs/answer-format.md describing the click, box, drag and refusal JSON and how each is scored, taken from the code, and fix about 40 references to a plan/ folder that is not in the repository.\n3. Japanese, Korean and Chinese in the demo (#15). Add these three languages to the demo interface and load the matching game locale files.\n4. Review benchmark strings (#13). Review the machine-written Russian benchmark strings.\n5. Reproduction and evaluation. Reproduce published DeixisBench or public benchmark results and report the hardware and settings. GPU runs are not expected in a pull request; contributors can say what they ran instead.\n\nSuggested milestones\n• Community bonding and proposal (January 2027): set up the lanes you will touch, run the CPU tests, try the demo, and agree on scope with the mentor.\n• Coding phase, first half (February 2027): first implementation with tests.\n• Coding phase, second half (to March 15, 2027): finish the acceptance checks, keep published numbers reproducible, and update the docs.\n• Evaluation (March 16 to 31, 2027): final review and a short report.\n\nContribution Guidelines\n• Where to start: issues labelled \"good first issue\" (small, with the files to look at and a clear \"done when\") and \"help wanted\" (bigger but scoped). Search across all our repositories: https://github.com/search?q=user%3Amertkayacs+org%3AEschatiaLabs+label%3A%22good+first+issue%22+state%3Aopen+is%3Aissue\n• Claiming an issue: comment /claim on an issue. The first claim gets it. A contributor can hold two assigned issues at a time across all our projects and has 48 hours to open a pull request (a draft is fine) before the issue goes back to the pool.\n• Before large changes: open an issue first so the approach can be agreed before the work starts. Keep pull requests small, with one behavior per pull request.\n• Quality: add or update tests for every behavior change, run the repository's checks before pushing, and update the docs when behavior changes.\n• Commits and pull requests: use Conventional Commits (type(scope): subject) and link the issue the pull request closes, for example Closes #12.\n• Communication: GitHub Issues and Discussions in each repository.\n• Guides: https://github.com/EschatiaLabs/.github/blob/main/CONTRIBUTING.md and the CONTRIBUTING.md file in each repository.\n\nMentors\nMert Kaya\nRole in the organisation: Founder\nProjects mentored: LocalDive, Tholos, Deixis, ReevesAgents\n\nMert Kaya is the founder of Eschatia Labs and a Senior AI Engineer at Enocta. He works on local task assistants, small decision and screen models, explainable deepfake detection, and tools that coordinate coding assistants. He holds an MSc in Computer Science from TED University. GitHub: https://github.com/mertkayacs\n\nBetül Keleş Kaya\nRole in the organisation: Co-founder and Head of Design\nProjects mentored: LocalDive, Tholos, Deixis, ReevesAgents\n\nBetül Keleş Kaya is co-founder and head of design at Eschatia Labs, where she works on brand identity and web design, including the lab's pixel and engraving artwork. She is a master's student in architecture at Anhalt University of Applied Sciences (DIA) and graduated top of the architecture class at Çankaya University.\n\nDiscord: Not on Discord, please reach by email (founders@eschatialabs.com)\n\nBerk Demirci\nRole in the organisation: Independent researcher\nProjects mentored: LocalDive, Tholos, Deixis, ReevesAgents\n\nBerk Demirci is an independent researcher at Eschatia Labs and co-author of the Deixis paper, which is submitted to ICAIIC 2027. He works on retrieval for AI assistants, training small models from larger ones, and AI agents. He is a part-time AI engineer at Enocta and a final-year computer engineering student at TED University. GitHub: https://github.com/demirciberk\n\nMentors will be available for proposal review during Community Bonding, guidance during the Coding Phase, regular progress updates, and the final evaluation.\n\nPoint of Contact\nMert Kaya — Founder, Eschatia Labs\nPhone: +90 530 831 59 46\nEmail: founders@eschatialabs.com\nDiscord: mertkayacs\nLinkedIn: https://www.linkedin.com/in/mertkayacs",
+    "techstack": [
+      "Python 3.12",
+      "PyTorch",
+      "Transformers",
+      "vLLM",
+      "LoRA fine-tuning",
+      "llama.cpp (GGUF)",
+      "MLX and ONNX export scripts",
+      "Playwright (screen generators)",
+      "pytest",
+      "TypeScript",
+      "Vite and Gradio (web demo)",
+      "GitHub Actions"
+    ],
+    "github": "https://github.com/EschatiaLabs/Deixis",
+    "mentors": [
+      {
+        "name": "Mert Kaya",
+        "socials": {
+          "linkedin": "https://www.linkedin.com/in/mertkayacs",
+          "discord": "mertkayacs",
+          "email": "founders@eschatialabs.com",
+          "twitter": ""
+        }
+      },
+      {
+        "name": "Betül Keleş Kaya",
+        "socials": {
+          "linkedin": "https://www.linkedin.com/in/bet%C3%BClkele%C5%9F/",
+          "discord": "",
+          "email": "founders@eschatialabs.com",
+          "twitter": ""
+        }
+      },
+      {
+        "name": "Berk Demirci",
+        "socials": {
+          "linkedin": "https://www.linkedin.com/in/berkdemirci1/",
+          "discord": "knrlo",
+          "email": "demirciberk.db@gmail.com",
+          "twitter": ""
+        }
+      }
+    ],
+    "socials": {
+      "linkedin": "https://www.linkedin.com/in/mertkayacs",
+      "discord": "mertkayacs",
+      "email": "founders@eschatialabs.com",
+      "twitter": ""
+    }
+  },
+  {
+    "name": "ReevesAgents: run AI coding CLIs side by side in one local workspace",
+    "developer": "Eschatia Labs",
+    "desc": "Eschatia Labs is an independent, non-profit, international open-source AI research lab based in Türkiye, founded by Mert Kaya and Betül Keleş Kaya. We are a growing team of 10+ researchers building small models for specific jobs, together with the open benchmarks that measure them: local task assistants, screen grounding models, decision models for English, Turkish and German, and explainable deepfake detection.\n\nWebsite: https://eschatialabs.com\nGitHub: https://github.com/EschatiaLabs (code is also published under https://github.com/mertkayacs)\nHugging Face: https://huggingface.co/eschatialabs\nContact: founders@eschatialabs.com\n\nProject 4: ReevesAgents: run AI coding CLIs side by side in one local workspace\nTech Stack: TypeScript, Node.js 22.12 or newer, pnpm, tmux (macOS, Linux, WSL) and the built-in winmux multiplexer (native Windows), tsup, Vitest, ESLint, Model Context Protocol (MCP), web UI\nGitHub Repository: https://github.com/EschatiaLabs/reevesagents\nProject site: https://reevesagents.com\nLicense: Apache-2.0\n\nProblem Statement\nDevelopers use several AI coding CLIs, each with its own login and terminal. ReevesAgents runs 27 of them side by side, each as the real CLI in its own tmux window, and lets one of them drive the rest over MCP. It offers a terminal UI, a web UI, a CLI with JSON output and an MCP server, keeps state as plain JSON on the local machine, and stores no provider credentials.\n\nFocus Areas\n• CLI and scripting features\n• Terminal UI and web UI\n• Localization (ten interface languages)\n• MCP host integrations\n• Windows support\n\nStudent Contribution Guide\n1. Wait for a whole run (#323). Add wait --run <run-id> so a script can block until every live agent in a run is idle, under one shared timeout.\n2. OpenCode config location (#519). Honor XDG_CONFIG_HOME when attaching OpenCode, so attach writes to the file OpenCode actually reads.\n3. Localization. Translate remaining TUI and web UI strings (#514, #513).\n4. Good first issues. Windows setup guidance (#520), web UI validation (#515, #518), and CLI help text (#517).\n\nSuggested milestones\n• Community bonding and proposal (January 2027): build from source, run pnpm verify, and agree on scope with the mentor.\n• Coding phase (February 1 to March 15, 2027): implement, test, and document the agreed work in small pull requests.\n• Evaluation (March 16 to 31, 2027): final review and a short report.\n\nContribution Guidelines\n• Where to start: issues labelled \"good first issue\" (small, with the files to look at and a clear \"done when\") and \"help wanted\" (bigger but scoped). Search across all our repositories: https://github.com/search?q=user%3Amertkayacs+org%3AEschatiaLabs+label%3A%22good+first+issue%22+state%3Aopen+is%3Aissue\n• Claiming an issue: comment /claim on an issue. The first claim gets it. A contributor can hold two assigned issues at a time across all our projects and has 48 hours to open a pull request (a draft is fine) before the issue goes back to the pool.\n• Before large changes: open an issue first so the approach can be agreed before the work starts. Keep pull requests small, with one behavior per pull request.\n• Quality: add or update tests for every behavior change, run the repository's checks before pushing, and update the docs when behavior changes.\n• Commits and pull requests: use Conventional Commits (type(scope): subject) and link the issue the pull request closes, for example Closes #12.\n• Communication: GitHub Issues and Discussions in each repository.\n• Guides: https://github.com/EschatiaLabs/.github/blob/main/CONTRIBUTING.md and the CONTRIBUTING.md file in each repository.\n\nMentors\nMert Kaya\nRole in the organisation: Founder\nProjects mentored: LocalDive, Tholos, Deixis, ReevesAgents\n\nMert Kaya is the founder of Eschatia Labs and a Senior AI Engineer at Enocta. He works on local task assistants, small decision and screen models, explainable deepfake detection, and tools that coordinate coding assistants. He holds an MSc in Computer Science from TED University. GitHub: https://github.com/mertkayacs\n\nBetül Keleş Kaya\nRole in the organisation: Co-founder and Head of Design\nProjects mentored: LocalDive, Tholos, Deixis, ReevesAgents\n\nBetül Keleş Kaya is co-founder and head of design at Eschatia Labs, where she works on brand identity and web design, including the lab's pixel and engraving artwork. She is a master's student in architecture at Anhalt University of Applied Sciences (DIA) and graduated top of the architecture class at Çankaya University.\n\nDiscord: Not on Discord, please reach by email (founders@eschatialabs.com)\n\nBerk Demirci\nRole in the organisation: Independent researcher\nProjects mentored: LocalDive, Tholos, Deixis, ReevesAgents\n\nBerk Demirci is an independent researcher at Eschatia Labs and co-author of the Deixis paper, which is submitted to ICAIIC 2027. He works on retrieval for AI assistants, training small models from larger ones, and AI agents. He is a part-time AI engineer at Enocta and a final-year computer engineering student at TED University. GitHub: https://github.com/demirciberk\n\nMentors will be available for proposal review during Community Bonding, guidance during the Coding Phase, regular progress updates, and the final evaluation.\n\nPoint of Contact\nMert Kaya — Founder, Eschatia Labs\nPhone: +90 530 831 59 46\nEmail: founders@eschatialabs.com\nDiscord: mertkayacs\nLinkedIn: https://www.linkedin.com/in/mertkayacs",
+    "techstack": [
+      "TypeScript",
+      "Node.js 22.12 or newer",
+      "pnpm",
+      "tmux (macOS, Linux, WSL) and the built-in winmux multiplexer (native Windows)",
+      "tsup",
+      "Vitest",
+      "ESLint",
+      "Model Context Protocol (MCP)",
+      "web UI"
+    ],
+    "github": "https://github.com/EschatiaLabs/reevesagents",
+    "mentors": [
+      {
+        "name": "Mert Kaya",
+        "socials": {
+          "linkedin": "https://www.linkedin.com/in/mertkayacs",
+          "discord": "mertkayacs",
+          "email": "founders@eschatialabs.com",
+          "twitter": ""
+        }
+      },
+      {
+        "name": "Betül Keleş Kaya",
+        "socials": {
+          "linkedin": "https://www.linkedin.com/in/bet%C3%BClkele%C5%9F/",
+          "discord": "",
+          "email": "founders@eschatialabs.com",
+          "twitter": ""
+        }
+      },
+      {
+        "name": "Berk Demirci",
+        "socials": {
+          "linkedin": "https://www.linkedin.com/in/berkdemirci1/",
+          "discord": "knrlo",
+          "email": "demirciberk.db@gmail.com",
+          "twitter": ""
+        }
+      }
+    ],
+    "socials": {
+      "linkedin": "https://www.linkedin.com/in/mertkayacs",
+      "discord": "mertkayacs",
+      "email": "founders@eschatialabs.com",
+      "twitter": ""
+    }
+  }
 ]
