@@ -4037,4 +4037,253 @@ answerloops: {
     },
   ],
 },
+
+orionbelt: {
+  name: "Orion Belt",
+  tagline: "",
+
+  description:
+    "Orion Belt is an open-source, self-hosted access gateway for SSH, RDP, VNC and Kubernetes. It gives teams approved, time-limited access to their servers without opening inbound ports, and records SSH sessions for audit.\n\nThe current release is v1.8.2. The project publishes signed packages, SLSA level 3 build provenance and an OpenSSF Best Practices badge, so students work on software built to real release standards.",
+
+  heroImage: "/orgs/Orion Belt.png",
+
+  website: "https://orion-belt.dev",
+  chat: "https://discord.gg/w62S8jxTHJ",
+  repo: "https://github.com/orion-belt-dev/orion-belt",
+  email: "maintainers@orion-belt.dev",
+
+  focusAreas: [
+    "Relationship graph explorer",
+    "Log shipping, dashboards and alerting",
+    "LDAP and Active Directory sync",
+    "Secrets vault: encrypted storage",
+    "PostgreSQL access through the gateway",
+  ],
+
+  // No organisation statistics were provided.
+  stats: [],
+
+  contacts: [
+    {
+      label: "Website",
+      value: "orion-belt.dev",
+      href: "https://orion-belt.dev",
+    },
+    {
+      label: "GitHub",
+      value: "github.com/orion-belt-dev",
+      href: "https://github.com/orion-belt-dev",
+    },
+    {
+      label: "Community Discord",
+      value: "discord.gg/w62S8jxTHJ",
+      href: "https://discord.gg/w62S8jxTHJ",
+    },
+    {
+      label: "GitHub Discussions",
+      value: "github.com/orion-belt-dev/orion-belt/discussions",
+      href: "https://github.com/orion-belt-dev/orion-belt/discussions",
+    },
+    {
+      label: "License",
+      value: "AGPL-3.0-only",
+    },
+    {
+      label: "Email",
+      value: "maintainers@orion-belt.dev",
+      href: "mailto:maintainers@orion-belt.dev",
+    },
+    {
+      label: "Point of Contact",
+      value: "Marwa Darguechi",
+    },
+    {
+      label: "Point of Contact Role",
+      value: "Co-creator and maintainer, Orion Belt",
+    },
+    {
+      label: "Point of Contact Email",
+      value: "maintainers@orion-belt.dev",
+      href: "mailto:maintainers@orion-belt.dev",
+    },
+    {
+      label: "Discord",
+      value: "mdarguechi",
+    },
+    {
+      label: "LinkedIn",
+      value: "Marwa Darguechi",
+      href: "https://www.linkedin.com/in/marwa-darguechi",
+    },
+  ],
+
+  mentors: [
+    {
+      name: "Marwa Darguechi",
+      desc:
+        "Role: Co-creator and maintainer\nLead mentor for: Projects 1 and 2\n\nMarwa Darguechi is a DevOps and platform engineer and Orion Belt's top contributor. Her work on the project includes the risk engine, just-in-time Kubernetes access, RDP and VNC support, the SDKs and compliance reporting.\n\nGitHub: https://github.com/mdarguechi",
+      discord: "mdarguechi",
+      email: "marwa@darguechi.com",
+      linkedin: "https://www.linkedin.com/in/marwa-darguechi",
+    },
+    {
+      name: "Alex McHugh",
+      desc:
+        "Role: Maintainer\nLead mentor for: Projects 3, 4 and 5\n\nAlex McHugh is an Orion Belt maintainer. He worked with Mohamed on the security audit behind the v1.5.0 fixes, and wrote \"Just in Time Access with Orion Belt\", an article accepted by ADMIN magazine.\n\nGitHub: https://github.com/alexmchughdev",
+      email: "alexanderedwardmchugh@gmail.com",
+      linkedin: "https://www.linkedin.com/in/alexmchughdev",
+    },
+    {
+      name: "Mohamed Zrouga",
+      desc:
+        "Role: Creator and maintainer\nLead mentor for: Backup for all projects\n\nMohamed Zrouga created Orion Belt and maintains it. He is a London-based software and platform engineer who works mainly in Go and Python, and writes about eBPF, container runtimes and platform engineering.\n\nGitHub: https://github.com/zrougamed",
+      discord: "mo.zardo",
+      email: "med@zrouga.email",
+      linkedin: "https://www.linkedin.com/in/zrouga-mohamed/",
+    },
+    {
+      name: "Sven",
+      desc:
+        "Role: Mentor",
+      discord: "sven044329",
+    },
+  ],
+
+  projects: [
+    {
+      title: "Relationship graph explorer",
+
+      description:
+        "Access in Orion Belt comes from relationships between users, roles, grants and machines. An admin can already ask why one user can reach one machine, but the answer is a list. Nobody can see the whole picture, so excess access is hard to spot.",
+
+      tech: [
+        "React 19",
+        "TypeScript",
+        "Vite",
+        "TanStack Query",
+        "Go",
+        "Gin",
+        "PostgreSQL",
+      ],
+
+      problemStatement:
+        "Access in Orion Belt comes from relationships between users, roles, grants and machines. An admin can already ask why one user can reach one machine, but the answer is a list. Nobody can see the whole picture, so excess access is hard to spot.",
+
+      focusArea:
+        "interactive UI, data visualisation, accessibility, backend API development",
+
+      contributionGuide:
+        "What students will do: build a console page that draws users, access roles, grants and machines as a graph. It extends the existing /api/v1/access/explain endpoint.\n\n1. Design: agree the graph's nodes and edges, the API response and a wireframe with the mentor.\n2. API: add a Go endpoint that returns the graph for a user or a machine, with permission checks, tests and an OpenAPI entry.\n3. Console page: draw the graph with search, filters and a detail panel for each link.\n4. Finish: keyboard access, light and dark themes, user documentation.\n\nExpected outcome: an admin picks a user or machine and sees every path that grants access. Stretch goal: highlight grants that expire soon.\n\nContribution guidelines\nGetting started\n\n1. Run the 10-minute quickstart (https://github.com/orion-belt-dev/orion-belt/blob/master/docs/TRY_IN_10_MINUTES.md). It needs only Docker.\n2. Read the contributing guide (https://github.com/orion-belt-dev/orion-belt/blob/master/docs/CONTRIBUTING.md) and the architecture overview (https://github.com/orion-belt-dev/orion-belt/blob/master/docs/ARCHITECTURE.md).\n3. Join Discord (https://discord.gg/w62S8jxTHJ), introduce yourself and say which project interests you.\n4. Discuss your approach on the project's issue before writing code.\n\nPull requests\n• Work in a fork and open small pull requests against master, one concern each.\n• Include tests. CI fails if a package's test coverage drops.\n• Update the documentation, and the OpenAPI file when the API changes.\n• Every pull request needs two approving reviews, including one from a code owner.\n• Report security problems privately to maintainers@orion-belt.dev, never in a public issue.\n\nA good proposal explains the problem in the student's own words, splits the work into milestones, and states weekly availability and relevant experience. A small merged fix or documentation improvement beforehand helps, but is not required.",
+
+      githubLink: "https://github.com/orion-belt-dev/orion-belt",
+    },
+
+    {
+      title: "Log shipping, dashboards and alerting",
+
+      description:
+        "Orion Belt already produces JSON logs, Prometheus metrics, OpenTelemetry traces and a small set of example alert rules. Operators still have to connect these to their own tools by hand, so many will not notice a failing agent or a burst of failed logins in time.",
+
+      tech: [
+        "Docker Compose",
+        "Prometheus",
+        "Alertmanager",
+        "Grafana",
+        "Loki",
+        "OpenTelemetry",
+        "Go",
+      ],
+
+      problemStatement:
+        "Orion Belt already produces JSON logs, Prometheus metrics, OpenTelemetry traces and a small set of example alert rules. Operators still have to connect these to their own tools by hand, so many will not notice a failing agent or a burst of failed logins in time.",
+
+      focusArea:
+        "DevOps, observability, documentation, testing",
+
+      contributionGuide:
+        "What students will do: build a monitoring setup that starts with one command and works with the existing Docker quickstart.\n\n1. Log shipping: a tested collector configuration that sends gateway and agent logs to Loki, with useful labels and no secrets.\n2. Dashboards: Grafana dashboards for sessions, agents, authentication failures and access requests.\n3. Alerting: extend the example rules, route them through Alertmanager and test that each one fires.\n4. Finish: an operator guide that explains each alert and what to do about it.\n\nExpected outcome: a new user runs one Compose file and gets logs, dashboards and working alerts. Stretch goal: an equivalent Elasticsearch setup.\n\nContribution guidelines\nGetting started\n\n1. Run the 10-minute quickstart (https://github.com/orion-belt-dev/orion-belt/blob/master/docs/TRY_IN_10_MINUTES.md). It needs only Docker.\n2. Read the contributing guide (https://github.com/orion-belt-dev/orion-belt/blob/master/docs/CONTRIBUTING.md) and the architecture overview (https://github.com/orion-belt-dev/orion-belt/blob/master/docs/ARCHITECTURE.md).\n3. Join Discord (https://discord.gg/w62S8jxTHJ), introduce yourself and say which project interests you.\n4. Discuss your approach on the project's issue before writing code.\n\nPull requests\n• Work in a fork and open small pull requests against master, one concern each.\n• Include tests. CI fails if a package's test coverage drops.\n• Update the documentation, and the OpenAPI file when the API changes.\n• Every pull request needs two approving reviews, including one from a code owner.\n• Report security problems privately to maintainers@orion-belt.dev, never in a public issue.\n\nA good proposal explains the problem in the student's own words, splits the work into milestones, and states weekly availability and relevant experience. A small merged fix or documentation improvement beforehand helps, but is not required.",
+
+      githubLink: "https://github.com/orion-belt-dev/orion-belt",
+    },
+
+    {
+      title: "LDAP and Active Directory sync",
+
+      description:
+        "Orion Belt supports single sign-on through OpenID Connect, but many universities and companies keep their users in LDAP or Active Directory. Their admins must create accounts by hand and remember to remove access when people leave.",
+
+      tech: [
+        "Go",
+        "LDAP",
+        "PostgreSQL",
+        "OpenLDAP",
+        "Docker",
+        "Testcontainers",
+      ],
+
+      problemStatement:
+        "Orion Belt supports single sign-on through OpenID Connect, but many universities and companies keep their users in LDAP or Active Directory. Their admins must create accounts by hand and remember to remove access when people leave.",
+
+      focusArea:
+        "backend development, identity and access management, integration testing",
+
+      contributionGuide:
+        "What students will do: add a directory sync that reads users and groups and applies them through the group mappings we already have for OpenID Connect.\n\n1. Test lab: an OpenLDAP container with sample users and groups, and a short design note.\n2. Read-only sync: connect over TLS, read users and groups, and show a dry-run report of what would change.\n3. Apply changes: create and disable accounts, and map directory groups to roles and grants.\n4. Finish: scheduled sync, audit entries, failure handling and a setup guide.\n\nExpected outcome: removing someone from a directory group removes their mapped access at the next sync. Stretch goal: a design for SAML login (#12 (https://github.com/orion-belt-dev/orion-belt/issues/12)).\n\nContribution guidelines\nGetting started\n\n1. Run the 10-minute quickstart (https://github.com/orion-belt-dev/orion-belt/blob/master/docs/TRY_IN_10_MINUTES.md). It needs only Docker.\n2. Read the contributing guide (https://github.com/orion-belt-dev/orion-belt/blob/master/docs/CONTRIBUTING.md) and the architecture overview (https://github.com/orion-belt-dev/orion-belt/blob/master/docs/ARCHITECTURE.md).\n3. Join Discord (https://discord.gg/w62S8jxTHJ), introduce yourself and say which project interests you.\n4. Discuss your approach on the project's issue before writing code.\n\nPull requests\n• Work in a fork and open small pull requests against master, one concern each.\n• Include tests. CI fails if a package's test coverage drops.\n• Update the documentation, and the OpenAPI file when the API changes.\n• Every pull request needs two approving reviews, including one from a code owner.\n• Report security problems privately to maintainers@orion-belt.dev, never in a public issue.\n\nA good proposal explains the problem in the student's own words, splits the work into milestones, and states weekly availability and relevant experience. A small merged fix or documentation improvement beforehand helps, but is not required.",
+
+      githubLink: "https://github.com/orion-belt-dev/orion-belt",
+    },
+
+    {
+      title: "Secrets vault: encrypted storage",
+
+      description:
+        "Teams that control server access still share database passwords and API keys through chat or files. Orion Belt has no place to store them. This also blocks later features such as credential injection and automatic rotation.",
+
+      tech: [
+        "Go",
+        "Gin",
+        "PostgreSQL",
+        "AES-256-GCM",
+        "React",
+        "TypeScript",
+      ],
+
+      problemStatement:
+        "Teams that control server access still share database passwords and API keys through chat or files. Orion Belt has no place to store them. This also blocks later features such as credential injection and automatic rotation.",
+
+      focusArea:
+        "security engineering, backend API development, database design, testing",
+
+      contributionGuide:
+        "What students will do: build the storage layer for the vault, reusing the encryption approach already used for session recordings.\n\n1. Design: a short threat model, database schema and key-handling plan, reviewed before any code.\n2. Storage: encrypted create, read, update and delete, with versions of each secret and tests for tampering and wrong keys.\n3. API: endpoints with permission checks and an audit entry for every read, plus an OpenAPI entry.\n4. Finish: a basic console page and admin documentation.\n\nExpected outcome: an admin can store a secret, control who reads it and see who did. Stretch goal: scoped retrieval (#22 (https://github.com/orion-belt-dev/orion-belt/issues/22)).\n\nContribution guidelines\nGetting started\n\n1. Run the 10-minute quickstart (https://github.com/orion-belt-dev/orion-belt/blob/master/docs/TRY_IN_10_MINUTES.md). It needs only Docker.\n2. Read the contributing guide (https://github.com/orion-belt-dev/orion-belt/blob/master/docs/CONTRIBUTING.md) and the architecture overview (https://github.com/orion-belt-dev/orion-belt/blob/master/docs/ARCHITECTURE.md).\n3. Join Discord (https://discord.gg/w62S8jxTHJ), introduce yourself and say which project interests you.\n4. Discuss your approach on the project's issue before writing code.\n\nPull requests\n• Work in a fork and open small pull requests against master, one concern each.\n• Include tests. CI fails if a package's test coverage drops.\n• Update the documentation, and the OpenAPI file when the API changes.\n• Every pull request needs two approving reviews, including one from a code owner.\n• Report security problems privately to maintainers@orion-belt.dev, never in a public issue.\n\nA good proposal explains the problem in the student's own words, splits the work into milestones, and states weekly availability and relevant experience. A small merged fix or documentation improvement beforehand helps, but is not required.",
+
+      githubLink: "https://github.com/orion-belt-dev/orion-belt",
+    },
+
+    {
+      title: "PostgreSQL access through the gateway",
+
+      description:
+        "Orion Belt handles servers, desktops and Kubernetes, but not databases. Teams still open database ports or share one admin login, so nobody can tell who connected or when.",
+
+      tech: [
+        "Go",
+        "SSH tunnelling (golang.org/x/crypto/ssh)",
+        "PostgreSQL",
+        "Docker",
+      ],
+
+      problemStatement:
+        "Orion Belt handles servers, desktops and Kubernetes, but not databases. Teams still open database ports or share one admin login, so nobody can tell who connected or when.",
+
+      focusArea:
+        "network programming, protocol handling, command-line tools, performance",
+
+      contributionGuide:
+        "What students will do: add PostgreSQL as a new access type that uses the same agent tunnel and approval flow as RDP and VNC.\n\n1. Design: study the existing RDP/VNC tunnel and write a short proposal for the new access type.\n2. Connection: relay a PostgreSQL connection through the agent, only while a valid grant exists.\n3. Client command: an osh command that opens a local port, so psql and other tools work unchanged.\n4. Finish: audit entries for user, database, start time and duration, with integration tests and documentation.\n\nExpected outcome: a developer requests database access, gets approval and connects with psql until the grant expires. Stretch goal: a prototype SQL audit log (#36 (https://github.com/orion-belt-dev/orion-belt/issues/36)).\n\nContribution guidelines\nGetting started\n\n1. Run the 10-minute quickstart (https://github.com/orion-belt-dev/orion-belt/blob/master/docs/TRY_IN_10_MINUTES.md). It needs only Docker.\n2. Read the contributing guide (https://github.com/orion-belt-dev/orion-belt/blob/master/docs/CONTRIBUTING.md) and the architecture overview (https://github.com/orion-belt-dev/orion-belt/blob/master/docs/ARCHITECTURE.md).\n3. Join Discord (https://discord.gg/w62S8jxTHJ), introduce yourself and say which project interests you.\n4. Discuss your approach on the project's issue before writing code.\n\nPull requests\n• Work in a fork and open small pull requests against master, one concern each.\n• Include tests. CI fails if a package's test coverage drops.\n• Update the documentation, and the OpenAPI file when the API changes.\n• Every pull request needs two approving reviews, including one from a code owner.\n• Report security problems privately to maintainers@orion-belt.dev, never in a public issue.\n\nA good proposal explains the problem in the student's own words, splits the work into milestones, and states weekly availability and relevant experience. A small merged fix or documentation improvement beforehand helps, but is not required.",
+
+      githubLink: "https://github.com/orion-belt-dev/orion-belt",
+    },
+  ],
+},
 };
