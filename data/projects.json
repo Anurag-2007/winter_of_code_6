@@ -1948,4 +1948,45 @@
       "twitter": ""
     }
   }
+
+  ,
+  {
+    "name": "answerLoops: Community Support and Contributor Experience",
+    "developer": "answerLoops",
+    "desc": "answerLoops is an open-source, AI-powered community support platform that turns a team's guides, FAQs and documentation into source-backed replies. Teams stay in control of what gets posted and get their time back.\n\nWebsite: https://answerloops.com\nGitHub: https://github.com/answerLoops/answerLoops\nLicence: GNU Affero General Public License v3.0 (AGPL-3.0)\nTech Stack: TypeScript, React, Next.js, Node.js, Tailwind CSS, PostgreSQL (pgvector), Drizzle ORM, Mastra, Vercel AI SDK, CopilotKit, Docker, pnpm, Vitest and Playwright.\n\nProblem Statement\nCommunity teams spend considerable time researching and answering recurring questions across multiple channels, often when the answers already exist in their documentation. answerLoops creates a ticket for each question, drafts a response using the team's knowledge and provides an AI review before a human decides what to publish. The project aims to make this workflow more reliable, accessible and easier for new contributors to understand and improve.\n\nFocus Areas\n• Developer experience: Improve local setup, onboarding, contribution guides and troubleshooting documentation.\n• Frontend and accessibility: Refine dashboard and community-support workflows, including clear states, keyboard navigation and responsive behaviour.\n• Quality and reliability: Reproduce and fix scoped bugs; expand unit or integration tests for ticket, knowledge-base and integration workflows.\n\nStudent Contribution Guide\nNewcomers of all experience levels are welcome. Each contributor will select a manageable, mentor-approved issue and agree on acceptance criteria during community bonding.\n• Starter contributions: Reproduce issues, improve documentation or tests, and submit a small pull request to learn the repository workflow.\n• Project contributions: Choose a scoped bug fix, usability improvement, documented integration enhancement or reliability improvement, based on skills and interest.\n• Expected outcomes: Well-documented, tested pull requests that address agreed issues and can be reviewed for inclusion in the project.\n\nContribution guide: CONTRIBUTING.md: https://github.com/answerLoops/answerLoops/blob/main/CONTRIBUTING.md\n\nExisting issues and ideas: GitHub Issues: https://github.com/answerLoops/answerLoops/issues\n\nProject documentation: https://answerloops.com/docs\n\nProposed milestones\n• Community bonding: Set up the project locally, discuss a proposal and agree on achievable deliverables.\n• Early coding: Complete a starter contribution, then develop the first agreed improvement.\n• Midpoint: Review progress, test the work, address feedback and refine scope if needed.\n• Final evaluation: Submit final pull requests, documentation and a short summary of completed work and lessons learned.\n\nMentoring will be primarily asynchronous through GitHub and Discord, with regular check-ins. Final contributor intake depends on mentoring capacity. Work will use local or test environments without production access.\n\nMentor\nNathan Tarbert — Founder and maintainer, answerLoops\nNathan is a developer relations professional and open-source maintainer who helps first-time contributors build confidence and gain real-world experience.\n\nPoint of Contact\nNathan Tarbert — Founder and maintainer, answerLoops\nEmail: nathan@answerloops.com\nDiscord: nathantarbert\nLinkedIn: https://www.linkedin.com/in/nathan-tarbert/",
+    "techstack": [
+      "TypeScript",
+      "React",
+      "Next.js",
+      "Node.js",
+      "Tailwind CSS",
+      "PostgreSQL (pgvector)",
+      "Drizzle ORM",
+      "Mastra",
+      "Vercel AI SDK",
+      "CopilotKit",
+      "Docker",
+      "pnpm",
+      "Vitest",
+      "Playwright"
+    ],
+    "github": "https://github.com/answerLoops/answerLoops",
+    "mentors": [
+      {
+        "name": "Nathan Tarbert",
+        "socials": {
+          "linkedin": "https://www.linkedin.com/in/nathan-tarbert/",
+          "discord": "nathantarbert",
+          "email": "nathan@answerloops.com",
+          "twitter": ""
+        }
+      }
+    ],
+    "socials": {
+      "linkedin": "https://www.linkedin.com/in/nathan-tarbert/",
+      "discord": "nathantarbert",
+      "email": "nathan@answerloops.com",
+      "twitter": ""
+    }
+  }
 ]

@@ -3911,4 +3911,130 @@ openprinting: {
     },
   ],
 },
+
+answerloops: {
+  name: "answerLoops",
+  tagline: "",
+
+  description:
+    "answerLoops is an open-source, AI-powered community support platform that turns a team's guides, FAQs and documentation into source-backed replies. Teams stay in control of what gets posted and get their time back.",
+
+  heroImage: "/orgs/answerLoops.png",
+
+  website: "https://answerloops.com",
+  chat: "",
+  repo: "https://github.com/answerLoops/answerLoops",
+  email: "nathan@answerloops.com",
+
+  focusAreas: [
+    "Developer experience",
+    "Frontend and accessibility",
+    "Quality and reliability",
+  ],
+
+  // No organisation statistics were provided.
+  stats: [],
+
+  contacts: [
+    {
+      label: "Website",
+      value: "answerloops.com",
+      href: "https://answerloops.com",
+    },
+    {
+      label: "GitHub",
+      value: "github.com/answerLoops/answerLoops",
+      href: "https://github.com/answerLoops/answerLoops",
+    },
+    {
+      label: "Documentation",
+      value: "answerloops.com/docs",
+      href: "https://answerloops.com/docs",
+    },
+    {
+      label: "License",
+      value: "AGPL-3.0",
+    },
+    {
+      label: "Contribution Guidelines",
+      value: "CONTRIBUTING.md",
+      href: "https://github.com/answerLoops/answerLoops/blob/main/CONTRIBUTING.md",
+    },
+    {
+      label: "Email",
+      value: "nathan@answerloops.com",
+      href: "mailto:nathan@answerloops.com",
+    },
+    {
+      label: "Point of Contact",
+      value: "Nathan Tarbert",
+    },
+    {
+      label: "Point of Contact Role",
+      value: "Founder and maintainer, answerLoops",
+    },
+    {
+      label: "Point of Contact Email",
+      value: "nathan@answerloops.com",
+      href: "mailto:nathan@answerloops.com",
+    },
+    {
+      label: "Discord",
+      value: "nathantarbert",
+    },
+    {
+      label: "LinkedIn",
+      value: "Nathan Tarbert",
+      href: "https://www.linkedin.com/in/nathan-tarbert/",
+    },
+  ],
+
+  mentors: [
+    {
+      name: "Nathan Tarbert",
+      desc:
+        "Founder and maintainer, answerLoops\n\nNathan is a developer relations professional and open-source maintainer who helps first-time contributors build confidence and gain real-world experience.",
+      discord: "nathantarbert",
+      email: "nathan@answerloops.com",
+      linkedin: "https://www.linkedin.com/in/nathan-tarbert/",
+    },
+  ],
+
+  projects: [
+    {
+      title: "answerLoops: Community Support and Contributor Experience",
+
+      description:
+        "Community teams spend considerable time researching and answering recurring questions across multiple channels, often when the answers already exist in their documentation. answerLoops creates a ticket for each question, drafts a response using the team's knowledge and provides an AI review before a human decides what to publish. The project aims to make this workflow more reliable, accessible and easier for new contributors to understand and improve.",
+
+      tech: [
+        "TypeScript",
+        "React",
+        "Next.js",
+        "Node.js",
+        "Tailwind CSS",
+        "PostgreSQL (pgvector)",
+        "Drizzle ORM",
+        "Mastra",
+        "Vercel AI SDK",
+        "CopilotKit",
+        "Docker",
+        "pnpm",
+        "Vitest",
+        "Playwright",
+      ],
+
+      problemStatement:
+        "Community teams spend considerable time researching and answering recurring questions across multiple channels, often when the answers already exist in their documentation. answerLoops creates a ticket for each question, drafts a response using the team's knowledge and provides an AI review before a human decides what to publish. The project aims to make this workflow more reliable, accessible and easier for new contributors to understand and improve.",
+
+      focusArea:
+        "• Developer experience: Improve local setup, onboarding, contribution guides and troubleshooting documentation.\n• Frontend and accessibility: Refine dashboard and community-support workflows, including clear states, keyboard navigation and responsive behaviour.\n• Quality and reliability: Reproduce and fix scoped bugs; expand unit or integration tests for ticket, knowledge-base and integration workflows.",
+
+      contributionGuide:
+        "Newcomers of all experience levels are welcome. Each contributor will select a manageable, mentor-approved issue and agree on acceptance criteria during community bonding.\n• Starter contributions: Reproduce issues, improve documentation or tests, and submit a small pull request to learn the repository workflow.\n• Project contributions: Choose a scoped bug fix, usability improvement, documented integration enhancement or reliability improvement, based on skills and interest.\n• Expected outcomes: Well-documented, tested pull requests that address agreed issues and can be reviewed for inclusion in the project.\n\nContribution guide: CONTRIBUTING.md: https://github.com/answerLoops/answerLoops/blob/main/CONTRIBUTING.md\n\nExisting issues and ideas: GitHub Issues: https://github.com/answerLoops/answerLoops/issues\n\nProject documentation: https://answerloops.com/docs\n\nProposed milestones\n• Community bonding: Set up the project locally, discuss a proposal and agree on achievable deliverables.\n• Early coding: Complete a starter contribution, then develop the first agreed improvement.\n• Midpoint: Review progress, test the work, address feedback and refine scope if needed.\n• Final evaluation: Submit final pull requests, documentation and a short summary of completed work and lessons learned.\n\nMentoring will be primarily asynchronous through GitHub and Discord, with regular check-ins. Final contributor intake depends on mentoring capacity. Work will use local or test environments without production access.",
+
+      githubLink: "https://github.com/answerLoops/answerLoops",
+    },
+  ],
+},
 };
