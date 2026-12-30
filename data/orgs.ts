@@ -2932,7 +2932,7 @@ logchimp: {
   heroImage: "/orgs/LogChimp.png",
 
   website: "https://logchimp.app",
-  chat: "",
+  chat: "https://logchimp.app/discord",
   repo: "https://github.com/logchimp/logchimp",
   email: "mittalyashu77@gmail.com",
 
@@ -3780,6 +3780,134 @@ reacherx: {
         "This repository is lightweight and runs standalone without requiring a Next.js or Convex deployment (pnpm benchmark:contact --dry-run and pnpm benchmark --dry-run run locally at $0), making it especially approachable for students interested in AI evaluations, TypeScript tooling, and data engineering:\n1. New Benchmark Suites (Issues #172, #173, #174, #175)\n   – Design and implement modular benchmark harnesses for web scraping/content extraction (Firecrawl vs. Exa vs. Context.dev), agent tool routers, or cross-platform profile discovery, reusing shared spend guards, checkpointing, and statistical helpers in core/.\n   – Expected Outcome: Working CLI commands, $0 synthetic dry-run mode, strict aggregate-only report validation, and full offline test coverage.\n2. Inline Autocomplete & Qualification Replay Enhancements\n   – Expand inline-autocomplete test scenarios across composer surfaces, add latency/cost trade-off summaries, and improve replay scoring diagnostics.\n   – Expected Outcome: Reproducible evaluation runs with clear comparison tables and regression tests.\n3. Reporting, Visualization & Developer Ergonomics\n   – Improve aggregate report readability, add summary charts/tables, strengthen privacy/PII leak guards, and improve onboarding documentation for external researchers.\n   – Expected Outcome: Self-contained PRs verified by pnpm test and pnpm typecheck.\n\nSuggested Coding Phase Milestones (Feb 1 to Mar 15, 2027)\n• Weeks 1 to 2 (Setup & Design): Run existing synthetic dry runs and test suites locally, review core/ contracts (checkpointing, spend guards, stats, PII guards), and finalize the benchmark specification with the mentor.\n• Weeks 3 to 4 (Harness & Adapters): Implement the benchmark schemas, provider adapters, synthetic fixtures, and scoring metrics.\n• Weeks 5 to 6 (Validation & Reporting): Add comprehensive offline unit/integration tests, verify aggregate-only report guards, and document usage in README.md.\n\nContributor Guidelines & Onboarding Resources\nTo help Winter of Code students get started smoothly during the Ideation and Coding phases, the repository includes dedicated onboarding guides and architecture walkthroughs:\n• Start Here: Read VISION.md, CONTRIBUTING.md, and docs/architecture.md.\n• Local Setup: Follow docs/development-setup.md. Students only need keys for the feature area they work on, and can configure low-cost OpenRouter models locally (or contribute to UI, tests, docs, and $0 synthetic benchmarks with zero API spend).\n• Engineering Deep-Dives: Every stage of the system (Discovery, Qualification, Enrichment, Planning, Outreach, Memory, Reporting) has a dedicated code walkthrough on the blog starting at https://reacherx.com/blog/how-reacherx-agent-works.\n• Discussion First: For features, roadmap work, or architectural changes, contributors should open a GitHub issue or reach out in Discord to align before writing code.\n• PR Verification: Before opening a PR, run pnpm exec tsc --noEmit, pnpm lint:strict, pnpm test:convex (or pnpm test:benchmark), and pnpm exec prettier --check on changed files. For UI changes, attach screenshots using uploads.sh rather than committing image files to the repo.\n\nLicense: AGPL-3.0-only",
 
       githubLink: "https://github.com/VecterAI/benchmarks",
+    },
+  ],
+},
+
+openprinting: {
+  name: "OpenPrinting",
+  tagline: "",
+
+  description:
+    "OpenPrinting develops IPP-based printing technology for Linux®/Unix® operating systems. We make printing just work!",
+
+  heroImage: "/orgs/OpenPrinting.png",
+
+  website: "https://www.openprinting.org/",
+  chat: "",
+  repo: "https://github.com/OpenPrinting/libcupsfilters",
+  email: "till.kamppeter@gmail.com",
+
+  focusAreas: [
+    "C programming (no C++ required)",
+    "Understand multi-threading and inter-process-communication",
+    "Understand how the fork()-based code of libcupsfilters works",
+    "Testing of old vs. new libcupsfilters, comparison, extra CI tests",
+  ],
+
+  // No organisation statistics were provided.
+  stats: [],
+
+  contacts: [
+    {
+      label: "Website",
+      value: "www.openprinting.org",
+      href: "https://www.openprinting.org/",
+    },
+    {
+      label: "GitHub",
+      value: "github.com/OpenPrinting/libcupsfilters",
+      href: "https://github.com/OpenPrinting/libcupsfilters",
+    },
+    {
+      label: "Email",
+      value: "till.kamppeter@gmail.com",
+      href: "mailto:till.kamppeter@gmail.com",
+    },
+    {
+      label: "Point of Contact",
+      value: "Till Kamppeter",
+    },
+    {
+      label: "Point of Contact Role",
+      value: "OpenPrinting organization lead",
+    },
+    {
+      label: "Point of Contact Email",
+      value: "till.kamppeter@gmail.com",
+      href: "mailto:till.kamppeter@gmail.com",
+    },
+    {
+      label: "Phone",
+      value: "+43 660 113 777 5",
+      href: "tel:+436601137775",
+    },
+    {
+      label: "Discord",
+      value: "tillkamppeter",
+    },
+    {
+      label: "LinkedIn",
+      value: "Till Kamppeter",
+      href: "https://www.linkedin.com/in/kamppetertill/",
+    },
+  ],
+
+  mentors: [
+    {
+      name: "Till Kamppeter",
+      desc:
+        "Role: OpenPrinting organization lead\n\nCo-founder and lead of OpenPrinting (since 2001), introduced CUPS printing system in Mandrake Linux in 2000 working at MandrakeSoft, with this and a lot of evangelism (booths, talks, workshops) made the other distros switch to CUPS, 2006-2025 at Canonical, 2025-2026 funded by Sovereign Tech Fund, co-organizing annual meetings with the Printer Working Group (PWG), since 2008 every year mentoring in Google Summer of Code, fellow of the Linux Foundation. Does everything to make printing just work!\n\nGitHub: https://github.com/tillkamppeter\nTelegram: https://t.me/tillkamppeter\nPhone: +43 660 113 777 5",
+      discord: "tillkamppeter",
+      email: "till.kamppeter@gmail.com",
+      linkedin: "https://www.linkedin.com/in/kamppetertill/",
+    },
+    {
+      name: "Alexander Pevzner",
+      desc:
+        "Role: OpenPrinting member\n\nSystems software engineer. 35 years in IT. Writes system software in C and Go. Known in the open-source community as the creator of ipp-usb and sane-airscan, used in nearly all Linux distributions as well as in *BSD. Member of OpenPrinting since 2020.\n\nGitHub: https://github.com/alexpevzner\nTelegram: https://t.me/a_pevzner\nPhone: +7-910-461-8691",
+      email: "pzz@apevzner.com",
+      linkedin: "https://www.linkedin.com/in/alexander-pevzner-6046161/",
+    },
+    {
+      name: "Uddhav Phatak",
+      desc:
+        "Role: OpenPrinting member\n\nFinal year Computer Science Student. Ported libcupsfilters from C++ based QPDF to C based PDFio solving ABI compatibility issues. Leading the development for a PDF renderer based on PDFio, which would be the first renderer with permissible licenses. Member of OpenPrinting since 2024.\n\nGitHub: https://github.com/uddhavphatak\nTelegram: https://t.me/Uddhavphatak",
+      email: "uddhavphatak@gmail.com",
+      linkedin: "https://www.linkedin.com/in/uddhavphatak",
+    },
+    {
+      name: "Mohammed Imaduddin",
+      desc:
+        "Role: OpenPrinting member\n\nfinal year student at CBIT, Hyderabad. Mentee at Linux Foundation (O-RAN SC). GSoC 2025 contributor at Linux Foundation (OpenPrinting). Vice President, COSC.\n\nGitHub: https://github.com/mdimado\nTelegram: https://t.me/mdimado\nPhone: +91 9052812005",
+      email: "mdimad005@gmail.com",
+      linkedin: "https://www.linkedin.com/in/mdimado/",
+    },
+  ],
+
+  projects: [
+    {
+      title: "Make libcupsfilters thread-safe, fork() by libpthread functions",
+
+      description:
+        "In the quarter of a century in which we are running OpenPrinting and are developing print filters for CUPS, we have very often used the fork() function to split a process in 2 and this way run filtering steps and also external executables in parallel, streaming print data from one utility to the next via stdin and stdout.\n\nAlso in libcupsfilters where we have moved from several filter executables to filter functions, we use fork() to call chained filter functions in separate parallel processes and and pass the print data through them, ideally fully streaming, to save storage resources.\n\nRecently, multi-threading gets more and more used to have a program parallelizing tasks, also programs which use the libcupsfilters library. And fork() and libpthread, a library which is commonly used for multi-threading, are not compatible with each other.\n\nTherefore we want to switch libcupsfilters to use libpthread instead of fork().",
+
+      tech: [
+        "C",
+        "libpthread",
+        "libcupsfilters CI",
+      ],
+
+      problemStatement:
+        "In the quarter of a century in which we are running OpenPrinting and are developing print filters for CUPS, we have very often used the fork() function to split a process in 2 and this way run filtering steps and also external executables in parallel, streaming print data from one utility to the next via stdin and stdout.\n\nAlso in libcupsfilters where we have moved from several filter executables to filter functions, we use fork() to call chained filter functions in separate parallel processes and and pass the print data through them, ideally fully streaming, to save storage resources.\n\nRecently, multi-threading gets more and more used to have a program parallelizing tasks, also programs which use the libcupsfilters library. And fork() and libpthread, a library which is commonly used for multi-threading, are not compatible with each other.\n\nTherefore we want to switch libcupsfilters to use libpthread instead of fork().",
+
+      focusArea:
+        "• C programming (no C++ required)\n• Understand multi-threading and inter-process-communication\n• Understand how the fork()-based code of libcupsfilters works\n• Testing of old vs. new libcupsfilters, comparison, extra CI tests",
+
+      contributionGuide:
+        "The contributor will study at first how fork() is used in libcupsfilters and in which components, for which purpose, spawning and reaping a sub-process, passing data between processes, ... Next step is to compare: How does libpthread do such things, like starting a sub-thread, communicating with it, reaping it, ...\n\nNext step is to find out how to do the changes in libcupsfilters? Could we create a libpthread-based fork() function? Or do we make direct calls of the functions of libpthread? And can we perhaps even go beyond keeping it working and even improve the functionality?\n\nImportant is also to thoroughly test the resulting code, to avoid any regressions, for example the CI tests which come with libcupsfilters have to continue to pass after the switchover, and new CI tests added, for example for use of libcupsfilters in a program which uses libpthread.",
+
+      githubLink: "https://github.com/OpenPrinting/libcupsfilters",
     },
   ],
 },
