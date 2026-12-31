@@ -4,7 +4,9 @@
         {"name": "Fueler", "url": "https://fueler.io/"}
     ],
     "diamond": [],
-    "gold": [],
+    "gold": [
+        {"name": "FOSS United", "url": "https://fossunited.org/"}
+    ],
     "silver": [],
     "bronze": [
          { "name": "Zynvo Social", "url": "https://www.zynvosocial.com/" }
