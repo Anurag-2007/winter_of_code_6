@@ -2265,14 +2265,24 @@
         }
       },
       {
-        "name": "Sven",
+        "name": "Sven Nellemann",
         "socials": {
-          "linkedin": "",
+          "linkedin": "https://www.linkedin.com/in/sven-nellemann-0402061a6/",
           "discord": "sven044329",
-          "email": "",
+          "email": "nellemann8@gmail.com",
+          "twitter": ""
+        }
+      },
+      {
+        "name": "Oliver Otchere",
+        "socials": {
+          "linkedin": "https://www.linkedin.com/in/oliverotchere",
+          "discord": "otcheredev",
+          "email": "oliverotchere4@gmail.com",
           "twitter": ""
         }
       }
+      
     ],
     "socials": {
       "linkedin": "https://www.linkedin.com/in/marwa-darguechi",

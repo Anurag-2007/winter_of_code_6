@@ -4142,10 +4142,20 @@ orionbelt: {
       linkedin: "https://www.linkedin.com/in/zrouga-mohamed/",
     },
     {
-      name: "Sven",
+      name: "Sven Nellemann",
       desc:
         "Role: Mentor",
       discord: "sven044329",
+      email : "nellemann8@gmail.com",
+      linkedin: "https://www.linkedin.com/in/sven-nellemann-0402061a6/",
+    },
+    {
+      name: "Oliver Otchere",
+      desc:
+        "Role: Mentor",
+      discord: "otcheredev",
+      email : "oliverotchere4@gmail.com",
+      linkedin: "https://www.linkedin.com/in/oliverotchere",
     },
   ],
 
