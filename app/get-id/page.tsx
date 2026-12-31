@@ -890,7 +890,7 @@ export default function GetIdPage() {
                         </p>
                       </div>
                       <p className="border-t border-partner/25 pt-3 text-white/70">
-                        Already submitted it? Our records update every 24 hours, so please try again later.
+                        Already submitted it? Our records update every 12 hours, so please try again later.
                       </p>
                     </div>
                   ) : (
