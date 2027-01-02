@@ -2791,7 +2791,7 @@ generalbots: {
     {
       label: "LinkedIn",
       value: "Rodrigo Rodriguez",
-      href: "https://www.linkedin.com/in/rodrigo-rodriguez-aa04373"
+      href: "https://www.linkedin.com/in/rodrigo-rodriguez-bb7b5928b/"
     }
   ],
   mentors: [
@@ -2800,7 +2800,7 @@ generalbots: {
       desc: "Founder & Software Architect, Pragmatismo / General Bots. Software architect and developer with 300+ projects across web, cloud and enterprise systems. Leads General Bots architecture, UI/UX and developer tooling, and works on open-source community and technical documentation. Mentors students on Office Apps, Vibe, architecture and SaaS operations.\n\nAvailability: Available for proposal review during Community Bonding (25–31 Jan 2027), regular guidance during Coding (1 Feb–15 Mar 2027) and final evaluation (16–31 Mar 2027). Weekly check-ins, GitHub PR review and e-mail support (BRT, UTC-3).",
       discord: "me@rodrigorodriguez.com",
       email: "me@rodrigorodriguez.com",
-      linkedin: "https://www.linkedin.com/in/rodrigo-rodriguez-aa04373"
+      linkedin: "https://www.linkedin.com/in/rodrigo-rodriguez-bb7b5928b/"
     }
   ],
   projects: [
